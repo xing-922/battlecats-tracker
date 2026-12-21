@@ -433,7 +433,7 @@ function versionHtml(reg,ver){
     <div class="chips">${vers.map(x=>`<button class="btn btn-sm ${x===v?"btn-primary":""}" onclick="go({page:'version',reg:'${reg}',ver:'${esc(x.version)}'})">v${esc(x.version)}</button>`).join("")}</div>
     <input class="input input-lg search" type="search" placeholder="搜尋…" value="${esc(query)}"
       oninput="query=this.value;render(true)">
-    ${(reg==="jp"&&String(v.version)==="16.1"&&CATS&&EXTRA)?catsSection()+extraSections(v):unpackHtml(reg,v.version)+section("新關卡",stagesHtml(v.stages||[]))+section("新敵人",enemiesHtml(v.enemies||[]))+section("新能力",abilitiesHtml(v.abilities||[]))+section("禮包圖",gachaHtml(v.gachaImages||[]))}
+    ${(CATS&&EXTRA)?catsSection()+extraSections(v):unpackHtml(reg,v.version)+section("新關卡",stagesHtml(v.stages||[]))+section("新敵人",enemiesHtml(v.enemies||[]))+section("新能力",abilitiesHtml(v.abilities||[]))+section("禮包圖",gachaHtml(v.gachaImages||[]))}
 `+footerHtml();
 }
 function batchlogHtml(){
@@ -476,11 +476,13 @@ function render(keepFocus){
     : homeHtml();
   if(keepFocus){const i=$app.querySelector("input[type=search]");if(i){i.focus();try{i.setSelectionRange(sel,sel)}catch(e){}}}
 }
-function go(r){route=r;query="";render();window.scrollTo(0,0);}
+function go(r){route=r;query="";if(r.page==="version"){load();}render();window.scrollTo(0,0);}
 async function load(manual){
   try{
     const unpackPromise=fetch("unpack.json?t="+Date.now(),{cache:"no-store"})
       .then(res=>res.ok?res.json():null).catch(()=>null);
+    const verFile=(route.page==="version"&&route.reg&&route.ver)?`version-${route.reg}-${route.ver}.json`:null;
+    const verPromise=verFile?fetch(verFile+"?t="+Date.now(),{cache:"no-store"}).then(res=>res.ok?res.json():null).catch(()=>null):Promise.resolve(null);
     const catsPromise=fetch("cats.json?t="+Date.now(),{cache:"no-store"})
       .then(res=>res.ok?res.json():null).catch(()=>null);
     const extraPromise=fetch("update-extra.json?t="+Date.now(),{cache:"no-store"})
@@ -491,6 +493,9 @@ async function load(manual){
     if(!res.ok)throw new Error("HTTP "+res.status);
     DATA=await res.json();
     UNPACK=await unpackPromise; CATS=await catsPromise; EXTRA=await extraPromise; POOL=await poolPromise;
+    const VD=await verPromise;
+    if(VD){CATS=VD.cats||CATS;EXTRA=VD.extra||EXTRA;POOL=VD.pool||POOL;POOL_ICONS=null;poolIconsPromise=null;}
+    else if(route.page==="version"&&!(route.reg==="jp"&&String(route.ver)==="16.1")){CATS=null;EXTRA=null;POOL=null;}
     render();
   }catch(err){
     $app.innerHTML=`<div class="alert alert-danger"><div class="alert-body">
