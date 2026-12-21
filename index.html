@@ -281,9 +281,10 @@ function openPool(i){
 function catsSection(){
   if(!CATS)return "";
   const cats=CATS.categories||{};
-  const subs=[["新貓","new","確認"],["新三階","form3","推定"],["新四階","form4","推定"],["新超本能","ultra","推定"],["新本能","talent","推定"]];
+  const subs=[["新貓","new","確認"],["新三階","form3","推定"],["新四階","form4","推定"],["新超本能","ultra","推定"],["新本能","talent","推定"],["設定變更","settingsChanges","確認"]];
   let body=subs.map(([t,k,st])=>`<div class="unpack-sub"><h3>${t}（${(cats[k]||[]).length}）${badge(st)}</h3>${(cats[k]||[]).length?`<div class="avatar-grid">${cats[k].map(c=>catTile(c.no)).join("")}</div>`:'<p class="muted small">無</p>'}</div>`).join("");
-  body+=`<div class="unpack-sub"><h3>數值變更</h3><p class="muted small">與15.7.4比對：除新三階452外，無其他貓數值表變更。點頭像看詳情，數值50等滿寶物。</p></div>`;
+  body+=`<div class="unpack-sub"><h3>等級上限變更（${(cats.maxLevelChanges||[]).length}）${badge("確認")}</h3>${(cats.maxLevelChanges||[]).map(c=>`<div style="display:flex;align-items:center;gap:14px"><div style="width:84px;flex:none">${catTile(c.no)}</div><div style="font-size:18px">Lv50+20 → Lv50+<span style="color:#ff6b6b;font-weight:700">25</span><div class="small muted">ねこシシマイ（圖鑑#730）</div></div></div>`).join("")}</div>`;
+  body+=`<div class="unpack-sub"><h3>數值變更</h3><p class="muted small">與15.7.4比對：除新三階外，無其他貓數值表變更。點頭像看詳情，數值50等滿寶物。缺圖深查：うしわか丸三階、海王神ポセイドン、ネコ大根在16.1.1／15.7.4／14.7.2三包皆無圖、無圖集、無模型，官網圖亦無，無法組圖；聯組成員樹の精霊コモリ二階已用舊包圖集組圖補上。</p></div>`;
   return section("貓",body);
 }
 function extraSections(v){
