@@ -294,14 +294,14 @@ function extraSections(v){
     <div class="avatar-grid" style="margin-top:8px">${(combo.members||[]).map(m=>catTile(m.catNum)).join("")}</div></div>`:'<p class="muted">尚無紀錄</p>';
   const enemies=(EXTRA.enemies||[]).map(e=>`<span class="enemy"><img loading="lazy" src="${esc(e.iconUrl)}" alt="${esc(e.name)}"><span class="enemy-name">#${esc(e.num)} ${esc(e.name)}</span>${badge(e.status)}</span>`).join("");
   const gacha=POOL?`<div class="gacha-grid">${POOL.pools.map((p,i)=>`<button class="gacha-tile" onclick="openPool(${i})"><img loading="lazy" src="${esc(p.banner)}" alt="${esc(p.name)}"><div style="padding-top:6px"><strong>${esc(p.name)}</strong> ${badge(p.status.startsWith("確認")?"確認":"推定")}<div class="small muted">可抽 ${p.total} 隻，點開看</div></div></button>`).join("")}</div>`:"";
-  const groups=(EXTRA.stages&&EXTRA.stages.groups||[]).map(g=>`<div class="unpack-sub"><h3>${esc(g.key)} ${esc(g.label)}（${esc(g.count)}）</h3>${g.count?stagesHtml(g.items.map(it=>({key:it.key,num:it.num,name:it.mapName,url:it.url,detail:it.detail}))):'<p class="muted small">無新增</p>'}</div>`).join("");
+  const groups=(EXTRA.stages&&EXTRA.stages.groups||[]).filter(g=>g.count).map(g=>`<div class="unpack-sub"><h3>${esc(g.key)} ${esc(g.label)}（${esc(g.count)}）</h3>${g.count?stagesHtml(g.items.map(it=>({key:it.key,num:it.num,name:it.mapName,url:it.url,detail:it.detail}))):'<p class="muted small">無新增</p>'}</div>`).join("");
   return section("新聯組（1）",comboHtml)
     +section(`新敵人（${(EXTRA.enemies||[]).length}）`,`<div class="enemy-grid" style="--cols:6">${enemies}</div><p class="small muted">803 名稱原文為ダミー，正式名稱未確認。</p>`)
     +section(`新轉蛋（${POOL?POOL.pools.length:0}）`,gacha||'<p class="muted">尚無紀錄</p>')
     +section(`新關卡（${EXTRA.stages?EXTRA.stages.total:0}）`,groups)
     +section("新能力",abilitiesHtml(v.abilities||[]))
     +section("新等排獎勵",EXTRA.rankRewards?`<p class="small muted">${esc(EXTRA.rankRewards.note)} ${badge(EXTRA.rankRewards.status)}</p>`+EXTRA.rankRewards.items.map(r=>`<div class="unpack-item"><span class="badge badge-outline">${esc(r.rank)}</span><span>${esc(r.text)}</span></div>`).join(""):'<p class="muted">尚無紀錄</p>')
-    +section("新任務",EXTRA.missions?`<p class="small muted">${esc(EXTRA.missions.note)} ${badge(EXTRA.missions.status)}</p>`+EXTRA.missions.items.map(m=>`<div class="unpack-item"><span>${esc(m.name)}</span><span class="small muted">${esc(m.reward)}</span></div>`).join(""):'<p class="muted">尚無紀錄</p>')
+    +section(`新任務（${EXTRA.missions?EXTRA.missions.items.length:0}）`,EXTRA.missions?`<p class="small muted">${esc(EXTRA.missions.note)} ${badge(EXTRA.missions.status)}</p>`+(EXTRA.missions.groups||[{label:"特別任務",count:EXTRA.missions.items.length,items:EXTRA.missions.items}]).filter(g=>g.count).map(g=>`<div class="unpack-sub"><h3>${esc(g.label)}（${esc(g.count)}）</h3>`+g.items.map(m=>`<div class="unpack-item"><span>${esc(m.name)}</span><span class="small muted">${esc(m.reward)}</span></div>`).join("")+"</div>").join(""):'<p class="muted">尚無紀錄</p>')
     +section("禮包圖",gachaHtml(v.gachaImages||[]));
 }
 function versionHtml(reg,ver){
