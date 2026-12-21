@@ -48,6 +48,13 @@ details summary{cursor:pointer;font-weight:700}
 .unpack-item{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-top:1px solid color-mix(in srgb,currentColor 10%,transparent)}
 .unpack-item:first-of-type{border-top:none}
 .unpack-item .badge{flex:none;margin-top:1px}
+.cat{border-top:1px solid var(--xh-border);padding:12px 0}.cat:first-of-type{border-top:none}
+.cat-head{display:flex;gap:12px;align-items:center}.cat-icon{width:64px;height:64px;object-fit:contain;flex:none;background:#0d1117;border-radius:8px}
+.cat-noimg{width:64px;height:64px;flex:none;display:flex;align-items:center;justify-content:center;background:#0d1117;border-radius:8px;color:var(--xh-muted);font-size:12px}
+.deploy{width:256px;max-width:100%;height:64px;object-fit:contain;object-position:left;background:#0d1117;border-radius:8px;margin-top:8px}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px;margin:8px 0}
+.stat{background:#0d1117;border:1px solid var(--xh-border);border-radius:8px;padding:6px 8px}.stat b{display:block;font-size:15px}.stat span{font-size:12px;color:var(--xh-muted)}
+.enemy-name{font-size:12px;line-height:1.3}
 footer{margin-top:28px}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
@@ -91,7 +98,7 @@ input,select,textarea{background:var(--xh-card)!important;color:var(--xh-text)!i
 <script>
 "use strict";
 const $app=document.getElementById("app");
-let DATA=null, UNPACK=null, route={page:"home"}, query="";
+let DATA=null, UNPACK=null, CATS=null, EXTRA=null, route={page:"home"}, query="";
 const REGIONS={jp:{label:"JA 日版",short:"JA"},tw:{label:"TW 台版",short:"TW"}};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function fmtTime(iso){if(!iso)return"—";const d=new Date(iso);if(isNaN(d))return esc(iso);
@@ -189,19 +196,64 @@ function unpackHtml(reg,ver){
   const note=[entry.note,entry.unknown].filter(Boolean).join(" ");
   return section("拆包更新",`${note?`<p class="small muted">${esc(note)}</p>`:""}${subs||'<p class="muted">尚無紀錄</p>'}`);
 }
+
+function badge(st){return `<span class="badge ${st==="確認"?"badge-success":"badge-outline"}">${esc(st||"推定")}</span>`;}
+function catFormHtml(f){
+  const st=f.stats||{};
+  const rows=[["體力（基礎）",st.hpBase],["攻擊（基礎）",st.attackBase],["射程",st.range],["速度",st.speed],["成本（推定）",st.costDisplayEstimate],["再生產",st.respawnSecEstimate!=null?st.respawnSecEstimate+"秒":"—"],["擊退次數",st.knockbacks],["前搖",st.foreswingFrames!=null?st.foreswingFrames+"幀":"—"]];
+  const ab=(f.abilities||[]).map(a=>esc(a.label)+(a.chancePct!=null?` ${a.chancePct}%`:"")+(a.durationFrames!=null?`／${a.durationFrames}幀`:"")+(a.chanceBonusPct!=null?` +${a.chanceBonusPct}%`:"")).join("・");
+  return `<div style="margin-top:10px"><strong>${f.form}階 ${esc(f.name)}</strong>
+  ${f.images&&f.images.deploy?`<div><img class="deploy" loading="lazy" src="${esc(f.images.deploy.path)}" alt="${esc(f.name)}"></div>`:""}
+  <div class="stats">${rows.map(r=>`<div class="stat"><span>${r[0]}</span><b>${esc(r[1]??"—")}</b></div>`).join("")}</div>
+  ${f.traits&&f.traits.length?`<div class="small">對屬：${f.traits.map(esc).join("、")}</div>`:""}
+  ${ab?`<div class="small">能力：${ab}</div>`:""}
+  ${f.description&&f.description.length?`<div class="small muted">${f.description.map(esc).join("／")}</div>`:""}</div>`;
+}
+function catHtml(c,status){
+  const forms=(c.forms||[]).filter(f=>!f.isPlaceholder);
+  const iconForm=forms.find(f=>f.images&&f.images.icon);
+  const talents=[...(c.talents||[]).map(t=>["本能",t]),...(c.ultraTalents||[]).map(t=>["超本能",t])];
+  return `<div class="cat"><div class="cat-head">
+    ${iconForm?`<img class="cat-icon" loading="lazy" src="${esc(iconForm.images.icon.path)}" alt="">`:`<span class="cat-noimg">缺圖</span>`}
+    <span><strong>#${esc(c.no)} ${forms.map(f=>esc(f.name)).join(" → ")}</strong>
+    <div class="small muted">${esc(c.rarity&&c.rarity.label||"")} ${badge(status)}</div></span></div>
+    ${forms.map(catFormHtml).join("")}
+    ${talents.length?`<div class="small" style="margin-top:8px">${talents.map(x=>`<div>${x[0]}：${esc(x[1].description)}（Lv上限 ${esc(x[1].maxLevel)}）</div>`).join("")}</div>`:""}
+  </div>`;
+}
+function catsSection(){
+  if(!CATS)return "";
+  const cats=CATS.categories||{};
+  const subs=[["新貓","new","確認"],["新三階","form3","推定"],["新四階","form4","推定"],["新超本能","ultra","推定"],["新本能","talent","推定"]];
+  let body=subs.map(([t,k,st])=>`<div class="unpack-sub"><h3>${t}（${(cats[k]||[]).length}）</h3>${(cats[k]||[]).length?cats[k].map(c=>catHtml(c,st)).join(""):'<p class="muted small">無</p>'}</div>`).join("");
+  body+=`<div class="unpack-sub"><h3>數值變更</h3><p class="muted small">未知：16.0 包缺資料包，無法比對，不推測。體力/攻擊為拆包基礎值，非滿級。</p></div>`;
+  return section("貓",body);
+}
+function extraSections(v){
+  if(!EXTRA)return "";
+  const combo=EXTRA.combo;
+  const comboHtml=combo?`<div class="cat"><strong>${esc(combo.name)}</strong> ${badge(combo.status)}
+    <div class="small">${esc(combo.effect)}${esc(combo.effectLevel||"")} ${esc(combo.effectValue||"")}</div>
+    <div class="row" style="margin-top:8px">${(combo.members||[]).map(m=>`<span style="text-align:center;width:84px"><span class="cat-noimg" style="margin:0 auto">缺圖</span><span class="small">#${esc(m.catNum)} ${esc(m.name)}</span></span>`).join("")}</div></div>`:'<p class="muted">尚無紀錄</p>';
+  const enemies=(EXTRA.enemies||[]).map(e=>`<span class="enemy"><img loading="lazy" src="${esc(e.iconUrl)}" alt="${esc(e.name)}"><span class="enemy-name">#${esc(e.num)} ${esc(e.name)}</span>${badge(e.status)}</span>`).join("");
+  const gacha=(EXTRA.gacha||[]).map(g=>`<figure class="banner"><img loading="lazy" src="${esc(g.bannerUrl)}" alt="${esc(g.name)}" onerror="this.remove()"><figcaption><strong>${esc(g.code)} ${esc(g.name)}</strong> ${badge(g.status)}</figcaption></figure>`).join("");
+  const groups=(EXTRA.stages&&EXTRA.stages.groups||[]).map(g=>`<div class="unpack-sub"><h3>${esc(g.key)} ${esc(g.label)}（${esc(g.count)}）</h3>${g.count?stagesHtml(g.items.map(it=>({key:it.key,num:it.num,name:it.mapName,url:it.url,detail:it.detail}))):'<p class="muted small">無新增</p>'}</div>`).join("");
+  return section("新聯組（1）",comboHtml)
+    +section(`新敵人（${(EXTRA.enemies||[]).length}）`,`<div class="enemy-grid" style="--cols:6">${enemies}</div><p class="small muted">803 名稱原文為ダミー，正式名稱未確認。</p>`)
+    +section(`新轉蛋（${(EXTRA.gacha||[]).length}）`,gacha||'<p class="muted">尚無紀錄</p>')
+    +section(`新關卡（${EXTRA.stages?EXTRA.stages.total:0}）`,groups)
+    +section("新能力",abilitiesHtml(v.abilities||[]))
+    +section("禮包圖",gachaHtml(v.gachaImages||[]));
+}
 function versionHtml(reg,ver){
   const vers=versionsOf(reg), v=vers.find(x=>String(x.version)===String(ver))||vers[0];
   if(!v)return header()+`<p class="muted">找不到這個版本。</p>`;
   return header()+`<div class="row"><button class="btn btn-quiet btn-sm" onclick="go({page:'region',reg:'${reg}'})">← ${REGIONS[reg].short}</button>
     <span class="heading heading-lg">${REGIONS[reg].short} v${esc(v.version)}</span></div>
     <div class="chips">${vers.map(x=>`<button class="btn btn-sm ${x===v?"btn-primary":""}" onclick="go({page:'version',reg:'${reg}',ver:'${esc(x.version)}'})">v${esc(x.version)}</button>`).join("")}</div>
-    <input class="input input-lg search" type="search" placeholder="搜尋關卡、敵人編號…" value="${esc(query)}"
+    <input class="input input-lg search" type="search" placeholder="搜尋…" value="${esc(query)}"
       oninput="query=this.value;render(true)">
-    ${unpackHtml(reg,v.version)}
-    ${section("新關卡",stagesHtml(v.stages||[]))}
-    ${section("新敵人",enemiesHtml(v.enemies||[]))}
-    ${section("新能力",abilitiesHtml(v.abilities||[]))}
-    ${section("禮包圖",gachaHtml(v.gachaImages||[]))}
+    ${(reg==="jp"&&String(v.version)==="16.1"&&CATS&&EXTRA)?catsSection()+extraSections(v):unpackHtml(reg,v.version)+section("新關卡",stagesHtml(v.stages||[]))+section("新敵人",enemiesHtml(v.enemies||[]))+section("新能力",abilitiesHtml(v.abilities||[]))+section("禮包圖",gachaHtml(v.gachaImages||[]))}
 `+footerHtml();
 }
 function batchlogHtml(){
@@ -249,10 +301,14 @@ async function load(manual){
   try{
     const unpackPromise=fetch("unpack.json?t="+Date.now(),{cache:"no-store"})
       .then(res=>res.ok?res.json():null).catch(()=>null);
+    const catsPromise=fetch("cats.json?t="+Date.now(),{cache:"no-store"})
+      .then(res=>res.ok?res.json():null).catch(()=>null);
+    const extraPromise=fetch("update-extra.json?t="+Date.now(),{cache:"no-store"})
+      .then(res=>res.ok?res.json():null).catch(()=>null);
     const res=await fetch("data.json?t="+Date.now(),{cache:"no-store"});
     if(!res.ok)throw new Error("HTTP "+res.status);
     DATA=await res.json();
-    UNPACK=await unpackPromise;
+    UNPACK=await unpackPromise; CATS=await catsPromise; EXTRA=await extraPromise;
     render();
   }catch(err){
     $app.innerHTML=`<div class="alert alert-danger"><div class="alert-body">
@@ -261,6 +317,7 @@ async function load(manual){
       <button class="btn" onclick="load(true)">重新抓取</button></div>`+footerHtml();
   }
 }
+if(location.hash==="#jp161")route={page:"version",reg:"jp",ver:"16.1"};
 load();
 setInterval(()=>{if(DATA)load();},5*60*1000);
 </script>
