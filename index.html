@@ -24,9 +24,9 @@ a{-webkit-tap-highlight-color:transparent}
 .entry{width:100%;text-align:left;cursor:pointer}
 .entry h2{margin:0;font-size:2rem;font-weight:900}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
-.enemy-grid{display:grid;grid-template-columns:repeat(var(--cols,10),1fr);gap:6px 4px;width:100%}
+.enemy-grid{display:grid;grid-template-columns:repeat(var(--cols,10),1fr);gap:8px;width:100%}
 .enemy{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;text-align:center}
-.enemy img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:8px}
+.enemy img{width:100%;max-width:72px;height:auto;aspect-ratio:110/85;object-fit:cover;border-radius:8px;background:#0d1117}
 .enemy .num{font-size:clamp(.55rem,2.4vw,.78rem);opacity:.72;white-space:nowrap}
 .stage{border-top:1px solid color-mix(in srgb,currentColor 14%,transparent);padding:10px 0}
 .stage:first-of-type{border-top:none}
