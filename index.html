@@ -66,6 +66,14 @@ details summary{cursor:pointer;font-weight:700}
 @media(min-width:700px){.modal-bg{align-items:center}.modal{border-radius:16px}}
 
 footer{margin-top:28px}
+
+/* 統一間距/卡片 */
+.section{margin:14px 0;padding:14px}
+.unpack-sub{margin:12px 0}
+.unpack-sub h3{margin:0 0 8px;font-size:15px}
+.avatar-grid{gap:8px}
+.enemy{background:none;border:0;color:inherit;cursor:pointer;padding:4px}
+.stats{gap:8px}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0d1117">
@@ -137,7 +145,7 @@ function enemyImg(e){
   const main=e.url&&e.url.includes("enemy_icon_")?e.url.replace(/enemy_icon_\d+\.png/,"enemy_icon_"+num+".png"):e.url;
   const alt=e.altUrl?e.altUrl.replace(/enemy_icon_\d+\.png/,"enemy_icon_"+num+".png"):"";
   const fallback=`<span class='badge badge-outline'>${esc(e.num)}</span>`;
-  return `<span class="enemy"><img loading="lazy" src="${esc(main)}" alt="敵人 ${esc(e.num)}" onerror="if('${esc(alt)}'&&!this.dataset.alt){this.dataset.alt=1;this.src='${esc(alt)}'}else{this.outerHTML='${fallback}'}"><span class="num">#${esc(e.num)}</span></span>`;
+  return `<button class="enemy" onclick="openEnemy(${e.num},${e.mult||'null'})"><img loading="lazy" src="${esc(main)}" alt="敵人 ${esc(e.num)}" onerror="if('${esc(alt)}'&&!this.dataset.alt){this.dataset.alt=1;this.src='${esc(alt)}'}else{this.outerHTML='${fallback}'}"><span class="num">#${esc(e.num)}${e.mult?` ${e.mult}%`:""}</span></button>`;
 }
 function enemyGrid(items){
   const cols=Math.max(6,Math.min(10,items.length));
@@ -369,6 +377,20 @@ async function openCat(no,push=true){await loadPoolIcons();
       ${descHtml(ff.description)}</div>`;}).join("")}
     ${talentsHtml(talents)}`,push);
 }
+let ENEMY_MULT=null;
+function openEnemy(num,stageMult,push=true){
+  const e=(EXTRA&&EXTRA.enemies||[]).find(x=>x.num===num);
+  if(!e||!e.stats){return;}
+  const max=e.maxMult||100;
+  const mult=stageMult!=null?stageMult:(ENEMY_MULT===null?100:ENEMY_MULT);
+  const st=e.stats, hp=Math.round(st.hp*mult/100), atk=Math.round(st.atk*mult/100);
+  const toggle=stageMult!=null?`<span class="level-toggle"><button class="btn btn-quiet btn-sm on">${mult}%</button></span>`
+    :`<span class="level-toggle">${[100,max].filter((v,i,a)=>a.indexOf(v)===i).map(m=>`<button class="btn btn-quiet btn-sm${mult===m?" on":""}" onclick="ENEMY_MULT=${m};openEnemy(${num},null,false)">${m===100?"100%":"最高 "+m+"%"}</button>`).join("")}</span>`;
+  const rows=[["體力",hp],["攻擊",atk],["射程",st.range],["跑速",st.speed],["kb",st.kb],["金錢",st.money]];
+  showModal(`<div class="cat-head"><img class="cat-icon" src="${esc(e.iconUrl)}" alt="">
+    <span><strong>#${e.num} ${esc(e.name)}</strong>${toggle}<div class="small muted">倍率 ${mult}%</div></span></div>
+    <div class="stats" style="margin-top:12px">${rows.map(r=>`<div class="stat"><span>${r[0]}</span><b>${esc(r[1]??"—")}</b></div>`).join("")}</div>`,push);
+}
 async function openPool(i){await loadPoolIcons();
   const p=POOL.pools[i];if(!p)return;
   showModal(`<img src="${esc(p.banner)}" alt="" style="width:100%;border-radius:10px">
@@ -382,7 +404,7 @@ function catsSection(){
   const subs=[["新貓","new","確認"],["新三階","form3","確認"],["新四階","form4","確認"],["新超本能","ultra","確認"],["新本能","talent","確認"],["設定變更","settingsChanges","確認"]];
   let body=subs.map(([t,k,st])=>`<div class="unpack-sub"><h3>${t}（${(cats[k]||[]).length}）${badge(st)}</h3>${(cats[k]||[]).length?`<div class="avatar-grid">${cats[k].map(c=>catTile(c.no)).join("")}</div>`:'<p class="muted small">無</p>'}</div>`).join("");
   body+=`<div class="unpack-sub"><h3>等級上限變更（${(cats.maxLevelChanges||[]).length}）${badge("確認")}</h3>${(cats.maxLevelChanges||[]).map(c=>`<div style="display:flex;align-items:center;gap:14px"><div style="width:84px;flex:none">${catTile(c.no)}</div><div style="font-size:18px">Lv50+20 → Lv50+<span style="color:#ff6b6b;font-weight:700">25</span><div class="small muted">ねこシシマイ（圖鑑#730）</div></div></div>`).join("")}</div>`;
-  body+=`<div class="unpack-sub"><h3>數值變更</h3><p class="muted small">與16.0.4完整包比對：除新三階うしわか丸（體力7500→9000、攻擊3100→3410）外，無其他貓數值表變更。點頭像看詳情，數值50/60等滿寶物（四階/超本能固定60等最高階）。圖編號已修正（圖檔編號＝圖鑑號，f一階/c二階/s三階），逐張開圖核對。</p></div>`;
+  body+=`<div class="unpack-sub"><h3>數值變更</h3></div>`;
   return section("貓",body);
 }
 function extraSections(v){
@@ -391,16 +413,16 @@ function extraSections(v){
   const comboHtml=combo?`<div class="cat"><strong>${esc(combo.name)}</strong> ${badge(combo.status)}
     <div class="small">${esc(combo.effect)}${esc(combo.effectLevel||"")} ${esc(combo.effectValue||"")}</div>
     <div class="avatar-grid" style="margin-top:8px">${(combo.members||[]).map(m=>catTile(m.catNum,(m.form??0)+1)).join("")}</div></div>`:'<p class="muted">尚無紀錄</p>';
-  const enemies=(EXTRA.enemies||[]).map(e=>`<span class="enemy"><img loading="lazy" src="${esc(e.iconUrl)}" alt="${esc(e.name)}"><span class="enemy-name">#${esc(e.num)} ${esc(e.name)}</span>${badge(e.status)}</span>`).join("");
+  const enemies=(EXTRA.enemies||[]).map(e=>`<button class="enemy" onclick="ENEMY_MULT=null;openEnemy(${e.num},null)"><img loading="lazy" src="${esc(e.iconUrl)}" alt="${esc(e.name)}"><span class="enemy-name">#${esc(e.num)} ${esc(e.name)}</span></button>`).join("");
   const gacha=POOL?`<div class="gacha-grid">${POOL.pools.map((p,i)=>`<button class="gacha-tile" onclick="openPool(${i})"><img loading="lazy" src="${esc(p.banner)}" alt="${esc(p.name)}"><div style="padding-top:6px"><strong>${esc(p.name)}</strong> ${badge(p.status.startsWith("確認")?"確認":"推定")}<div class="small muted">可抽 ${p.total} 隻，點開看</div></div></button>`).join("")}</div>`:"";
   const groups=(EXTRA.stages&&EXTRA.stages.groups||[]).filter(g=>g.count).map(g=>`<div class="unpack-sub"><h3>${esc(g.key)} ${esc(g.label)}（${esc(g.count)}）</h3>${g.count?stagesHtml(g.items.map(it=>({key:it.key,num:it.num,name:it.mapName,url:it.url,detail:it.detail}))):'<p class="muted small">無新增</p>'}</div>`).join("");
   return section("新聯組（1）",comboHtml)
-    +section(`新敵人（${(EXTRA.enemies||[]).length}）`,`<div class="enemy-grid" style="--cols:4">${enemies}</div><p class="small muted">803 名稱原文為ダミー，正式名稱未確認。</p>`)
+    +section(`新敵人（${(EXTRA.enemies||[]).length}）`,`<div class="enemy-grid" style="--cols:4">${enemies}</div>`)
     +section(`新轉蛋（${POOL?POOL.pools.length:0}）`,gacha||'<p class="muted">尚無紀錄</p>')
     +section(`新關卡（${EXTRA.stages?EXTRA.stages.total:0}）`,groups)
     +section("新能力",abilitiesHtml(v.abilities||[]))
-    +section("新等排獎勵",EXTRA.rankRewards?`<p class="small muted">${esc(EXTRA.rankRewards.note)} ${badge(EXTRA.rankRewards.status)}</p>`+EXTRA.rankRewards.items.map(r=>`<div class="unpack-item"><span class="badge badge-outline">${esc(r.rank)}</span><span>${esc(r.text)}</span></div>`).join(""):'<p class="muted">尚無紀錄</p>')
-    +section(`新任務（${EXTRA.missions?EXTRA.missions.items.length:0}）`,EXTRA.missions?`<p class="small muted">${esc(EXTRA.missions.note)} ${badge(EXTRA.missions.status)}</p>`+(EXTRA.missions.groups||[{label:"特別任務",count:EXTRA.missions.items.length,items:EXTRA.missions.items}]).filter(g=>g.count).map(g=>`<div class="unpack-sub"><h3>${esc(g.label)}（${esc(g.count)}）</h3>`+g.items.map(m=>`<div class="unpack-item"><span>${esc(m.name)}</span><span class="small muted">${esc(m.reward)}</span></div>`).join("")+"</div>").join(""):'<p class="muted">尚無紀錄</p>')
+    +section("新等排獎勵",EXTRA.rankRewards?EXTRA.rankRewards.items.map(r=>`<div class="unpack-item"><span class="badge badge-outline">${esc(r.rank)}</span><span>${esc(r.reward||r.text)}</span></div>`).join(""):'<p class="muted">尚無紀錄</p>')
+    +section(`新任務（${EXTRA.missions?EXTRA.missions.items.length:0}）`,EXTRA.missions?(EXTRA.missions.groups||[]).map(g=>`<div class="unpack-sub"><h3>${esc(g.label)}（${esc(g.count)}）</h3>`+g.items.map(m=>`<div class="unpack-item"><span>${esc(m.name)}</span><span class="small muted">${esc(m.reward)}</span></div>`).join("")+"</div>").join(""):'<p class="muted">尚無紀錄</p>')
     +section("禮包圖",gachaHtml(v.gachaImages||[]));
 }
 function versionHtml(reg,ver){
