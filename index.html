@@ -98,6 +98,9 @@ input,select,textarea{background:var(--xh-card)!important;color:var(--xh-text)!i
 .list{background:var(--xh-card);border:1px solid var(--xh-border);border-radius:12px}
 .stage{border-top-color:var(--xh-border)}
 .badge-outline{border-color:var(--xh-border)!important;color:var(--xh-muted)!important}
+.ability-line{display:flex;align-items:center;gap:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:2px 0}.ability-line .ab-text{overflow:hidden;text-overflow:ellipsis}
+.talent-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}.talent{display:flex;gap:6px;align-items:flex-start;background:#0d1117;border:1px solid var(--xh-border);border-radius:8px;padding:6px;font-size:12px;line-height:1.35}.talent b{display:block;font-size:12px}
+.unit-toggle{display:inline-flex;gap:4px}.unit-toggle button{padding:2px 10px}
 </style>
 </head>
 <body>
@@ -108,6 +111,7 @@ input,select,textarea{background:var(--xh-card)!important;color:var(--xh-text)!i
 <script>
 "use strict";
 const $app=document.getElementById("app");
+let TIME_UNIT="f";
 let DATA=null, UNPACK=null, CATS=null, EXTRA=null, POOL=null, POOL_ICONS=null, poolIconsPromise=null, modalStack=[], route={page:"home"}, query="";
 const REGIONS={jp:{label:"JA 日版",short:"JA"},tw:{label:"TW 台版",short:"TW"}};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -129,7 +133,7 @@ function watchersOf(reg){return (DATA.watchers||[]).filter(w=>w.region===reg);}
 function findsOf(reg){return (DATA.finds||[]).filter(f=>f.region===reg);}
 function header(){
   return `<div class="row between"><span class="small muted">資料更新於 ${fmtTime(DATA.updatedAt)}（台北時間）</span>
-  <button class="btn btn-quiet btn-sm" onclick="load(true)">立即更新</button></div>`;
+  <span class="unit-toggle"><button class="btn btn-quiet btn-sm" onclick="setTimeUnit('f')">f</button><button class="btn btn-quiet btn-sm" onclick="setTimeUnit('s')">s</button></span><button class="btn btn-quiet btn-sm" onclick="load(true)">立即更新</button></div>`;
 }
 function homeHtml(){
   const cards=Object.keys(REGIONS).map(reg=>{
@@ -214,12 +218,13 @@ const TRAIT_ICON={"赤い敵":1,"浮いてる敵":2,"黒い敵":3,"天使":4,"�
 const ABILITY_ICON={"攻撃力を下げる":1,"動きを止める":3,"動きを遅くする":4,"めっぽう強い":9,"打たれ強い":10,"超ダメージ":12,"ふっとばす":13,"遠方／全方位範圍":18,"極ダメージ":31,"攻撃を無効化":33,"超生命体特効":40,"超獣特効":42,"爆波":48,"妨害効果アップ（體力低下時）":52};
 function traitIcon(t){const n=TRAIT_ICON[t];return n?`<img class="fx-icon" src="${FX_ICONS["target"+n]}" alt="">`:"";}
 function abilityIcon(label){const n=ABILITY_ICON[label];return n?`<img class="fx-icon" src="${FX_ICONS["icon"+n]}" alt="">`:"";}
-function fs(f){return f==null?"—":f+"幀（"+(f/30).toFixed(2)+"秒）";}
+function fs(f){return f==null?"—":(TIME_UNIT==="f"?f+"f":(f/30).toFixed(2)+"s");}
+function setTimeUnit(u){TIME_UNIT=u;render();}
 const ABILITY_MULT={"超ダメージ":[4,null],"極ダメージ":[6,null],"めっぽう強い":[1.8,2.5],"打たれ強い":[null,5],"超打たれ強い":[null,7],"超生命体特効":[1.6,1/0.7],"超獣特効":[2.5,1/0.6]};
 function abilityLine(a,hp,atk){
   let s=esc(a.label);
   if(a.chancePct!=null)s+=` ${a.chancePct}%`;
-  if(a.durationFrames!=null)s+=`／${a.durationFrames}幀`;
+  if(a.durationFrames!=null)s+=`／${fs(a.durationFrames)}`;
   if(a.reductionPct!=null)s+=` 攻擊力-${a.reductionPct}%`;
   if(a.rangeMin!=null&&a.rangeMax!=null)s+=` ${a.rangeMin}~${a.rangeMax}`;
   if(a.range!=null)s+=` 範圍${a.range}`;
@@ -234,6 +239,26 @@ function abilityLine(a,hp,atk){
 }
 function traitsHtml(traits){return traits&&traits.length?`<div class="small trait-row" style="margin-top:6px"><span>對屬：</span>${traits.map(t=>`<span class="trait">${traitIcon(t)}${esc(t)}</span>`).join("")}</div>`:"";}
 function descHtml(desc){return desc&&desc.length?`<div class="small muted">${desc.map(d=>esc(d).replace(/[／/]/g,"<br>")).join("<br>")}</div>`:"";}
+
+function talentValue(t){
+  const p=t.rawParams||{}, vals=Object.entries(p).filter(([k])=>k.startsWith("max_")).map(([k,v])=>v);
+  const d=t.description||"";
+  if(d.includes("基本体力")||d.includes("基本攻撃力"))return vals.length?`+${vals[0]}%（每級+${Math.round(vals[0]/t.maxLevel*10)/10}%）`:"";
+  if(d.includes("確率"))return vals.length?`機率${vals[0]}%`:"";
+  if(d.includes("時間"))return vals.length>1?`${vals[0]}%／${fs(vals[1])}`:"";
+  if(d.includes("軽減")||d.includes("耐性"))return vals.length?`輕減${vals[0]}%`:"";
+  return vals.length?vals.join("／"):"";
+}
+function talentIcon(t){
+  const d=t.description||"";
+  const map=[["攻撃力ダウン","攻撃力を下げる"],["古代の呪い無効",null],["波動ダメージ無効",null],["攻撃無効","攻撃を無効化"],["動きを止める耐性","動きを止める"],["渾身の一撃",null],["毒撃ダメージ無効",null],["天使",null]];
+  for(const [k,label] of map){if(d.includes(k)&&label)return abilityIcon(label);}
+  return "";
+}
+function talentsHtml(talents){
+  if(!talents.length)return "";
+  return `<div class="talent-grid">${talents.map(x=>`<div class="talent">${talentIcon(x[1])}<span><b>${x[0]} Lv上限${esc(x[1].maxLevel)}${talentValue(x[1])?"・"+esc(talentValue(x[1])):""}</b>${esc((x[1].description||"").split("／")[0])}</span></div>`).join("")}</div>`;
+}
 function catFormHtml(f){
   const st=f.stats||{};
   const atk50=st.attackBase!=null?Math.round(st.attackBase*27):null;
@@ -255,7 +280,7 @@ function catHtml(c,status){
     <span><strong>#${esc(c.no)} ${forms.map(f=>esc(f.name)).join(" → ")}</strong>
     <div class="small muted">${esc(c.rarity&&c.rarity.label||"")} ${badge(status)}</div></span></div>
     ${forms.map(catFormHtml).join("")}
-    ${talents.length?`<div class="small" style="margin-top:8px">${talents.map(x=>`<div>${x[0]}：${esc(x[1].description)}（Lv上限 ${esc(x[1].maxLevel)}）</div>`).join("")}</div>`:""}
+    ${talentsHtml(talents)}
   </div>`;
 }
 
@@ -264,10 +289,11 @@ function featuredCat(no){if(!CATS)return null;for(const k in CATS.categories){co
 function poolIcon(file){return file&&POOL_ICONS?POOL_ICONS[file]||"":"";}
 function loadPoolIcons(){if(POOL_ICONS)return Promise.resolve(POOL_ICONS);if(!poolIconsPromise)poolIconsPromise=fetch("pool-icons.json").then(r=>r.ok?r.json():{}).then(j=>POOL_ICONS=j).catch(()=>POOL_ICONS={});return poolIconsPromise;}
 function comboMember(no){return EXTRA&&EXTRA.combo?(EXTRA.combo.members||[]).find(m=>m.catNum===no):null;}
-function catTile(no){
+function catTile(no,formOverride){
   const d=catDetail(no), f=featuredCat(no), cm=comboMember(no);
   const name=d?d.name:(f&&f.forms[0]?f.forms[0].name:(cm?cm.name:"#"+no));
-  const icon=(d&&poolIcon(d.iconFile))||(f&&f.tileIcon&&f.tileIcon.path)||(cm&&cm.icon);
+  const formIcon=formOverride&&d&&d.forms[formOverride-1]?poolIcon(d.forms[formOverride-1].iconFile):"";
+  const icon=formIcon||(d&&poolIcon(d.iconFile))||(f&&f.tileIcon&&f.tileIcon.path)||(cm&&cm.icon);
   return `<button class="avatar-tile" onclick="openCat(${no})">${icon?`<img loading="lazy" src="${esc(icon)}" alt="" onerror="this.outerHTML='<span class=cat-noimg>缺圖</span>'">`:`<span class="cat-noimg">缺圖</span>`}<span class="tile-name">#${no-1} ${esc(name)}</span></button>`;
 }
 function showModal(html,push=true){
@@ -290,7 +316,7 @@ async function openCat(no){await loadPoolIcons();
   showModal(`<div class="cat-head">${headIcon?`<img class="cat-icon" src="${esc(headIcon)}" alt="" onerror="this.outerHTML='<span class=cat-noimg>缺圖</span>'">`:`<span class="cat-noimg">缺圖</span>`}
     <span><strong>#${no-1} ${esc(d?d.name:"")}</strong><div class="small muted">${esc(d?d.rarity:"")}・數值50等滿寶物</div></span></div>
     ${forms.map((fm,i)=>{const ff=fforms[i]||{};
-      const rows=[["體力",fm.hp50],["攻擊",fm.atk50],["DPS",fm.atk50!=null&&fm.tba?Math.round(fm.atk50/(fm.tba/30)):"—"],["射程",fm.range],["跑速",fm.speed],["kb",fm.kb??"—"],["成本",fm.cost],["再生產",fm.respawn!=null?fm.respawn+"秒":"—"],["前搖",fs(fm.foreswing)],["後搖",fs(fm.backswing)],["攻擊間隔",fs(fm.interval)],["攻擊週期",fs(fm.tba)]];
+      const rows=[["體力",fm.hp50],["攻擊",fm.atk50],["DPS",fm.atk50!=null&&fm.tba?Math.round(fm.atk50/(fm.tba/30)):"—"],["射程",fm.range],["跑速",fm.speed],["kb",fm.kb??"—"],["成本",fm.cost],["再生產",fm.respawn!=null?(TIME_UNIT==="f"?Math.round(fm.respawn*30)+"f":fm.respawn+"s"):"—"],["前搖",fs(fm.foreswing)],["後搖",fs(fm.backswing)],["攻擊間隔",fs(fm.interval)],["攻擊週期",fs(fm.tba)]];
       const ab=(ff.abilities||[]).map(a=>abilityLine(a,fm.hp50,fm.atk50)).join("");
       return `<div style="margin-top:12px"><strong>${fm.form}階 ${esc(fm.name)}</strong>
       ${ff.images&&ff.images.deploy?`<div><img class="deploy" src="${esc(ff.images.deploy.path)}" alt=""></div>`:(poolIcon(fm.iconFile)?`<div><img class="deploy" style="width:110px;height:85px" src="${esc(poolIcon(fm.iconFile))}" alt=""></div>`:"")}
@@ -298,7 +324,7 @@ async function openCat(no){await loadPoolIcons();
       ${traitsHtml(ff.traits)}
       ${ab?`<div class="small" style="margin-top:6px"><div>能力：</div>${ab}</div>`:""}
       ${descHtml(ff.description)}</div>`;}).join("")}
-    ${talents.length?`<div class="small" style="margin-top:8px">${talents.map(x=>`<div>${x[0]}：${esc(x[1].description)}（Lv上限 ${esc(x[1].maxLevel)}）</div>`).join("")}</div>`:""}`);
+    ${talentsHtml(talents)}`);
 }
 async function openPool(i){await loadPoolIcons();
   const p=POOL.pools[i];if(!p)return;
@@ -321,7 +347,7 @@ function extraSections(v){
   const combo=EXTRA.combo;
   const comboHtml=combo?`<div class="cat"><strong>${esc(combo.name)}</strong> ${badge(combo.status)}
     <div class="small">${esc(combo.effect)}${esc(combo.effectLevel||"")} ${esc(combo.effectValue||"")}</div>
-    <div class="avatar-grid" style="margin-top:8px">${(combo.members||[]).map(m=>catTile(m.catNum)).join("")}</div></div>`:'<p class="muted">尚無紀錄</p>';
+    <div class="avatar-grid" style="margin-top:8px">${(combo.members||[]).map(m=>catTile(m.catNum,(m.form??0)+1)).join("")}</div></div>`:'<p class="muted">尚無紀錄</p>';
   const enemies=(EXTRA.enemies||[]).map(e=>`<span class="enemy"><img loading="lazy" src="${esc(e.iconUrl)}" alt="${esc(e.name)}"><span class="enemy-name">#${esc(e.num)} ${esc(e.name)}</span>${badge(e.status)}</span>`).join("");
   const gacha=POOL?`<div class="gacha-grid">${POOL.pools.map((p,i)=>`<button class="gacha-tile" onclick="openPool(${i})"><img loading="lazy" src="${esc(p.banner)}" alt="${esc(p.name)}"><div style="padding-top:6px"><strong>${esc(p.name)}</strong> ${badge(p.status.startsWith("確認")?"確認":"推定")}<div class="small muted">可抽 ${p.total} 隻，點開看</div></div></button>`).join("")}</div>`:"";
   const groups=(EXTRA.stages&&EXTRA.stages.groups||[]).filter(g=>g.count).map(g=>`<div class="unpack-sub"><h3>${esc(g.key)} ${esc(g.label)}（${esc(g.count)}）</h3>${g.count?stagesHtml(g.items.map(it=>({key:it.key,num:it.num,name:it.mapName,url:it.url,detail:it.detail}))):'<p class="muted small">無新增</p>'}</div>`).join("");
