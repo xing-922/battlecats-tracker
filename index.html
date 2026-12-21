@@ -274,7 +274,7 @@ function abilityLine(a,hp,atk,dps){
   if(a.thresholdPct!=null)s+=` 體力${a.thresholdPct}%以下`;
   if(a.chanceBonusPct!=null)s+=` 機率+${a.chanceBonusPct}%`;
   const m=ABILITY_MULT[a.label];
-  if(m&&["超生命体特効","超賢者特効","超獣特効"].includes(a.label)&&hp!=null&&atk!=null){const sub=`(hp${Math.round(hp*m[1])}/atk${Math.round(atk*m[0])}${dps!=null?`/dps${Math.round(dps*m[0])}`:""})`;return `<div class="ability-line" title="${esc(s+" "+sub)}">${abilityIcon(a.label)}<span class="ab-text">${s}</span></div><div class="ability-sub">${sub}</div>`;}
+  if(m&&["超生命体特効","超賢者特効","超獣特効","めっぽう強い"].includes(a.label)&&hp!=null&&atk!=null){const sub=`(hp${Math.round(hp*m[1])}/atk${Math.round(atk*m[0])}${dps!=null?`/dps${Math.round(dps*m[0])}`:""})`;return `<div class="ability-line" title="${esc(s+" "+sub)}">${abilityIcon(a.label)}<span class="ab-text">${s}</span></div><div class="ability-sub">${sub}</div>`;}
   else if(m){const parts=[];
     if(m[0]!=null&&atk!=null)parts.push(`攻擊:${Math.round(atk*m[0])}${dps!=null?` dps:${Math.round(dps*m[0])}`:""}（×${m[0]}）`);
     if(m[1]!=null&&hp!=null)parts.push(`hp:${Math.round(hp*m[1])}（×${Math.round(m[1]*100)/100}）`);
@@ -288,6 +288,7 @@ function talentValue(t){
   const p=t.rawParams||{}, vals=Object.entries(p).filter(([k])=>k.startsWith("max_")).map(([k,v])=>v);
   const d=t.description||"";
   if(d.includes("基本体力")||d.includes("基本攻撃力"))return vals.length?`+${vals[0]}%（每級+${Math.round(vals[0]/t.maxLevel*10)/10}%）`:"";
+  if(d.includes("攻撃力ダウン")&&d.includes("強化"))return vals.length?`機率+${vals[0]}%${t.atkDownReductionPct!=null?` 降${t.atkDownReductionPct}%`:""}`:"";
   if(d.includes("確率"))return vals.length?`機率${vals[0]}%`:"";
   if(d.includes("時間"))return vals.length>1?`${vals[0]}%／${fs(vals[1])}`:"";
   if(d.includes("軽減")||d.includes("耐性"))return vals.length?`輕減${vals[0]}%`:"";
@@ -314,10 +315,10 @@ function talentsHtml(talents){
   return ["本能","超本能"].map(kind=>{
     const items=talents.filter(x=>x[0]===kind);
     if(!items.length)return "";
-    return `<div class="talent-group"><h4>${kind}</h4><div class="talent-list">${items.map(x=>{
+    const npSum=items.reduce((a,x)=>a+(x[1].npTotal||0),0);return `<div class="talent-group"><h4>${kind}${npSum?`（總共 ${npSum} NP）`:""}</h4><div class="talent-list">${items.map(x=>{
       const t=x[1], val=talentValue(t);
       const desc=(t.description||"").replace(/／/g,"・");
-      return `<div class="talent">${talentIcon(t)||'<span class="t-icon-none"></span>'}<span class="talent-main"><div class="talent-name">${esc(talentName(t))}</div><div class="talent-desc" title="${esc(desc)}">${esc(desc)}</div></span><span class="talent-chip">${val?esc(val):""}<small>Lv上限${esc(t.maxLevel)}</small></span></div>`;
+      return `<div class="talent">${talentIcon(t)||'<span class="t-icon-none"></span>'}<span class="talent-main"><div class="talent-name">${esc(talentName(t))}</div><div class="talent-desc" title="${esc(desc)}">${esc(desc)}</div></span><span class="talent-chip">${val?esc(val):""}<small>Lv上限${esc(t.maxLevel)}${t.npTotal!=null?`・${t.npTotal} NP`:""}</small></span></div>`;
     }).join("")}</div></div>`;
   }).join("");
 }
@@ -350,8 +351,8 @@ function catTableHtml(o){
   <th class="ct-label">體力</th><td class="ct-num">${fmtNum(o.hp)}</td><th class="ct-label">kb</th><td class="ct-num">${esc(o.kb??"—")}</td></tr>
   <tr><th class="ct-label">攻擊</th><td class="ct-num">${fmtNum(o.atk)}</td><th class="ct-label">速度</th><td class="ct-num">${esc(o.speed??"—")}</td></tr>
   <tr><th class="ct-label">DPS</th><td class="ct-num">${fmtNum(o.dps)}</td><th class="ct-label">射程</th><td class="ct-num">${esc(o.range??"—")}</td></tr>
-  <tr><th class="ct-label">成本</th><td class="ct-num">${fmtNum(o.cost)}</td><th class="ct-label">攻擊週期</th><td class="ct-num">${fs(o.tba)}</td><th class="ct-label">前搖</th><td class="ct-num">${fs(o.fore)}</td></tr>
-  <tr><th class="ct-label">再生產</th><td class="ct-num">${o.respawn==null?"—":(TIME_UNIT==="f"?Math.round(o.respawn*30)+"f":Number(o.respawn).toFixed(2)+"s")}</td><th class="ct-label">攻擊間隔</th><td class="ct-num">${fs(o.interval)}</td><th class="ct-label">後搖</th><td class="ct-num">${fs(o.back)}</td></tr>
+  <tr><th class="ct-label">成本</th><td class="ct-num">${fmtNum(o.cost)}</td><th class="ct-label">攻頻度</th><td class="ct-num">${fs(o.tba)}</td><th class="ct-label">前搖</th><td class="ct-num">${fs(o.fore)}</td></tr>
+  <tr><th class="ct-label">再生產</th><td class="ct-num">${o.respawn==null?"—":(TIME_UNIT==="f"?Math.round(o.respawn*30)+"f":Number(o.respawn).toFixed(2)+"s")}</td><th class="ct-label">wait</th><td class="ct-num">${fs(o.interval)}</td><th class="ct-label">後搖</th><td class="ct-num">${fs(o.back)}</td></tr>
   <tr><th class="ct-label">特性</th><td colspan="5">${ab}${o.talentAbilities||""}${immunitiesHtml(o.immunities)}${!ab&&!o.talentAbilities&&!(o.immunities||[]).length?"—":""}</td></tr>
   </table>${descHtml(o.description)}`;
 }
@@ -384,14 +385,14 @@ function featuredCat(no){if(!CATS)return null;for(const k in CATS.categories){co
 function poolIcon(file){return file&&POOL_ICONS?POOL_ICONS[file]||"":"";}
 function loadPoolIcons(){if(POOL_ICONS)return Promise.resolve(POOL_ICONS);if(!poolIconsPromise)poolIconsPromise=fetch("pool-icons.json").then(r=>r.ok?r.json():{}).then(j=>POOL_ICONS=j).catch(()=>POOL_ICONS={});return poolIconsPromise;}
 function comboMember(no){return EXTRA&&EXTRA.combo?(EXTRA.combo.members||[]).find(m=>m.catNum===no):null;}
-function catTile(no,formOverride){
+function catTile(no,formOverride,rateText){
   if(!(formOverride>=1&&formOverride<=4))formOverride=null;
   const d=catDetail(no), f=featuredCat(no), cm=comboMember(no);
   const hi=d&&d.forms&&d.forms.length?d.forms[d.forms.length-1]:null;
   const name=formOverride?(d&&d.forms[formOverride-1]?d.forms[formOverride-1].name:(cm?cm.name:"#"+no)):(hi?hi.name:(f&&f.forms[0]?f.forms[0].name:(cm?cm.name:"#"+no)));
   const formIcon=formOverride&&d&&d.forms[formOverride-1]?(d.forms[formOverride-1].icon||poolIcon(d.forms[formOverride-1].iconFile)):"";
   const icon=formOverride?(formIcon||(cm&&cm.icon)):((hi&&(hi.icon||poolIcon(hi.iconFile)))||(d&&(d.icon||poolIcon(d.iconFile)))||(f&&f.tileIcon&&f.tileIcon.path)||(cm&&cm.icon));
-  return `<button class="avatar-tile" onclick="openCat(${no})">${icon?`<img loading="lazy" src="${esc(icon)}" alt="" onerror="this.outerHTML='<span class=cat-noimg>缺圖</span>'">`:`<span class="cat-noimg">缺圖</span>`}<span class="tile-name">#${no-1} ${esc(name)}</span></button>`;
+  return `<button class="avatar-tile" onclick="openCat(${no})">${icon?`<img loading="lazy" src="${esc(icon)}" alt="" onerror="this.outerHTML='<span class=cat-noimg>缺圖</span>'">`:`<span class="cat-noimg">缺圖</span>`}<span class="tile-name">#${no-1} ${esc(name)}${rateText?`<br><span class="small muted">${esc(rateText)}</span>`:""}</span></button>`;
 }
 function showModal(html,push=true){
   closeModalEl();
@@ -457,8 +458,9 @@ async function openPool(i){await loadPoolIcons();
   const p=POOL.pools[i];if(!p)return;
   showModal(`<img src="${esc(p.banner)}" alt="" style="width:100%;border-radius:10px">
     <h3 style="margin:10px 0 4px">${esc(p.name)} ${badge(p.status.startsWith("確認")?"確認":"推定")}</h3>
-    <p class="small muted">可抽到 ${p.total} 隻・點貓看詳情（50/60等滿寶物）</p>
-    ${p.groups.map(g=>`<div class="unpack-sub"><h3>${esc(g.rarity)}（${g.cats.length}）</h3><div class="avatar-grid">${g.cats.map(no=>catTile(no)).join("")}</div></div>`).join("")}`);
+    <p class="small muted">可抽到 ${p.total} 隻・點貓看詳情（50/60等滿寶物）${p.rateNote?`<br>${esc(p.rateNote)}`:""}</p>
+    ${p.groups.some(g=>g.rate!=null)?`<table class="cat-table" style="margin:8px 0"><tr><th class="ct-label">圖示</th><th class="ct-label">項目</th><th class="ct-label">機率</th><th class="ct-label">總和</th><th class="ct-label">實際機率</th></tr>${p.groups.map(g=>{const per=g.rate!=null?g.rate/(g.weightTotal||g.cats.length):null;const first=g.cats[0],fd=catDetail(first),fh=fd&&fd.forms[fd.forms.length-1];const ic=fh&&(fh.icon||poolIcon(fh.iconFile));return `<tr><td class="ct-img" style="width:52px">${ic?`<img loading="lazy" src="${esc(ic)}" alt="">`:""}</td><td class="ct-num">${esc(g.rarity)}</td><td class="ct-num">${per!=null?per.toFixed(3)+"%":"—"}</td><td class="ct-num">${g.cats.length}隻</td><td class="ct-num">${g.rate!=null?g.rate+"%":"—"}</td></tr>`;}).join("")}</table>`:""}
+    ${p.groups.map(g=>`<div class="unpack-sub"><h3>${esc(g.rarity)}（${g.cats.length}）${g.rate!=null?`・${g.rate}%`:""}</h3><div class="avatar-grid">${g.cats.map(no=>catTile(no,null,g.rate!=null?((g.rate*((g.weights&&g.weights[no])||1)/(g.weightTotal||g.cats.length)).toFixed(3)+"%"):"")).join("")}</div></div>`).join("")}`);
 }
 function changeText(c){
   let t=c.changeText||c.changeNote||"";
