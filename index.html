@@ -49,7 +49,7 @@ details summary{cursor:pointer;font-weight:700}
 .unpack-item:first-of-type{border-top:none}
 .unpack-item .badge{flex:none;margin-top:1px}
 .cat{border-top:1px solid var(--xh-border);padding:12px 0}.cat:first-of-type{border-top:none}
-.fx-icon{display:inline-block;width:20px;height:20px;object-fit:contain;vertical-align:-4px;margin-right:4px}.trait-row{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}.trait-row .trait{display:inline-flex;align-items:center;white-space:nowrap}.ability-line{display:flex;align-items:center;flex-wrap:wrap}.cat-head{display:flex;gap:12px;align-items:center}.cat-icon{width:64px;height:64px;object-fit:contain;flex:none;background:#0d1117;border-radius:8px}
+.fx-icon{display:inline-block;width:20px;height:20px;object-fit:contain;vertical-align:-4px;margin-right:4px;flex:none}.trait-row{display:flex;flex-wrap:nowrap;gap:4px 8px;align-items:center;white-space:nowrap;overflow:hidden}.trait-row .trait{display:inline-flex;align-items:center;white-space:nowrap;flex:none}.ability-line{display:flex;align-items:center;flex-wrap:nowrap;white-space:nowrap;overflow:hidden;line-height:1.9}.ability-line .ab-text{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cat-head{display:flex;gap:12px;align-items:center}.cat-icon{width:64px;height:64px;object-fit:contain;flex:none;background:#0d1117;border-radius:8px}
 .cat-noimg{width:64px;height:64px;flex:none;display:flex;align-items:center;justify-content:center;background:#0d1117;border-radius:8px;color:var(--xh-muted);font-size:12px}
 .deploy{width:256px;max-width:100%;height:64px;object-fit:contain;object-position:left;background:#0d1117;border-radius:8px;margin-top:8px}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}
@@ -108,7 +108,7 @@ input,select,textarea{background:var(--xh-card)!important;color:var(--xh-text)!i
 <script>
 "use strict";
 const $app=document.getElementById("app");
-let DATA=null, UNPACK=null, CATS=null, EXTRA=null, POOL=null, modalStack=[], route={page:"home"}, query="";
+let DATA=null, UNPACK=null, CATS=null, EXTRA=null, POOL=null, POOL_ICONS=null, poolIconsPromise=null, modalStack=[], route={page:"home"}, query="";
 const REGIONS={jp:{label:"JA 日版",short:"JA"},tw:{label:"TW 台版",short:"TW"}};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function fmtTime(iso){if(!iso)return"—";const d=new Date(iso);if(isNaN(d))return esc(iso);
@@ -217,7 +217,7 @@ function abilityIcon(label){const n=ABILITY_ICON[label];return n?`<img class="fx
 function fs(f){return f==null?"—":f+"幀（"+(f/30).toFixed(2)+"秒）";}
 const ABILITY_MULT={"超ダメージ":[4,null],"極ダメージ":[6,null],"めっぽう強い":[1.8,2.5],"打たれ強い":[null,5],"超打たれ強い":[null,7],"超生命体特効":[1.6,1/0.7],"超獣特効":[2.5,1/0.6]};
 function abilityLine(a,hp,atk){
-  let s=abilityIcon(a.label)+esc(a.label);
+  let s=esc(a.label);
   if(a.chancePct!=null)s+=` ${a.chancePct}%`;
   if(a.durationFrames!=null)s+=`／${a.durationFrames}幀`;
   if(a.reductionPct!=null)s+=` 攻擊力-${a.reductionPct}%`;
@@ -230,7 +230,7 @@ function abilityLine(a,hp,atk){
     if(m[0]!=null&&atk!=null)parts.push(`攻擊:${Math.round(atk*m[0])}（×${m[0]}）`);
     if(m[1]!=null&&hp!=null)parts.push(`hp:${Math.round(hp*m[1])}（×${Math.round(m[1]*100)/100}）`);
     if(parts.length)s+=` ${parts.join(" ")}`;}
-  return `<div class="ability-line">${s}</div>`;
+  return `<div class="ability-line" title="${esc(s)}">${abilityIcon(a.label)}<span class="ab-text">${s}</span></div>`;
 }
 function traitsHtml(traits){return traits&&traits.length?`<div class="small trait-row" style="margin-top:6px"><span>對屬：</span>${traits.map(t=>`<span class="trait">${traitIcon(t)}${esc(t)}</span>`).join("")}</div>`:"";}
 function descHtml(desc){return desc&&desc.length?`<div class="small muted">${desc.map(d=>esc(d).replace(/[／/]/g,"<br>")).join("<br>")}</div>`:"";}
@@ -261,10 +261,13 @@ function catHtml(c,status){
 
 function catDetail(no){return POOL&&POOL.cats[String(no)];}
 function featuredCat(no){if(!CATS)return null;for(const k in CATS.categories){const c=(Array.isArray(CATS.categories[k])?CATS.categories[k]:[]).find(x=>x.no===no);if(c)return c;}return null;}
+function poolIcon(file){return file&&POOL_ICONS?POOL_ICONS[file]||"":"";}
+function loadPoolIcons(){if(POOL_ICONS)return Promise.resolve(POOL_ICONS);if(!poolIconsPromise)poolIconsPromise=fetch("pool-icons.json").then(r=>r.ok?r.json():{}).then(j=>POOL_ICONS=j).catch(()=>POOL_ICONS={});return poolIconsPromise;}
+function comboMember(no){return EXTRA&&EXTRA.combo?(EXTRA.combo.members||[]).find(m=>m.catNum===no):null;}
 function catTile(no){
-  const d=catDetail(no), f=featuredCat(no);
-  const name=d?d.name:(f&&f.forms[0]?f.forms[0].name:"#"+no);
-  const icon=(d&&d.icon)||(f&&(f.forms.find(x=>x.images&&x.images.icon)||{}).images?.icon?.path);
+  const d=catDetail(no), f=featuredCat(no), cm=comboMember(no);
+  const name=d?d.name:(f&&f.forms[0]?f.forms[0].name:(cm?cm.name:"#"+no));
+  const icon=(d&&poolIcon(d.iconFile))||(f&&f.tileIcon&&f.tileIcon.path)||(cm&&cm.icon);
   return `<button class="avatar-tile" onclick="openCat(${no})">${icon?`<img loading="lazy" src="${esc(icon)}" alt="" onerror="this.outerHTML='<span class=cat-noimg>缺圖</span>'">`:`<span class="cat-noimg">缺圖</span>`}<span class="tile-name">#${no-1} ${esc(name)}</span></button>`;
 }
 function showModal(html,push=true){
@@ -277,27 +280,27 @@ function showModal(html,push=true){
 }
 function closeModalEl(){const b=document.getElementById("modalBg");if(b)b.remove();}
 window.addEventListener("popstate",()=>{modalStack.pop();closeModalEl();if(modalStack.length)showModal(modalStack[modalStack.length-1],false);});
-function openCat(no){
+async function openCat(no){await loadPoolIcons();
   const d=catDetail(no), f=featuredCat(no);
   if(!d&&!f)return;
   const forms=d?d.forms:[];
   const talents=f?[...(f.talents||[]).map(t=>["本能",t]),...(f.ultraTalents||[]).map(t=>["超本能",t])]:[];
   const fforms=f?(f.forms||[]).filter(x=>!x.isPlaceholder):[];
-  const headIcon=(d&&d.icon)||(f&&(f.forms.find(x=>x.images&&x.images.icon)||{}).images?.icon?.path);
+  const headIcon=(d&&poolIcon(d.iconFile))||(f&&f.tileIcon&&f.tileIcon.path);
   showModal(`<div class="cat-head">${headIcon?`<img class="cat-icon" src="${esc(headIcon)}" alt="" onerror="this.outerHTML='<span class=cat-noimg>缺圖</span>'">`:`<span class="cat-noimg">缺圖</span>`}
     <span><strong>#${no-1} ${esc(d?d.name:"")}</strong><div class="small muted">${esc(d?d.rarity:"")}・數值50等滿寶物</div></span></div>
     ${forms.map((fm,i)=>{const ff=fforms[i]||{};
       const rows=[["體力",fm.hp50],["攻擊",fm.atk50],["DPS",fm.atk50!=null&&fm.tba?Math.round(fm.atk50/(fm.tba/30)):"—"],["射程",fm.range],["跑速",fm.speed],["kb",fm.kb??"—"],["成本",fm.cost],["再生產",fm.respawn!=null?fm.respawn+"秒":"—"],["前搖",fs(fm.foreswing)],["後搖",fs(fm.backswing)],["攻擊間隔",fs(fm.interval)],["攻擊週期",fs(fm.tba)]];
       const ab=(ff.abilities||[]).map(a=>abilityLine(a,fm.hp50,fm.atk50)).join("");
       return `<div style="margin-top:12px"><strong>${fm.form}階 ${esc(fm.name)}</strong>
-      ${ff.images&&ff.images.deploy?`<div><img class="deploy" src="${esc(ff.images.deploy.path)}" alt=""></div>`:""}
+      ${ff.images&&ff.images.deploy?`<div><img class="deploy" src="${esc(ff.images.deploy.path)}" alt=""></div>`:(poolIcon(fm.iconFile)?`<div><img class="deploy" style="width:110px;height:85px" src="${esc(poolIcon(fm.iconFile))}" alt=""></div>`:"")}
       <div class="stats">${rows.map(r=>`<div class="stat"><span>${r[0]}</span><b>${esc(r[1]??"—")}</b></div>`).join("")}</div>
       ${traitsHtml(ff.traits)}
       ${ab?`<div class="small" style="margin-top:6px"><div>能力：</div>${ab}</div>`:""}
       ${descHtml(ff.description)}</div>`;}).join("")}
     ${talents.length?`<div class="small" style="margin-top:8px">${talents.map(x=>`<div>${x[0]}：${esc(x[1].description)}（Lv上限 ${esc(x[1].maxLevel)}）</div>`).join("")}</div>`:""}`);
 }
-function openPool(i){
+async function openPool(i){await loadPoolIcons();
   const p=POOL.pools[i];if(!p)return;
   showModal(`<img src="${esc(p.banner)}" alt="" style="width:100%;border-radius:10px">
     <h3 style="margin:10px 0 4px">${esc(p.name)} ${badge(p.status.startsWith("確認")?"確認":"推定")}</h3>
