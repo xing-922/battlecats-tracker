@@ -348,8 +348,8 @@ function catTableHtml(o){
   <th class="ct-label">體力</th><td class="ct-num">${fmtNum(o.hp)}</td><th class="ct-label">kb</th><td class="ct-num">${esc(o.kb??"—")}</td></tr>
   <tr><th class="ct-label">攻擊</th><td class="ct-num">${fmtNum(o.atk)}</td><th class="ct-label">速度</th><td class="ct-num">${esc(o.speed??"—")}</td></tr>
   <tr><th class="ct-label">DPS</th><td class="ct-num">${fmtNum(o.dps)}</td><th class="ct-label">射程</th><td class="ct-num">${esc(o.range??"—")}</td></tr>
-  <tr><th class="ct-label">成本</th><td class="ct-num">${fmtNum(o.cost)}</td><th class="ct-label">攻頻度</th><td class="ct-num">${fs(o.tba)}</td><th class="ct-label">攻發生</th><td class="ct-num">${fs(o.fore)}</td></tr>
-  <tr><th class="ct-label">再生產</th><td class="ct-num">${o.respawn==null?"—":(TIME_UNIT==="f"?Math.round(o.respawn*30)+"f":Number(o.respawn).toFixed(2)+"s")}</td><th class="ct-label">wait</th><td class="ct-num">${fs(o.interval)}</td><th class="ct-label">BSwing</th><td class="ct-num">${fs(o.back)}</td></tr>
+  <tr><th class="ct-label">成本</th><td class="ct-num">${fmtNum(o.cost)}</td><th class="ct-label">攻擊週期</th><td class="ct-num">${fs(o.tba)}</td><th class="ct-label">前搖</th><td class="ct-num">${fs(o.fore)}</td></tr>
+  <tr><th class="ct-label">再生產</th><td class="ct-num">${o.respawn==null?"—":(TIME_UNIT==="f"?Math.round(o.respawn*30)+"f":Number(o.respawn).toFixed(2)+"s")}</td><th class="ct-label">攻擊間隔</th><td class="ct-num">${fs(o.interval)}</td><th class="ct-label">後搖</th><td class="ct-num">${fs(o.back)}</td></tr>
   <tr><th class="ct-label">特性</th><td colspan="5">${ab}${o.talentAbilities||""}${immunitiesHtml(o.immunities)}${!ab&&!o.talentAbilities&&!(o.immunities||[]).length?"—":""}</td></tr>
   </table>${descHtml(o.description)}`;
 }
