@@ -99,7 +99,19 @@ input,select,textarea{background:var(--xh-card)!important;color:var(--xh-text)!i
 .stage{border-top-color:var(--xh-border)}
 .badge-outline{border-color:var(--xh-border)!important;color:var(--xh-muted)!important}
 .ability-line{display:flex;align-items:center;gap:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:2px 0}.ability-line .ab-text{overflow:hidden;text-overflow:ellipsis}
-.talent-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}.talent{display:flex;gap:6px;align-items:flex-start;background:#0d1117;border:1px solid var(--xh-border);border-radius:8px;padding:6px;font-size:12px;line-height:1.35}.talent b{display:block;font-size:12px}
+.talent-group{margin-top:12px}.talent-group>h4{margin:0 0 6px;font-size:14px}
+.talent-list{display:flex;flex-direction:column;gap:6px}
+.talent{display:flex;gap:8px;align-items:center;background:#0d1117;border:1px solid var(--xh-border);border-radius:8px;padding:7px 9px}
+.talent .fx-icon{width:22px;height:22px;flex:none}
+.talent .t-icon-none{width:22px;height:22px;flex:none}
+.talent-main{flex:1;min-width:0}
+.talent-name{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.talent-desc{font-size:11px;color:var(--xh-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.talent-chip{flex:none;text-align:right;font-size:12px;font-weight:700;white-space:nowrap}
+.talent-chip small{display:block;font-size:10px;color:var(--xh-muted);font-weight:400}
+.level-toggle{display:inline-flex;gap:4px;margin-left:8px;vertical-align:middle}
+.level-toggle button{padding:2px 10px;border-radius:999px}
+.level-toggle button.on{background:var(--xh-accent,#2f81f7)!important;color:#fff!important;border-color:transparent!important}
 .unit-toggle{display:inline-flex;gap:4px}.unit-toggle button{padding:2px 10px}
 </style>
 </head>
@@ -112,6 +124,9 @@ input,select,textarea{background:var(--xh-card)!important;color:var(--xh-text)!i
 "use strict";
 const $app=document.getElementById("app");
 let TIME_UNIT="f";
+let CAT_LEVEL=50;
+const LV_MULT={50:27,60:32.5};
+function lvScale(v,lv){return v==null?null:Math.round(v*LV_MULT[lv]/27);}
 let DATA=null, UNPACK=null, CATS=null, EXTRA=null, POOL=null, POOL_ICONS=null, poolIconsPromise=null, modalStack=[], route={page:"home"}, query="";
 const REGIONS={jp:{label:"JA 日版",short:"JA"},tw:{label:"TW 台版",short:"TW"}};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -252,19 +267,37 @@ function talentValue(t){
 }
 function talentIcon(t){
   const d=t.description||"";
-  const map=[["攻撃力ダウン","攻撃力を下げる"],["古代の呪い無効",null],["波動ダメージ無効",null],["攻撃無効","攻撃を無効化"],["動きを止める耐性","動きを止める"],["渾身の一撃",null],["毒撃ダメージ無効",null],["天使",null]];
+  const map=[["攻撃力ダウン","攻撃力を下げる"],["古代の呪い無効",null],["波動ダメージ無効",null],["攻撃無効","攻撃を無効化"],["動きを止める耐性","動きを止める"],["渾身の一撃",null],["毒撃ダメージ無効",null]];
   for(const [k,label] of map){if(d.includes(k)&&label)return abilityIcon(label);}
+  if(d.includes("ターゲットに天使"))return traitIcon("天使");
   return "";
+}
+function talentName(t){
+  const d=t.description||"";
+  const m=d.match(/「([^」]+)」/);
+  if(m)return m[1];
+  if(d.includes("基本体力"))return d.includes("大幅")?"基本体力大幅アップ":"基本体力アップ";
+  if(d.includes("基本攻撃力"))return "基本攻撃力アップ";
+  if(d.includes("ターゲット"))return "対象追加";
+  return d.split("／")[0].replace(/の(効果|能力)を解放します$/,"").replace(/します$/,"");
 }
 function talentsHtml(talents){
   if(!talents.length)return "";
-  return `<div class="talent-grid">${talents.map(x=>`<div class="talent">${talentIcon(x[1])}<span><b>${x[0]} Lv上限${esc(x[1].maxLevel)}${talentValue(x[1])?"・"+esc(talentValue(x[1])):""}</b>${esc((x[1].description||"").split("／")[0])}</span></div>`).join("")}</div>`;
+  return ["本能","超本能"].map(kind=>{
+    const items=talents.filter(x=>x[0]===kind);
+    if(!items.length)return "";
+    return `<div class="talent-group"><h4>${kind}</h4><div class="talent-list">${items.map(x=>{
+      const t=x[1], val=talentValue(t);
+      const desc=(t.description||"").replace(/／/g,"・");
+      return `<div class="talent">${talentIcon(t)||'<span class="t-icon-none"></span>'}<span class="talent-main"><div class="talent-name">${esc(talentName(t))}</div><div class="talent-desc" title="${esc(desc)}">${esc(desc)}</div></span><span class="talent-chip">${val?esc(val):""}<small>Lv上限${esc(t.maxLevel)}</small></span></div>`;
+    }).join("")}</div></div>`;
+  }).join("");
 }
-function catFormHtml(f){
+function catFormHtml(f,lv=CAT_LEVEL){
   const st=f.stats||{};
-  const atk50=st.attackBase!=null?Math.round(st.attackBase*27):null;
-  const rows=[["體力",st.hpBase!=null?Math.round(st.hpBase*27):null],["攻擊",atk50],["DPS",atk50!=null&&st.attackFreqFrames?Math.round(atk50/(st.attackFreqFrames/30)):"—"],["射程",st.range],["跑速",st.speed],["kb",st.knockbacks??"—"],["成本",st.costDisplayEstimate],["再生產",st.respawnSecEstimate!=null?st.respawnSecEstimate+"秒":"—"],["前搖",fs(st.foreswingFrames)],["後搖",fs(st.backswingFrames)],["攻擊間隔",fs(st.intervalFrames)],["攻擊週期",fs(st.attackFreqFrames)]];
-  const ab=(f.abilities||[]).map(a=>abilityLine(a,st.hpBase!=null?st.hpBase*27:null,st.attackBase!=null?st.attackBase*27:null)).join("");
+  const atk50=st.attackBase!=null?Math.round(st.attackBase*LV_MULT[lv]):null;
+  const rows=[["體力",st.hpBase!=null?Math.round(st.hpBase*LV_MULT[lv]):null],["攻擊",atk50],["DPS",atk50!=null&&st.attackFreqFrames?Math.round(atk50/(st.attackFreqFrames/30)):"—"],["射程",st.range],["跑速",st.speed],["kb",st.knockbacks??"—"],["成本",st.costDisplayEstimate],["再生產",st.respawnSecEstimate!=null?st.respawnSecEstimate+"秒":"—"],["前搖",fs(st.foreswingFrames)],["後搖",fs(st.backswingFrames)],["攻擊間隔",fs(st.intervalFrames)],["攻擊週期",fs(st.attackFreqFrames)]];
+  const ab=(f.abilities||[]).map(a=>abilityLine(a,st.hpBase!=null?st.hpBase*LV_MULT[lv]:null,st.attackBase!=null?st.attackBase*LV_MULT[lv]:null)).join("");
   return `<div style="margin-top:10px"><strong>${f.form}階 ${esc(f.name)}</strong>
   ${f.images&&f.images.deploy?`<div><img class="deploy" loading="lazy" src="${esc(f.images.deploy.path)}" alt="${esc(f.name)}"></div>`:""}
   <div class="stats">${rows.map(r=>`<div class="stat"><span>${r[0]}</span><b>${esc(r[1]??"—")}</b></div>`).join("")}</div>
@@ -276,11 +309,14 @@ function catHtml(c,status){
   const forms=(c.forms||[]).filter(f=>!f.isPlaceholder);
   const iconForm=forms.find(f=>f.images&&f.images.icon);
   const talents=[...(c.talents||[]).map(t=>["本能",t]),...(c.ultraTalents||[]).map(t=>["超本能",t])];
+  const fixed60=forms.some(f=>String(f.form)==="4")||(c.ultraTalents||[]).length>0;
+  const showForms=fixed60?forms.slice(-1):forms;
+  const lv=fixed60?60:CAT_LEVEL;
   return `<div class="cat"><div class="cat-head">
     ${iconForm?`<img class="cat-icon" loading="lazy" src="${esc(iconForm.images.icon.path)}" alt="">`:`<span class="cat-noimg">缺圖</span>`}
     <span><strong>#${esc(c.no)} ${forms.map(f=>esc(f.name)).join(" → ")}</strong>
     <div class="small muted">${esc(c.rarity&&c.rarity.label||"")} ${badge(status)}</div></span></div>
-    ${forms.map(catFormHtml).join("")}
+    ${showForms.map(f=>catFormHtml(f,lv)).join("")}
     ${talentsHtml(talents)}
   </div>`;
 }
@@ -307,31 +343,37 @@ function showModal(html,push=true){
 }
 function closeModalEl(){const b=document.getElementById("modalBg");if(b)b.remove();}
 window.addEventListener("popstate",()=>{modalStack.pop();closeModalEl();if(modalStack.length)showModal(modalStack[modalStack.length-1],false);});
-async function openCat(no){await loadPoolIcons();
+async function openCat(no,push=true){await loadPoolIcons();
   const d=catDetail(no), f=featuredCat(no);
   if(!d&&!f)return;
   const forms=d?d.forms:[];
   const talents=f?[...(f.talents||[]).map(t=>["本能",t]),...(f.ultraTalents||[]).map(t=>["超本能",t])]:[];
   const fforms=f?(f.forms||[]).filter(x=>!x.isPlaceholder):[];
   const headIcon=(d&&poolIcon(d.iconFile))||(f&&f.tileIcon&&f.tileIcon.path);
+  const fixed60=forms.some(fm=>String(fm.form)==="4")||fforms.some(fm=>String(fm.form)==="4")||(f&&(f.ultraTalents||[]).length>0);
+  const lv=fixed60?60:CAT_LEVEL;
+  const showIdx=fixed60?[forms.length-1]:forms.map((_,i)=>i);
+  const toggle=fixed60?`<span class="level-toggle"><button class="btn btn-quiet btn-sm on">60等</button></span>`
+    :`<span class="level-toggle">${[50,60].map(l=>`<button class="btn btn-quiet btn-sm${lv===l?" on":""}" onclick="CAT_LEVEL=${l};openCat(${no},false)">${l}等</button>`).join("")}</span>`;
   showModal(`<div class="cat-head">${headIcon?`<img class="cat-icon" src="${esc(headIcon)}" alt="" onerror="this.outerHTML='<span class=cat-noimg>缺圖</span>'">`:`<span class="cat-noimg">缺圖</span>`}
-    <span><strong>#${no-1} ${esc(d?d.name:"")}</strong><div class="small muted">${esc(d?d.rarity:"")}・數值50等滿寶物</div></span></div>
-    ${forms.map((fm,i)=>{const ff=fforms[i]||{};
-      const rows=[["體力",fm.hp50],["攻擊",fm.atk50],["DPS",fm.atk50!=null&&fm.tba?Math.round(fm.atk50/(fm.tba/30)):"—"],["射程",fm.range],["跑速",fm.speed],["kb",fm.kb??"—"],["成本",fm.cost],["再生產",fm.respawn!=null?(TIME_UNIT==="f"?Math.round(fm.respawn*30)+"f":fm.respawn+"s"):"—"],["前搖",fs(fm.foreswing)],["後搖",fs(fm.backswing)],["攻擊間隔",fs(fm.interval)],["攻擊週期",fs(fm.tba)]];
-      const ab=(ff.abilities||[]).map(a=>abilityLine(a,fm.hp50,fm.atk50)).join("");
+    <span><strong>#${no-1} ${esc(d?d.name:"")}</strong>${toggle}<div class="small muted">${esc(d?d.rarity:"")}・數值${lv}等滿寶物${fixed60?"・最高階":""}</div></span></div>
+    ${showIdx.map(i=>{const fm=forms[i], ff=fforms[i]||{};
+      const hp=lvScale(fm.hp50,lv), atk=lvScale(fm.atk50,lv);
+      const rows=[["體力",hp],["攻擊",atk],["DPS",atk!=null&&fm.tba?Math.round(atk/(fm.tba/30)):"—"],["射程",fm.range],["跑速",fm.speed],["kb",fm.kb??"—"],["成本",fm.cost],["再生產",fm.respawn!=null?(TIME_UNIT==="f"?Math.round(fm.respawn*30)+"f":fm.respawn+"s"):"—"],["前搖",fs(fm.foreswing)],["後搖",fs(fm.backswing)],["攻擊間隔",fs(fm.interval)],["攻擊週期",fs(fm.tba)]];
+      const ab=(ff.abilities||[]).map(a=>abilityLine(a,hp,atk)).join("");
       return `<div style="margin-top:12px"><strong>${fm.form}階 ${esc(fm.name)}</strong>
       ${ff.images&&ff.images.deploy?`<div><img class="deploy" src="${esc(ff.images.deploy.path)}" alt=""></div>`:(poolIcon(fm.iconFile)?`<div><img class="deploy" style="width:110px;height:85px" src="${esc(poolIcon(fm.iconFile))}" alt=""></div>`:"")}
       <div class="stats">${rows.map(r=>`<div class="stat"><span>${r[0]}</span><b>${esc(r[1]??"—")}</b></div>`).join("")}</div>
       ${traitsHtml(ff.traits)}
       ${ab?`<div class="small" style="margin-top:6px"><div>能力：</div>${ab}</div>`:""}
       ${descHtml(ff.description)}</div>`;}).join("")}
-    ${talentsHtml(talents)}`);
+    ${talentsHtml(talents)}`,push);
 }
 async function openPool(i){await loadPoolIcons();
   const p=POOL.pools[i];if(!p)return;
   showModal(`<img src="${esc(p.banner)}" alt="" style="width:100%;border-radius:10px">
     <h3 style="margin:10px 0 4px">${esc(p.name)} ${badge(p.status.startsWith("確認")?"確認":"推定")}</h3>
-    <p class="small muted">可抽到 ${p.total} 隻・點貓看詳情（50等滿寶物）</p>
+    <p class="small muted">可抽到 ${p.total} 隻・點貓看詳情（50/60等滿寶物）</p>
     ${p.groups.map(g=>`<div class="unpack-sub"><h3>${esc(g.rarity)}（${g.cats.length}）</h3><div class="avatar-grid">${g.cats.map(catTile).join("")}</div></div>`).join("")}`);
 }
 function catsSection(){
@@ -340,7 +382,7 @@ function catsSection(){
   const subs=[["新貓","new","確認"],["新三階","form3","確認"],["新四階","form4","確認"],["新超本能","ultra","確認"],["新本能","talent","確認"],["設定變更","settingsChanges","確認"]];
   let body=subs.map(([t,k,st])=>`<div class="unpack-sub"><h3>${t}（${(cats[k]||[]).length}）${badge(st)}</h3>${(cats[k]||[]).length?`<div class="avatar-grid">${cats[k].map(c=>catTile(c.no)).join("")}</div>`:'<p class="muted small">無</p>'}</div>`).join("");
   body+=`<div class="unpack-sub"><h3>等級上限變更（${(cats.maxLevelChanges||[]).length}）${badge("確認")}</h3>${(cats.maxLevelChanges||[]).map(c=>`<div style="display:flex;align-items:center;gap:14px"><div style="width:84px;flex:none">${catTile(c.no)}</div><div style="font-size:18px">Lv50+20 → Lv50+<span style="color:#ff6b6b;font-weight:700">25</span><div class="small muted">ねこシシマイ（圖鑑#730）</div></div></div>`).join("")}</div>`;
-  body+=`<div class="unpack-sub"><h3>數值變更</h3><p class="muted small">與16.0.4完整包比對：除新三階うしわか丸（體力7500→9000、攻擊3100→3410）外，無其他貓數值表變更。點頭像看詳情，數值50等滿寶物。圖編號已修正（圖檔編號＝圖鑑號，f一階/c二階/s三階），逐張開圖核對。</p></div>`;
+  body+=`<div class="unpack-sub"><h3>數值變更</h3><p class="muted small">與16.0.4完整包比對：除新三階うしわか丸（體力7500→9000、攻擊3100→3410）外，無其他貓數值表變更。點頭像看詳情，數值50/60等滿寶物（四階/超本能固定60等最高階）。圖編號已修正（圖檔編號＝圖鑑號，f一階/c二階/s三階），逐張開圖核對。</p></div>`;
   return section("貓",body);
 }
 function extraSections(v){
