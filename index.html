@@ -320,6 +320,15 @@ function talentsHtml(talents){
   }).join("");
 }
 
+function talentAbilitiesHtml(talents){
+  const skip=["基本体力","基本攻撃力","移動速度","にゃんコンボ"];
+  const items=(talents||[]).filter(([kind,t])=>!skip.some(s=>(t.description||"").includes(s)));
+  if(!items.length)return "";
+  return items.map(([kind,t])=>{
+    const val=talentValue(t);
+    return `<div class="ability-line">${talentIcon(t)}<span class="ab-text">${esc(talentName(t))}${val?" "+esc(val):""}（${kind}）</span></div>`;
+  }).join("");
+}
 const fmtNum=v=>v==null?"—":Number(v).toLocaleString("en-US");
 const IMMUNE_ICON={"攻撃力ダウン":20,"動きを止める":22,"動きを遅くする":23,"ふっとばす":19,"波動":16,"烈波":37,"爆波":49,"ワープ":27,"古代の呪い":29,"毒撃":35,"遅延":50};
 function immuneIcon(x){const n=IMMUNE_ICON[x];return n?`<img class="fx-icon" src="${FX_ICONS["immune"+n]}" alt="">`:"";}
@@ -341,10 +350,10 @@ function catTableHtml(o){
   <tr><th class="ct-label">DPS</th><td class="ct-num">${fmtNum(o.dps)}</td><th class="ct-label">射程</th><td class="ct-num">${esc(o.range??"—")}</td></tr>
   <tr><th class="ct-label">成本</th><td class="ct-num">${fmtNum(o.cost)}</td><th class="ct-label">攻頻度</th><td class="ct-num">${fs(o.tba)}</td><th class="ct-label">攻發生</th><td class="ct-num">${fs(o.fore)}</td></tr>
   <tr><th class="ct-label">再生產</th><td class="ct-num">${o.respawn==null?"—":(TIME_UNIT==="f"?Math.round(o.respawn*30)+"f":Number(o.respawn).toFixed(2)+"s")}</td><th class="ct-label">wait</th><td class="ct-num">${fs(o.interval)}</td><th class="ct-label">BSwing</th><td class="ct-num">${fs(o.back)}</td></tr>
-  <tr><th class="ct-label">特性</th><td colspan="5">${ab}${immunitiesHtml(o.immunities)}${!ab&&!(o.immunities||[]).length?"—":""}</td></tr>
+  <tr><th class="ct-label">特性</th><td colspan="5">${ab}${o.talentAbilities||""}${immunitiesHtml(o.immunities)}${!ab&&!o.talentAbilities&&!(o.immunities||[]).length?"—":""}</td></tr>
   </table>${descHtml(o.description)}`;
 }
-function catFormHtml(f,lv=CAT_LEVEL,cat=null){
+function catFormHtml(f,lv=CAT_LEVEL,cat=null,talents=null){
   const st=f.stats||{};
   const hp=st.hpBase!=null?Math.round(st.hpBase*LV_MULT[lv]):null;
   const atk=st.attackBase!=null?Math.round(st.attackBase*LV_MULT[lv]):null;
@@ -353,7 +362,7 @@ function catFormHtml(f,lv=CAT_LEVEL,cat=null){
     hp,atk,dps:atk!=null&&st.attackFreqFrames?Math.round(atk/(st.attackFreqFrames/30)):null,
     range:st.range,speed:st.speed,kb:st.knockbacks,cost:st.costDisplayEstimate,respawn:st.respawnSecEstimate,
     tba:st.attackFreqFrames,fore:st.foreswingFrames,interval:st.intervalFrames,back:st.backswingFrames,
-    abilities:f.abilities,immunities:f.immunities,description:f.description});
+    abilities:f.abilities,immunities:f.immunities,description:f.description,talentAbilities:talents?talentAbilitiesHtml(talents):""});
 }
 function catHtml(c,status){
   const forms=(c.forms||[]).filter(f=>!f.isPlaceholder);
@@ -363,7 +372,7 @@ function catHtml(c,status){
   const isUber=c.rarity&&(c.rarity.label==="超激稀有"||c.rarity==="超激稀有");
   const lv=fixed60?60:(isUber?CAT_LEVEL:50);
   return `<div class="cat"><div class="cat-lvbar"><span class="lv-box">Lv <b>${lv}</b></span>${c.maxLv!=null?`<span>MAXLv ${esc(c.maxLv)}+${esc(c.maxPlus??0)}</span>`:""} ${badge(status)}</div>
-    ${showForms.map(f=>catFormHtml(f,lv,c)).join("")}
+    ${showForms.map((f,i)=>catFormHtml(f,lv,c,i===showForms.length-1?talents:null)).join("")}
     ${talentsHtml(talents)}
   </div>`;
 }
@@ -413,7 +422,7 @@ async function openCat(no,push=true){await loadPoolIcons();
         icon:poolIcon(fm.iconFile)||(ff.images&&ff.images.icon&&ff.images.icon.path),
         hp,atk,dps:atk!=null&&fm.tba?Math.round(atk/(fm.tba/30)):null,range:fm.range,speed:fm.speed,kb:fm.kb,
         cost:fm.cost,respawn:fm.respawn,tba:fm.tba,fore:fm.foreswing,interval:fm.interval,back:fm.backswing,
-        abilities:fm.abilities||ff.abilities,immunities:fm.immunities||ff.immunities,description:ff.description});}).join("")}
+        abilities:fm.abilities||ff.abilities,immunities:fm.immunities||ff.immunities,description:ff.description,talentAbilities:i===showIdx[showIdx.length-1]?talentAbilitiesHtml(talents):""});}).join("")}
     ${talentsHtml(talents)}`,push);
 }
 let ENEMY_MULT=null;
