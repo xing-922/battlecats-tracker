@@ -1,6 +1,6 @@
 # 貓戰活動追蹤
 
-網站：https://xing-922.github.io/battlecats-tracker/
+網站：https://xing-922.github.io/battlecats-update/
 開發者主頁：https://xing-922.github.io/
 
 《貓咪大戰爭》台版／日版追蹤，分兩部分：

@@ -26,7 +26,7 @@ from datetime import datetime, timezone
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "data.json")
-UA = {"User-Agent": "Mozilla/5.0 (compatible; battlecats-tracker/1.0)"}
+UA = {"User-Agent": "Mozilla/5.0 (compatible; battlecats-update/1.0)"}
 PONOS = "https://ponosgames.com/information/appli/battlecats/"
 
 # 關卡頁前綴：(前綴, 名稱)。台版路徑在 stage/ 後加 tw/
