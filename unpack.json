@@ -1,0 +1,125 @@
+{
+  "note": "拆包資料獨立放在 unpack.json，scripts/fetch.py 不會覆蓋。16.0.4 包缺 InstallPack，無法做完整 diff；標「推定」者尚未確認，不要當成確定資料。",
+  "updatedAt": "2026-12-21T22:13:28+08:00",
+  "versions": {
+    "jp": {
+      "16.1": {
+        "note": "16.0.4 包缺 InstallPack，無法全 diff。",
+        "sections": [
+          {
+            "items": [
+              {
+                "detail": "unitbuy 加入版本 160100",
+                "label": "#889 幼獣アル → 神獣アルミス",
+                "status": "確認"
+              },
+              {
+                "detail": "unitbuy 加入版本 160100",
+                "label": "#890 恋慕の狐娘ヒメユリ → 恋煩いの狐姫ヒメユリ",
+                "status": "確認"
+              },
+              {
+                "detail": "unitbuy 加入版本 160100",
+                "label": "#891 チョコボックスネコ → チョコボックス金ネコ",
+                "status": "確認"
+              },
+              {
+                "detail": "unitbuy 加入版本 160100",
+                "label": "#892 ネコ大根 → ネコ大根餅",
+                "status": "確認"
+              }
+            ],
+            "title": "新貓"
+          },
+          {
+            "items": [
+              {
+                "label": "#452 巨大神機ビッグバンベンケイ",
+                "status": "推定"
+              }
+            ],
+            "title": "三階"
+          },
+          {
+            "items": [
+              {
+                "label": "本能 #683 女神ベガ",
+                "status": "推定"
+              },
+              {
+                "label": "超本能 #317 海王神ポセイドン",
+                "status": "推定"
+              }
+            ],
+            "title": "本能／超本能"
+          },
+          {
+            "items": [
+              {
+                "detail": "lib 字串 skill_interference_up；持有者僅 #889",
+                "label": "#52 妨害効果アップ",
+                "status": "確認"
+              },
+              {
+                "detail": "體力 ≤50% 時緩速機率 +25／+50 點，為對照推定",
+                "label": "#52 妨害効果アップ 效果數值",
+                "status": "推定"
+              }
+            ],
+            "title": "新能力"
+          },
+          {
+            "items": [
+              {
+                "label": "リスポーン",
+                "status": "推定"
+              },
+              {
+                "label": "未わんこ",
+                "status": "推定"
+              },
+              {
+                "label": "チョコボックスネコ",
+                "status": "推定"
+              }
+            ],
+            "title": "新敵人"
+          },
+          {
+            "items": [
+              {
+                "label": "わくわくハードワーク",
+                "status": "推定"
+              },
+              {
+                "label": "ブンガク山岳",
+                "status": "推定"
+              },
+              {
+                "label": "異次元コロシアム",
+                "status": "推定"
+              },
+              {
+                "detail": "等",
+                "label": "ことよろにゃ強襲",
+                "status": "推定"
+              }
+            ],
+            "title": "新關卡"
+          },
+          {
+            "items": [
+              {
+                "detail": "體力 +20%",
+                "label": "昆虫酒場",
+                "status": "推定"
+              }
+            ],
+            "title": "新聯組"
+          }
+        ],
+        "unknown": "數值調整未知（缺 16.0 資料包）"
+      }
+    }
+  }
+}

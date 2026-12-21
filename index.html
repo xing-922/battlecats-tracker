@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <title>貓戰活動追蹤｜貓咪大戰爭</title>
-<meta name="description" content="貓咪大戰爭台版／日版追蹤：依版本分區的新關卡、新敵人、新能力。只抓官方網站抓得到的。">
+<meta name="description" content="貓咪大戰爭台版／日版追蹤：依版本分區的拆包更新、新關卡、新敵人、新能力。">
 <link rel="stylesheet" href="https://ui.master.co/base.css">
 <link rel="stylesheet" href="https://ui.master.co/standalone.css">
 <style>
@@ -42,6 +42,12 @@ details summary{cursor:pointer;font-weight:700}
 .pool-text .list-title{display:block}
 .pool-text .list-description{display:block}
 .search{width:100%}
+.unpack-sub{margin-top:14px}
+.unpack-sub:first-of-type{margin-top:0}
+.unpack-sub h3{margin:0 0 6px;font-size:15px}
+.unpack-item{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-top:1px solid color-mix(in srgb,currentColor 10%,transparent)}
+.unpack-item:first-of-type{border-top:none}
+.unpack-item .badge{flex:none;margin-top:1px}
 footer{margin-top:28px}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
@@ -85,7 +91,7 @@ input,select,textarea{background:var(--xh-card)!important;color:var(--xh-text)!i
 <script>
 "use strict";
 const $app=document.getElementById("app");
-let DATA=null, route={page:"home"}, query="";
+let DATA=null, UNPACK=null, route={page:"home"}, query="";
 const REGIONS={jp:{label:"JA 日版",short:"JA"},tw:{label:"TW 台版",short:"TW"}};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function fmtTime(iso){if(!iso)return"—";const d=new Date(iso);if(isNaN(d))return esc(iso);
@@ -169,6 +175,20 @@ function section(title,body){
   return `<section class="card"><div class="card-header"><span class="card-title">${title}</span></div>
     <div class="card-body">${body}</div></section>`;
 }
+function unpackHtml(reg,ver){
+  const entry=UNPACK&&UNPACK.versions&&UNPACK.versions[reg]&&UNPACK.versions[reg][String(ver)];
+  if(!entry)return "";
+  const subs=(entry.sections||[]).map(sub=>{
+    const items=(sub.items||[]).filter(it=>matchQ((sub.title||"")+" "+(it.label||"")+" "+(it.detail||"")+" "+(it.status||"")));
+    if(!items.length)return "";
+    return `<div class="unpack-sub"><h3>${esc(sub.title||"")}</h3>${items.map(it=>`<div class="unpack-item">
+      <span class="badge ${it.status==="確認"?"badge-success":"badge-outline"}">${esc(it.status||"推定")}</span>
+      <span><strong>${esc(it.label||"")}</strong>${it.detail?`<div class="small muted">${esc(it.detail)}</div>`:""}</span></div>`).join("")}</div>`;
+  }).join("");
+  if(query&&!subs)return "";
+  const note=[entry.note,entry.unknown].filter(Boolean).join(" ");
+  return section("拆包更新",`${note?`<p class="small muted">${esc(note)}</p>`:""}${subs||'<p class="muted">尚無紀錄</p>'}`);
+}
 function versionHtml(reg,ver){
   const vers=versionsOf(reg), v=vers.find(x=>String(x.version)===String(ver))||vers[0];
   if(!v)return header()+`<p class="muted">找不到這個版本。</p>`;
@@ -177,6 +197,7 @@ function versionHtml(reg,ver){
     <div class="chips">${vers.map(x=>`<button class="btn btn-sm ${x===v?"btn-primary":""}" onclick="go({page:'version',reg:'${reg}',ver:'${esc(x.version)}'})">v${esc(x.version)}</button>`).join("")}</div>
     <input class="input input-lg search" type="search" placeholder="搜尋關卡、敵人編號…" value="${esc(query)}"
       oninput="query=this.value;render(true)">
+    ${unpackHtml(reg,v.version)}
     ${section("新關卡",stagesHtml(v.stages||[]))}
     ${section("新敵人",enemiesHtml(v.enemies||[]))}
     ${section("新能力",abilitiesHtml(v.abilities||[]))}
@@ -226,9 +247,12 @@ function render(keepFocus){
 function go(r){route=r;query="";render();window.scrollTo(0,0);}
 async function load(manual){
   try{
+    const unpackPromise=fetch("unpack.json?t="+Date.now(),{cache:"no-store"})
+      .then(res=>res.ok?res.json():null).catch(()=>null);
     const res=await fetch("data.json?t="+Date.now(),{cache:"no-store"});
     if(!res.ok)throw new Error("HTTP "+res.status);
     DATA=await res.json();
+    UNPACK=await unpackPromise;
     render();
   }catch(err){
     $app.innerHTML=`<div class="alert alert-danger"><div class="alert-body">
