@@ -15,7 +15,7 @@ import json, sys
 from pathlib import Path
 
 TRAIT_COLS = {10: "赤い敵", 16: "浮いてる敵", 17: "黒い敵", 18: "メタルな敵",
-              20: "天使", 21: "エイリアン", 22: "ゾンビ", 78: "古代種", 96: "悪魔"}
+              19: "属性を持たない敵", 20: "天使", 21: "エイリアン", 22: "ゾンビ", 78: "古代種", 96: "悪魔"}
 IMMUNE_COLS = {46: "波動", 48: "ふっとばす", 49: "動きを止める", 50: "動きを遅くする",
                51: "攻撃力ダウン", 52: "ワープ", 75: "毒撃", 79: "古代の呪い",
                91: "烈波", 116: "爆波", 117: "遅延"}
@@ -25,6 +25,7 @@ def abilities(r):
     def v(c):
         return r[c] if c < len(r) else 0
     out = []
+    if v(23): out.append({"label": "めっぽう強い"})
     if v(24): out.append({"label": "ふっとばす", "chancePct": v(24)})
     if v(25): out.append({"label": "動きを止める", "chancePct": v(25), "durationFrames": v(26)})
     if v(27): out.append({"label": "動きを遅くする", "chancePct": v(27), "durationFrames": v(28)})
@@ -38,6 +39,7 @@ def abilities(r):
     if v(81): out.append({"label": "極ダメージ"})
     if v(84): out.append({"label": "攻撃を無効化", "chancePct": v(84), "durationFrames": v(85)})
     if v(97): out.append({"label": "超生命体特効"})
+    if v(105): out.append({"label": "超獣特効"})
     if v(113): out.append({"label": "爆波", "chancePct": v(113), "range": v(114)})
     if len(r) > 121 and v(119):
         out.append({"label": "妨害効果アップ（體力低下時）", "thresholdPct": v(119),

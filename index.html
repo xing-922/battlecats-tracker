@@ -133,7 +133,7 @@ input,select,textarea{background:var(--xh-card)!important;color:var(--xh-text)!i
 .cat-table .ct-img{background:#0d1117;text-align:center;padding:4px}
 .cat-table .ct-img img{width:110px;max-width:100%;height:auto;aspect-ratio:110/85;object-fit:cover}.cat-table .ct-img .cat-noimg{width:110px;max-width:100%;height:auto;aspect-ratio:110/85}
 .cat-table .ct-num{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:12px}
-.cat-table .ability-line{white-space:normal;overflow:visible}.cat-table .ability-line .ab-text{white-space:normal;overflow:visible;text-overflow:clip}
+.cat-table .ability-line{white-space:normal;overflow:visible}.ability-sub{padding-left:24px;line-height:1.7;white-space:nowrap}.cat-table .ability-line .ab-text{white-space:normal;overflow:visible;text-overflow:clip}
 .cat-lvbar{display:flex;align-items:center;gap:10px;margin-top:4px}
 .cat-lvbar .lv-box{background:#232b36;border-radius:6px;padding:4px 10px;display:inline-flex;gap:8px;align-items:center}
 .rarity-超激稀有{color:#ff9f43}.rarity-傳說稀有{color:#ffd32a}.rarity-激稀有{color:#c56cf0}.rarity-稀有{color:#4a9eff}.rarity-特殊{color:#2ed573}.rarity-基本{color:var(--xh-muted)}
@@ -264,7 +264,7 @@ function abilityIcon(label){const n=ABILITY_ICON[label];return n?`<img class="fx
 function fs(f){return f==null?"—":(TIME_UNIT==="f"?f+"f":(f/30).toFixed(2)+"s");}
 function setTimeUnit(u){TIME_UNIT=u;render();}
 const ABILITY_MULT={"超ダメージ":[4,null],"極ダメージ":[6,null],"めっぽう強い":[1.8,2.5],"打たれ強い":[null,5],"超打たれ強い":[null,7],"超生命体特効":[1.6,1/0.7],"超獣特効":[2.5,1/0.6],"超賢者特効":[1.2,2]};
-function abilityLine(a,hp,atk){
+function abilityLine(a,hp,atk,dps){
   let s=esc(a.label);
   if(a.chancePct!=null)s+=` ${a.chancePct}%`;
   if(a.durationFrames!=null)s+=`／${fs(a.durationFrames)}`;
@@ -274,11 +274,11 @@ function abilityLine(a,hp,atk){
   if(a.thresholdPct!=null)s+=` 體力${a.thresholdPct}%以下`;
   if(a.chanceBonusPct!=null)s+=` 機率+${a.chanceBonusPct}%`;
   const m=ABILITY_MULT[a.label];
-  if(m&&["超生命体特効","超賢者特効","超獣特効"].includes(a.label)&&hp!=null&&atk!=null){s+=` (hp${Math.round(hp*m[1])}/atk${Math.round(atk*m[0])})`;}
+  if(m&&["超生命体特効","超賢者特効","超獣特効"].includes(a.label)&&hp!=null&&atk!=null){const sub=`(hp${Math.round(hp*m[1])}/atk${Math.round(atk*m[0])}${dps!=null?`/dps${Math.round(dps*m[0])}`:""})`;return `<div class="ability-line" title="${esc(s+" "+sub)}">${abilityIcon(a.label)}<span class="ab-text">${s}</span></div><div class="ability-sub">${sub}</div>`;}
   else if(m){const parts=[];
-    if(m[0]!=null&&atk!=null)parts.push(`攻擊:${Math.round(atk*m[0])}（×${m[0]}）`);
+    if(m[0]!=null&&atk!=null)parts.push(`攻擊:${Math.round(atk*m[0])}${dps!=null?` dps:${Math.round(dps*m[0])}`:""}（×${m[0]}）`);
     if(m[1]!=null&&hp!=null)parts.push(`hp:${Math.round(hp*m[1])}（×${Math.round(m[1]*100)/100}）`);
-    if(parts.length)s+=` ${parts.join(" ")}`;}
+    if(parts.length){const sub=parts.join(" ");return `<div class="ability-line" title="${esc(s+" "+sub)}">${abilityIcon(a.label)}<span class="ab-text">${s}</span></div><div class="ability-sub">${sub}</div>`;}}
   return `<div class="ability-line" title="${esc(s)}">${abilityIcon(a.label)}<span class="ab-text">${s}</span></div>`;
 }
 function traitsHtml(traits){return traits&&traits.length?`<div class="small trait-row" style="margin-top:6px"><span>對屬：</span>${traits.map(t=>`<span class="trait">${traitIcon(t)}${esc(t)}</span>`).join("")}</div>`:"";}
@@ -340,7 +340,7 @@ function immunitiesHtml(list){
 }
 function catTableHtml(o){
   // o: {dexNo,form,name,rarity,area,traits,icon,hp,atk,dps,range,speed,kb,cost,respawn,tba,fore,interval,back,abilities,description}
-  const ab=(o.abilities||[]).map(a=>abilityLine(a,o.hp,o.atk)).join("");
+  const ab=(o.abilities||[]).map(a=>abilityLine(a,o.hp,o.atk,o.dps)).join("");
   const traits=(o.traits||[]).map(t=>traitIcon(t)).join("");
   return `<table class="cat-table"><colgroup><col style="width:15%"><col style="width:19%"><col style="width:15%"><col style="width:19%"><col style="width:15%"><col style="width:17%"></colgroup>
   <tr><td class="ct-head">${esc(o.dexNo)}-${esc(o.form)}</td><td class="ct-head ct-name" colspan="3">${esc(o.name)}</td>
@@ -438,10 +438,20 @@ function openEnemy(num,stageMult,push=true){
   const st=e.stats, hp=Math.round(st.hp*mult/100), atk=Math.round(st.atk*mult/100);
   const toggle=stageMult!=null?`<span class="level-toggle"><button class="btn btn-quiet btn-sm on">${mult}%</button></span>`
     :`<span class="level-toggle">${[100,max].filter((v,i,a)=>a.indexOf(v)===i).map(m=>`<button class="btn btn-quiet btn-sm${mult===m?" on":""}" onclick="ENEMY_MULT=${m};openEnemy(${num},null,false)">${m===100?"100%":"最高 "+m+"%"}</button>`).join("")}</span>`;
-  const rows=[["體力",hp],["攻擊",atk],["射程",st.range],["跑速",st.speed],["kb",st.kb],["金錢",st.money]];
-  showModal(`<div class="cat-head"><img class="cat-icon" src="${esc(e.iconUrl)}" alt="">
-    <span><strong>#${e.num} ${esc(e.name)}</strong>${toggle}<div class="small muted">倍率 ${mult}%</div></span></div>
-    <div class="stats" style="margin-top:12px">${rows.map(r=>`<div class="stat"><span>${r[0]}</span><b>${esc(r[1]??"—")}</b></div>`).join("")}</div>`,push);
+  const ab=(e.abilities||[]).map(a=>abilityLine(a,hp,atk,null)).join("");
+  const traits=(e.traits||[]).map(t=>traitIcon(t)||`<span class="trait-text">${esc(t)}</span>`).join("");
+  showModal(`<div style="display:flex;justify-content:flex-end;margin-bottom:6px">${toggle}</div>
+  <table class="cat-table"><colgroup><col style="width:15%"><col style="width:19%"><col style="width:15%"><col style="width:19%"><col style="width:15%"><col style="width:17%"></colgroup>
+  <tr><td class="ct-head">#${esc(e.num)}</td><td class="ct-head ct-name" colspan="3">${esc(e.name)}</td>
+  <td class="ct-head ct-rarity" colspan="2">${mult}% ${e.areaAttack?abilityIcon("遠方／全方位範圍")+"範圍":"單體"}</td></tr>
+  <tr><td class="ct-traits" rowspan="3">${traits||"—"}</td>
+  <td class="ct-img" rowspan="3"><img src="${esc(e.iconUrl)}" alt="" onerror="this.outerHTML='<span class=cat-noimg>缺圖</span>'"></td>
+  <th class="ct-label">體力</th><td class="ct-num">${fmtNum(hp)}</td><th class="ct-label">kb</th><td class="ct-num">${esc(st.kb??"—")}</td></tr>
+  <tr><th class="ct-label">攻擊</th><td class="ct-num">${fmtNum(atk)}</td><th class="ct-label">速度</th><td class="ct-num">${esc(st.speed??"—")}</td></tr>
+  <tr><th class="ct-label">金錢</th><td class="ct-num">${fmtNum(st.money)}</td><th class="ct-label">射程</th><td class="ct-num">${esc(st.range??"—")}</td></tr>
+  <tr><th class="ct-label">前搖</th><td class="ct-num">${fs(st.foreswing)}</td><th class="ct-label">倍率</th><td class="ct-num">${mult}%</td><th class="ct-label">最高倍率</th><td class="ct-num">${max}%</td></tr>
+  <tr><th class="ct-label">特性</th><td colspan="5">${ab}${immunitiesHtml(e.immunities)}${!ab&&!(e.immunities||[]).length?"—":""}</td></tr>
+  </table>`,push);
 }
 async function openPool(i){await loadPoolIcons();
   const p=POOL.pools[i];if(!p)return;
