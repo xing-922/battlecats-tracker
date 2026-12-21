@@ -160,12 +160,12 @@ const REGIONS={jp:{label:"JA 日版",short:"JA"},tw:{label:"TW 台版",short:"TW
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function fmtTime(iso){if(!iso)return"—";const d=new Date(iso);if(isNaN(d))return esc(iso);
   return d.toLocaleString("zh-TW",{timeZone:"Asia/Taipei",month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit",hour12:false});}
+function imgFallback(el,num){el.outerHTML='<span class="badge badge-outline">'+num+"</span>";}
 function enemyImg(e){
   const num=String(e.num).padStart(3,"0");
   const main=e.url&&e.url.includes("enemy_icon_")?e.url.replace(/enemy_icon_\d+\.png/,"enemy_icon_"+num+".png"):e.url;
   const alt=e.altUrl?e.altUrl.replace(/enemy_icon_\d+\.png/,"enemy_icon_"+num+".png"):"";
-  const fallback=`<span class='badge badge-outline'>${esc(e.num)}</span>`;
-  return `<button class="enemy" onclick="openEnemy(${e.num},${e.mult||'null'})"><img loading="lazy" src="${esc(main)}" alt="敵人 ${esc(e.num)}" onerror="if('${esc(alt)}'&&!this.dataset.alt){this.dataset.alt=1;this.src='${esc(alt)}'}else{this.outerHTML='${fallback}'}"><span class="num">#${esc(e.num)}${e.mult?` ${e.mult}%`:""}</span></button>`;
+  return `<button class="enemy" onclick="openEnemy(${e.num},${e.mult||'null'})"><img loading="lazy" src="${esc(main)}" alt="敵人 ${esc(e.num)}" onerror="if('${esc(alt)}'&&!this.dataset.alt){this.dataset.alt=1;this.src='${esc(alt)}'}else{imgFallback(this,${e.num})}"><span class="num">#${esc(e.num)}${e.mult?` ${e.mult}%`:""}</span></button>`;
 }
 function enemyGrid(items){
   const cols=5;
@@ -287,16 +287,16 @@ function descHtml(desc){return desc&&desc.length?`<div class="cat-desc muted">${
 function talentValue(t){
   const p=t.rawParams||{}, vals=Object.entries(p).filter(([k])=>k.startsWith("max_")).map(([k,v])=>v);
   const d=t.description||"";
-  if(d.includes("基本体力")||d.includes("基本攻撃力"))return vals.length?`+${vals[0]}%（每級+${Math.round(vals[0]/t.maxLevel*10)/10}%）`:"";
-  if(d.includes("攻撃力ダウン")&&d.includes("強化"))return vals.length?`機率+${vals[0]}%${t.atkDownReductionPct!=null?` 降${t.atkDownReductionPct}%`:""}`:"";
-  if(d.includes("確率"))return vals.length?`機率${vals[0]}%`:"";
-  if(d.includes("時間"))return vals.length>1?`${vals[0]}%／${fs(vals[1])}`:"";
+  if(d.includes("基本体力")||d.includes("基本攻撃力")||d.includes("基本體力")||d.includes("基本攻擊力"))return vals.length?`+${vals[0]}%（每級+${Math.round(vals[0]/t.maxLevel*10)/10}%）`:"";
+  if((d.includes("攻撃力ダウン")||d.includes("攻擊力下降"))&&d.includes("強化"))return vals.length?`機率+${vals[0]}%${t.atkDownReductionPct!=null?` 降${t.atkDownReductionPct}%`:""}`:"";
+  if(d.includes("確率")||d.includes("機率"))return vals.length?`機率${vals[0]}%`:"";
+  if(d.includes("時間"))return vals.length>1?`${vals[0]}%／${fs(vals[1])}`:(vals.length?`${fs(vals[0])}`:"");
   if(d.includes("軽減")||d.includes("耐性"))return vals.length?`輕減${vals[0]}%`:"";
   return vals.length?vals.join("／"):"";
 }
 function talentIcon(t){
   const d=t.description||"";
-  const map=[["基本体力が大幅",71],["基本体力",32],["基本攻撃力",31],["渾身の一撃",50],["移動速度",27],["にゃんコンボ",73],["クリティカル",13],["バリアブレイカー",15],["生き残る",11],["烈波攻撃",56],["動きを止める耐性",19],["動きを止める",2],["動きを遅くする",3],["攻撃力ダウン無効",44],["攻撃力ダウン",1],["ワープ無効",49],["古代の呪い無効",29],["波動ダメージ無効",48],["毒撃ダメージ無効",53],["攻撃無効",51]];
+  const map=[["基本体力が大幅",71],["基本体力",32],["基本攻撃力",31],["渾身の一撃",50],["移動速度",27],["にゃんコンボ",73],["クリティカル",13],["バリアブレイカー",15],["生き残る",11],["烈波攻撃",56],["動きを止める耐性",19],["動きを止める",2],["動きを遅くする",3],["攻撃力ダウン無効",44],["攻撃力ダウン",1],["ワープ無効",49],["古代の呪い無効",29],["波動ダメージ無効",48],["毒撃ダメージ無効",53],["攻撃無効",51],["基本體力大幅",71],["基本體力",32],["基本攻擊力",31],["渾身一擊",50],["移動速度",27],["貓咪聯組",73],["會心一擊",13],["破壞護盾",15],["死前存活",11],["烈波攻擊",56],["使動作停止耐性",19],["動止耐性",19],["使動作停止",2],["使動作變慢",3],["攻擊力下降無效",44],["攻擊力下降",1],["傳送無效",49],["古代詛咒無效",29],["波動傷害無效",48],["毒撃傷害無效",53],["毒擊傷害無效",53],["攻擊無效",51]];
   for(const [k,id] of map){if(d.includes(k)&&FX_ICONS["talent"+id])return `<img class="fx-icon" src="${FX_ICONS["talent"+id]}" alt="">`;}
   if(d.includes("ターゲットに天使"))return traitIcon("天使");
   return "";
@@ -305,8 +305,8 @@ function talentName(t){
   const d=t.description||"";
   const m=d.match(/「([^」]+)」/);
   if(m)return m[1];
-  if(d.includes("基本体力"))return d.includes("大幅")?"基本体力大幅アップ":"基本体力アップ";
-  if(d.includes("基本攻撃力"))return "基本攻撃力アップ";
+  if(d.includes("基本体力")||d.includes("基本體力"))return d.includes("大幅")?"基本體力大幅上升":"基本體力上升";
+  if(d.includes("基本攻撃力")||d.includes("基本攻擊力"))return "基本攻擊力上升";
   if(d.includes("ターゲット"))return "対象追加";
   return d.split("／")[0].replace(/の(効果|能力)を解放します$/,"").replace(/します$/,"");
 }
@@ -324,7 +324,7 @@ function talentsHtml(talents){
 }
 
 function talentAbilitiesHtml(talents){
-  const skip=["基本体力","基本攻撃力","移動速度","にゃんコンボ"];
+  const skip=["基本体力","基本攻撃力","基本體力","基本攻擊力","移動速度","にゃんコンボ","貓咪聯組"];
   const items=(talents||[]).filter(([kind,t])=>!skip.some(s=>(t.description||"").includes(s)));
   if(!items.length)return "";
   return items.map(([kind,t])=>{
@@ -384,7 +384,7 @@ function catDetail(no){return POOL&&POOL.cats[String(no)];}
 function featuredCat(no){if(!CATS)return null;for(const k in CATS.categories){const c=(Array.isArray(CATS.categories[k])?CATS.categories[k]:[]).find(x=>x.no===no);if(c)return c;}return null;}
 function poolIcon(file){return file&&POOL_ICONS?POOL_ICONS[file]||"":"";}
 function loadPoolIcons(){if(POOL_ICONS)return Promise.resolve(POOL_ICONS);if(!poolIconsPromise)poolIconsPromise=fetch("pool-icons.json").then(r=>r.ok?r.json():{}).then(j=>POOL_ICONS=j).catch(()=>POOL_ICONS={});return poolIconsPromise;}
-function comboMember(no){return EXTRA&&EXTRA.combo?(EXTRA.combo.members||[]).find(m=>m.catNum===no):null;}
+function comboMember(no){if(!EXTRA)return null;const cs=EXTRA.combos&&EXTRA.combos.length?EXTRA.combos:(EXTRA.combo?[EXTRA.combo]:[]);for(const c of cs){const m=(c.members||[]).find(m=>m.catNum===no);if(m)return m;}return null;}
 function catTile(no,formOverride,rateText){
   if(!(formOverride>=1&&formOverride<=4))formOverride=null;
   const d=catDetail(no), f=featuredCat(no), cm=comboMember(no);
@@ -476,20 +476,20 @@ function catsSection(){
   const subs=[["新貓","new","確認"],["新三階","form3","確認"],["新四階","form4","確認"],["新超本能","ultra","確認"],["新本能","talent","確認"]];
   let body=subs.map(([t,k,st])=>`<div class="unpack-sub"><h3>${t}（${(cats[k]||[]).length}）${badge(st)}</h3>${(cats[k]||[]).length?`<div class="avatar-grid">${cats[k].map(c=>catTile(c.no)).join("")}</div>`:'<p class="muted small">無</p>'}</div>`).join("");
   body+=`<div class="unpack-sub"><h3>設定變更（${(cats.settingsChanges||[]).length}）${badge("確認")}</h3>${(cats.settingsChanges||[]).length?cats.settingsChanges.map(c=>`<div class="change-row">${catTile(c.no)}<div class="change-text">${esc(changeText(c))}</div></div>`).join(""):'<p class="muted small">無</p>'}</div>`;
-  body+=`<div class="unpack-sub"><h3>等級上限變更（${(cats.maxLevelChanges||[]).length}）${badge("確認")}</h3>${(cats.maxLevelChanges||[]).map(c=>`<div style="display:flex;align-items:center;gap:14px"><div style="width:84px;flex:none">${catTile(c.no)}</div><div style="font-size:18px">Lv50+20 → Lv50+<span style="color:#ff6b6b;font-weight:700">25</span><div class="small muted">ねこシシマイ（圖鑑#730）</div></div></div>`).join("")}</div>`;
-  body+=`<div class="unpack-sub"><h3>數值變更</h3></div>`;
+  body+=`<div class="unpack-sub"><h3>等級上限變更（${(cats.maxLevelChanges||[]).length}）${badge("確認")}</h3>${(cats.maxLevelChanges||[]).map(c=>{const m=(c.changeNote||"").match(/Lv50\+(\d+)→Lv50\+(\d+)/);const from=c.maxLevelFrom??(m?m[1]:20),to=c.maxLevelTo??(m?m[2]:(c.maxPlus??25));const nm=c.forms&&c.forms.length?c.forms.filter(f=>!f.isPlaceholder).slice(-1)[0].name:"";return `<div style="display:flex;align-items:center;gap:14px"><div style="width:84px;flex:none">${catTile(c.no)}</div><div style="font-size:18px">Lv${c.maxLv??50}+${from} → Lv${c.maxLv??50}+<span style="color:#ff6b6b;font-weight:700">${to}</span><div class="small muted">${esc(nm)}（圖鑑#${c.no-1}）</div></div></div>`;}).join("")}</div>`;
+  const sc=cats.statChanges||{};body+=`<div class="unpack-sub"><h3>數值變更（${(sc.items||[]).length}）</h3>${sc.note?`<p class="muted small">${esc(sc.note)}</p>`:""}</div>`;
   return section("貓",body);
 }
 function extraSections(v){
   if(!EXTRA)return "";
-  const combo=EXTRA.combo;
-  const comboHtml=combo?`<div class="cat"><strong>${esc(combo.name)}</strong> ${badge(combo.status)}
+  const combos=EXTRA.combos&&EXTRA.combos.length?EXTRA.combos:(EXTRA.combo?[EXTRA.combo]:[]);
+  const comboHtml=combos.length?combos.map(combo=>`<div class="cat"><strong>${esc(combo.name)}</strong> ${badge(combo.status)}
     <div class="small">${esc(combo.effect)}${esc(combo.effectLevel||"")} ${esc(combo.effectValue||"")}</div>
-    <div class="avatar-grid" style="margin-top:8px">${(combo.members||[]).map(m=>catTile(m.catNum,(m.form??0)+1)).join("")}</div></div>`:'<p class="muted">尚無紀錄</p>';
+    <div class="avatar-grid" style="margin-top:8px">${(combo.members||[]).map(m=>catTile(m.catNum,(m.form??0)+1)).join("")}</div></div>`).join(""):'<p class="muted">尚無紀錄</p>';
   const enemies=(EXTRA.enemies||[]).map(e=>`<button class="enemy" onclick="ENEMY_MULT=null;openEnemy(${e.num},null)"><img loading="lazy" src="${esc(e.iconUrl)}" alt="${esc(e.name)}"><span class="enemy-name">#${esc(e.num)} ${esc(e.name)}</span></button>`).join("");
   const gacha=POOL?`<div class="gacha-grid">${POOL.pools.map((p,i)=>`<button class="gacha-tile" onclick="openPool(${i})"><img loading="lazy" src="${esc(p.banner)}" alt="${esc(p.name)}"><div style="padding-top:6px"><strong>${esc(p.name)}</strong> ${badge(p.status.startsWith("確認")?"確認":"推定")}<div class="small muted">可抽 ${p.total} 隻，點開看</div></div></button>`).join("")}</div>`:"";
   const groups=(EXTRA.stages&&EXTRA.stages.groups||[]).filter(g=>g.count).map(g=>`<div class="unpack-sub"><h3>${esc(g.key)} ${esc(g.label)}（${esc(g.count)}）</h3>${g.count?stagesHtml(g.items.map(it=>({key:it.key,num:it.num,name:it.mapName,url:it.url,detail:it.detail}))):'<p class="muted small">無新增</p>'}</div>`).join("");
-  return section("新聯組（1）",comboHtml)
+  return section(`新聯組（${combos.length}）`,comboHtml)
     +section(`新敵人（${(EXTRA.enemies||[]).length}）`,`<div class="enemy-grid" style="--cols:5">${enemies}</div>`)
     +section(`新轉蛋（${POOL?POOL.pools.length:0}）`,gacha||'<p class="muted">尚無紀錄</p>')
     +section(`新關卡（${EXTRA.stages?EXTRA.stages.total:0}）`,groups)
@@ -578,6 +578,7 @@ async function load(manual){
   }
 }
 if(location.hash==="#jp161")route={page:"version",reg:"jp",ver:"16.1"};
+if(location.hash==="#tw160")route={page:"version",reg:"tw",ver:"16.0"};
 load();
 setInterval(()=>{if(DATA)load();},5*60*1000);
 </script>
