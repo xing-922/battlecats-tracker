@@ -458,8 +458,8 @@ async function openPool(i){await loadPoolIcons();
   const p=POOL.pools[i];if(!p)return;
   showModal(`<img src="${esc(p.banner)}" alt="" style="width:100%;border-radius:10px">
     <h3 style="margin:10px 0 4px">${esc(p.name)} ${badge(p.status.startsWith("確認")?"確認":"推定")}</h3>
-    <p class="small muted">可抽到 ${p.total} 隻・點貓看詳情（50/60等滿寶物）${p.rateNote?`<br>${esc(p.rateNote)}`:""}</p>
-    ${p.groups.some(g=>g.rate!=null)?`<table class="cat-table" style="margin:8px 0"><tr><th class="ct-label">圖示</th><th class="ct-label">項目</th><th class="ct-label">機率</th><th class="ct-label">總和</th><th class="ct-label">實際機率</th></tr>${p.groups.map(g=>{const per=g.rate!=null?g.rate/(g.weightTotal||g.cats.length):null;const first=g.cats[0],fd=catDetail(first),fh=fd&&fd.forms[fd.forms.length-1];const ic=fh&&(fh.icon||poolIcon(fh.iconFile));return `<tr><td class="ct-img" style="width:52px">${ic?`<img loading="lazy" src="${esc(ic)}" alt="">`:""}</td><td class="ct-num">${esc(g.rarity)}</td><td class="ct-num">${per!=null?per.toFixed(3)+"%":"—"}</td><td class="ct-num">${g.cats.length}隻</td><td class="ct-num">${g.rate!=null?g.rate+"%":"—"}</td></tr>`;}).join("")}</table>`:""}
+    <p class="small muted">可抽到 ${p.total} 隻・點貓看詳情（50/60等滿寶物）${p.rateNote?`<br>機率為推定`:""}</p>
+    ${p.groups.some(g=>g.rate!=null)?`<table class="cat-table" style="margin:8px 0"><tr><th class="ct-label">項目</th><th class="ct-label">機率</th><th class="ct-label">總和</th><th class="ct-label">實際機率</th></tr>${p.groups.map(g=>{const per=g.rate!=null?g.rate/(g.weightTotal||g.cats.length):null;return `<tr><td class="ct-num">${esc(g.rarity)}</td><td class="ct-num">${per!=null?per.toFixed(3)+"%":"—"}</td><td class="ct-num">${g.cats.length}隻</td><td class="ct-num">${g.rate!=null?g.rate+"%":"—"}</td></tr>`;}).join("")}</table>`:""}
     ${p.groups.map(g=>`<div class="unpack-sub"><h3>${esc(g.rarity)}（${g.cats.length}）${g.rate!=null?`・${g.rate}%`:""}</h3><div class="avatar-grid">${g.cats.map(no=>catTile(no,null,g.rate!=null?((g.rate*((g.weights&&g.weights[no])||1)/(g.weightTotal||g.cats.length)).toFixed(3)+"%"):"")).join("")}</div></div>`).join("")}`);
 }
 function changeText(c){
