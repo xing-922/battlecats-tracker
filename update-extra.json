@@ -1,1 +1,2444 @@
-{"note": "貓戰站改版用 JP 16.1 額外數據：關卡依英文 key 分組、敵人 800-803、聯組昆虫酒場、轉蛋 R1089-R1093。標「推定」者未經 diff/直接對照確認，不要當確定資料。", "updatedAt": "2026-12-21T22:48:02+08:00", "region": "jp", "version": "16.1", "sources": ["~/workspace/battlecats-apk/jp1611/unpacked/（Map_Name.csv、Enemyname.tsv、NyancomboData.csv、Nyancombo_ja.csv、Unit_Explanation*_ja.csv）", "~/workspace/battlecats-tracker-site/data.json log.jp 16.1 stages/enemies", "PONOS 官網 ponosgames.com HEAD/頁面解析驗證", "PONOS 官網 chara_icon（ponosgames.com/information/appli/battlecats/gacha/img/chara_icon/uni683_c00.png、uni683_f00.png、uni616_c00.png、uni617_c00.png，皆 HTTP 200 驗證）"], "stages": {"total": 12, "groups": [{"key": "ND", "label": "零傳奇關卡", "count": 2, "items": [{"key": "ND", "num": 38, "code": "ND038", "mapId": 34038, "mapName": "わくわくハードワーク", "mapNameUnpack": "わくわくハードワーク", "url": "https://ponosgames.com/information/appli/battlecats/stage/ND038.html", "status": "確認", "source": "data.json JP16.1 stages + 拆包 Map_Name 一致", "detail": {"mapName": "わくわくハードワーク", "total": "全6ステージ", "stages": [{"name": "ワンオペ荒野", "energy": "200", "difficulty": "★12", "drop": "ネコボン×1を奇跡的に獲得できます。（何回でも）", "enemies": [{"num": 800, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_800.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_800.png"}, {"num": 284, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_284.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_284.png"}, {"num": 8, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_008.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_008.png"}, {"num": 679, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_679.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_679.png"}, {"num": 288, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_288.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_288.png"}, {"num": 289, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_289.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_289.png"}, {"num": 692, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_692.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_692.png"}, {"num": 206, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_206.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_206.png"}]}, {"name": "暗がりオフィス", "energy": "210", "difficulty": "★12", "drop": "おかめはちもく×1を奇跡的に獲得できます。（何回でも）", "enemies": [{"num": 114, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_114.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_114.png"}, {"num": 608, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_608.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_608.png"}, {"num": 167, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_167.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_167.png"}, {"num": 552, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_552.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_552.png"}, {"num": 113, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_113.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_113.png"}, {"num": 554, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_554.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_554.png"}, {"num": 521, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_521.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_521.png"}, {"num": 115, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_115.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_115.png"}, {"num": 694, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_694.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_694.png"}, {"num": 587, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_587.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_587.png"}]}, {"name": "幻影休暇村", "energy": "190", "difficulty": "★12", "drop": "ネコボン×1を奇跡的に獲得できます。（何回でも）", "enemies": [{"num": 118, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_118.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_118.png"}, {"num": 14, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_014.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_014.png"}, {"num": 42, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_042.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_042.png"}, {"num": 607, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_607.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_607.png"}, {"num": 40, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_040.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_040.png"}, {"num": 768, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_768.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_768.png"}]}, {"name": "ザンギョー山", "energy": "220", "difficulty": "★12", "drop": "ニャンピュータ×1を奇跡的に獲得できます。（何回でも）", "enemies": [{"num": 800, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_800.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_800.png"}, {"num": 114, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_114.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_114.png"}, {"num": 184, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_184.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_184.png"}, {"num": 285, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_285.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_285.png"}, {"num": 286, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_286.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_286.png"}, {"num": 115, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_115.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_115.png"}, {"num": 284, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_284.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_284.png"}, {"num": 680, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_680.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_680.png"}, {"num": 698, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_698.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_698.png"}]}, {"name": "デスク下野営地", "energy": "200", "difficulty": "★12", "drop": "スニャイパー×1を奇跡的に獲得できます。（何回でも）", "enemies": [{"num": 147, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_147.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_147.png"}, {"num": 407, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_407.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_407.png"}, {"num": 46, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_046.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_046.png"}, {"num": 713, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_713.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_713.png"}, {"num": 549, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_549.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_549.png"}, {"num": 52, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_052.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_052.png"}, {"num": 413, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_413.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_413.png"}, {"num": 609, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_609.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_609.png"}]}, {"name": "禁忌の連勤術", "energy": "240", "difficulty": "★12", "drop": "スピードアップ×1を奇跡的に獲得できます。（何回でも）", "enemies": [{"num": 317, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_317.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_317.png"}, {"num": 15, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_015.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_015.png"}, {"num": 800, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_800.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_800.png"}, {"num": 412, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_412.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_412.png"}, {"num": 744, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_744.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_744.png"}]}]}}, {"key": "ND", "num": 39, "code": "ND039", "mapId": 34039, "mapName": "ブンガク山岳", "mapNameUnpack": "ブンガク山岳", "url": "https://ponosgames.com/information/appli/battlecats/stage/ND039.html", "status": "確認", "source": "data.json JP16.1 stages + 拆包 Map_Name 一致", "detail": {"mapName": "ブンガク山岳", "total": "全6ステージ", "stages": [{"name": "プロローグ案内所", "energy": "190", "difficulty": "★12", "drop": "おかめはちもく×1を奇跡的に獲得できます。（何回でも）", "enemies": [{"num": 360, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_360.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_360.png"}, {"num": 168, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_168.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_168.png"}, {"num": 553, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_553.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_553.png"}, {"num": 184, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_184.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_184.png"}, {"num": 555, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_555.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_555.png"}, {"num": 443, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_443.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_443.png"}, {"num": 636, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_636.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_636.png"}, {"num": 179, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_179.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_179.png"}, {"num": 377, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_377.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_377.png"}]}, {"name": "びんびんフラッグ", "energy": "180", "difficulty": "★12", "drop": "ネコボン×1を奇跡的に獲得できます。（何回でも）", "enemies": [{"num": 2, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_002.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_002.png"}, {"num": 118, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_118.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_118.png"}, {"num": 800, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_800.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_800.png"}, {"num": 288, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_288.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_288.png"}, {"num": 768, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_768.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_768.png"}, {"num": 291, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_291.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_291.png"}, {"num": 4, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_004.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_004.png"}]}, {"name": "ご都合主義の泉", "energy": "210", "difficulty": "★12", "drop": "スピードアップ×1を奇跡的に獲得できます。（何回でも）", "enemies": [{"num": 497, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_497.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_497.png"}, {"num": 46, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_046.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_046.png"}, {"num": 147, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_147.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_147.png"}, {"num": 713, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_713.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_713.png"}, {"num": 50, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_050.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_050.png"}, {"num": 59, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_059.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_059.png"}]}, {"name": "クライマックス広場", "energy": "200", "difficulty": "★12", "drop": "スニャイパー×1を奇跡的に獲得できます。（何回でも）", "enemies": [{"num": 584, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_584.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_584.png"}, {"num": 123, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_123.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_123.png"}, {"num": 556, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_556.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_556.png"}, {"num": 786, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_786.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_786.png"}, {"num": 697, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_697.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_697.png"}, {"num": 22, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_022.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_022.png"}, {"num": 272, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_272.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_272.png"}]}, {"name": "どんでん返しの坂", "energy": "230", "difficulty": "★12", "drop": "ニャンピュータ×1を奇跡的に獲得できます。（何回でも）", "enemies": [{"num": 284, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_284.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_284.png"}, {"num": 168, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_168.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_168.png"}, {"num": 285, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_285.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_285.png"}, {"num": 182, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_182.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_182.png"}, {"num": 698, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_698.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_698.png"}, {"num": 184, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_184.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_184.png"}, {"num": 479, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_479.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_479.png"}]}, {"name": "エンディングゲート", "energy": "250", "difficulty": "★12", "drop": "スピードアップ×1を奇跡的に獲得できます。（何回でも）", "enemies": [{"num": 114, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_114.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_114.png"}, {"num": 146, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_146.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_146.png"}, {"num": 450, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_450.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_450.png"}, {"num": 679, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_679.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_679.png"}, {"num": 609, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_609.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_609.png"}, {"num": 42, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_042.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_042.png"}, {"num": 115, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_115.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_115.png"}, {"num": 735, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_735.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_735.png"}]}]}}]}, {"key": "SR", "label": "異次元競技場", "count": 2, "items": [{"key": "SR", "num": 30, "code": "SR030", "mapId": 36030, "mapName": "異次元コロシアム", "mapNameUnpack": "異次元コロシアム", "url": "https://ponosgames.com/information/appli/battlecats/stage/SR030.html", "status": "確認", "source": "data.json JP16.1 stages + 拆包 Map_Name 一致", "detail": {"mapName": "異次元コロシアム", "total": "全5ステージ", "stages": [{"name": "Round 1", "energy": "200", "difficulty": "★10", "drop": "なし", "enemies": [{"num": 554, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_554.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_554.png"}, {"num": 184, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_184.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_184.png"}, {"num": 552, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_552.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_552.png"}, {"num": 555, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_555.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_555.png"}, {"num": 361, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_361.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_361.png"}, {"num": 560, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_560.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_560.png"}, {"num": 558, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_558.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_558.png"}]}, {"name": "Round 2", "energy": "200", "difficulty": "★10", "drop": "なし", "enemies": [{"num": 407, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_407.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_407.png"}, {"num": 113, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_113.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_113.png"}, {"num": 115, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_115.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_115.png"}, {"num": 406, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_406.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_406.png"}, {"num": 114, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_114.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_114.png"}, {"num": 2, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_002.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_002.png"}, {"num": 160, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_160.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_160.png"}]}, {"name": "Round 3", "energy": "200", "difficulty": "★10", "drop": "なし", "enemies": [{"num": 2, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_002.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_002.png"}, {"num": 147, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_147.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_147.png"}, {"num": 1, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_001.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_001.png"}, {"num": 42, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_042.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_042.png"}, {"num": 41, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_041.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_041.png"}, {"num": 257, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_257.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_257.png"}, {"num": 54, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_054.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_054.png"}, {"num": 59, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_059.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_059.png"}]}, {"name": "Round 4", "energy": "200", "difficulty": "★11", "drop": "なし", "enemies": [{"num": 118, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_118.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_118.png"}, {"num": 745, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_745.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_745.png"}, {"num": 46, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_046.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_046.png"}, {"num": 722, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_722.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_722.png"}, {"num": 479, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_479.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_479.png"}, {"num": 477, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_477.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_477.png"}, {"num": 256, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_256.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_256.png"}]}, {"name": "Round 5", "energy": "200", "difficulty": "★11", "drop": "なし", "enemies": [{"num": 284, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_284.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_284.png"}, {"num": 123, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_123.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_123.png"}, {"num": 286, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_286.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_286.png"}, {"num": 605, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_605.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_605.png"}, {"num": 291, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_291.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_291.png"}, {"num": 792, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_792.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_792.png"}, {"num": 614, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_614.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_614.png"}, {"num": 603, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_603.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_603.png"}]}]}}, {"key": "SR", "num": 31, "code": "SR031", "mapId": 36031, "mapName": "異次元コロシアム", "mapNameUnpack": "異次元コロシアム", "url": "https://ponosgames.com/information/appli/battlecats/stage/SR031.html", "status": "確認", "source": "data.json JP16.1 stages + 拆包 Map_Name 一致", "detail": {"mapName": "異次元コロシアム", "total": "全5ステージ", "stages": [{"name": "Round 1", "energy": "200", "difficulty": "★10", "drop": "なし", "enemies": [{"num": 167, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_167.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_167.png"}, {"num": 184, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_184.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_184.png"}, {"num": 170, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_170.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_170.png"}, {"num": 180, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_180.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_180.png"}, {"num": 261, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_261.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_261.png"}, {"num": 513, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_513.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_513.png"}, {"num": 658, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_658.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_658.png"}]}, {"name": "Round 2", "energy": "200", "difficulty": "★10", "drop": "なし", "enemies": [{"num": 46, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_046.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_046.png"}, {"num": 124, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_124.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_124.png"}, {"num": 527, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_527.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_527.png"}, {"num": 611, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_611.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_611.png"}, {"num": 600, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_600.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_600.png"}, {"num": 549, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_549.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_549.png"}, {"num": 291, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_291.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_291.png"}]}, {"name": "Round 3", "energy": "200", "difficulty": "★10", "drop": "なし", "enemies": [{"num": 11, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_011.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_011.png"}, {"num": 14, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_014.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_014.png"}, {"num": 37, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_037.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_037.png"}, {"num": 267, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_267.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_267.png"}, {"num": 607, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_607.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_607.png"}, {"num": 272, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_272.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_272.png"}, {"num": 49, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_049.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_049.png"}]}, {"name": "Round 4", "energy": "200", "difficulty": "★11", "drop": "なし", "enemies": [{"num": 114, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_114.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_114.png"}, {"num": 42, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_042.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_042.png"}, {"num": 555, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_555.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_555.png"}, {"num": 613, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_613.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_613.png"}, {"num": 119, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_119.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_119.png"}, {"num": 115, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_115.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_115.png"}, {"num": 379, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_379.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_379.png"}]}, {"name": "Round 5", "energy": "200", "difficulty": "★11", "drop": "なし", "enemies": [{"num": 407, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_407.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_407.png"}, {"num": 22, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_022.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_022.png"}, {"num": 420, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_420.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_420.png"}, {"num": 69, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_069.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_069.png"}, {"num": 792, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_792.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_792.png"}, {"num": 438, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_438.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_438.png"}]}]}}]}, {"key": "S", "label": "活動關卡", "count": 7, "items": [{"key": "S", "num": 437, "code": "S437", "mapId": 1437, "mapName": "2026年思い出アルバム", "mapNameUnpack": "2026年思い出アルバム", "url": "https://ponosgames.com/information/appli/battlecats/stage/S437.html", "status": "確認", "source": "data.json JP16.1 stages + 拆包 Map_Name 一致", "detail": {"mapName": "2026年思い出アルバム", "total": "全4ステージ", "stages": [{"name": "春の思い出", "energy": "50", "difficulty": "★1", "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・XP＋30,000", "enemies": [{"num": 0, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_000.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_000.png"}, {"num": 1, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_001.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_001.png"}, {"num": 2, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_002.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_002.png"}]}, {"name": "春の思い出 2ページ目", "energy": null, "difficulty": "★1", "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・XP＋40,000", "enemies": [{"num": 602, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_602.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_602.png"}, {"num": 580, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_580.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_580.png"}, {"num": 1, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_001.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_001.png"}]}, {"name": "春の思い出 3ページ目", "energy": null, "difficulty": "★1", "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・XP＋50,000", "enemies": [{"num": 2, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_002.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_002.png"}, {"num": 3, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_003.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_003.png"}, {"num": 1, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_001.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_001.png"}, {"num": 0, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_000.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_000.png"}, {"num": 332, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_332.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_332.png"}]}, {"name": "夏の思い出", "energy": "100", "difficulty": "★3", "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・XP＋50,000", "enemies": [{"num": 2, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_002.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_002.png"}, {"num": 15, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_015.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_015.png"}, {"num": 14, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_014.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_014.png"}, {"num": 11, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_011.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_011.png"}, {"num": 648, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_648.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_648.png"}]}, {"name": "夏の思い出 2ページ目", "energy": null, "difficulty": "★3", "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・XP＋100,000", "enemies": [{"num": 1, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_001.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_001.png"}, {"num": 15, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_015.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_015.png"}, {"num": 8, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_008.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_008.png"}, {"num": 10, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_010.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_010.png"}, {"num": 11, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_011.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_011.png"}, {"num": 12, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_012.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_012.png"}]}, {"name": "夏の思い出 3ページ目", "energy": null, "difficulty": "★3", "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・XP＋150,000", "enemies": [{"num": 2, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_002.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_002.png"}, {"num": 3, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_003.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_003.png"}, {"num": 5, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_005.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_005.png"}, {"num": 6, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_006.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_006.png"}, {"num": 8, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_008.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_008.png"}, {"num": 9, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_009.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_009.png"}, {"num": 10, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_010.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_010.png"}, {"num": 11, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_011.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_011.png"}, {"num": 12, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_012.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_012.png"}]}, {"name": "秋の思い出", "energy": "200", "difficulty": "★5", "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・XP＋100,000", "enemies": [{"num": 2, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_002.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_002.png"}, {"num": 197, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_197.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_197.png"}, {"num": 42, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_042.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_042.png"}, {"num": 198, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_198.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_198.png"}, {"num": 4, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_004.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_004.png"}, {"num": 167, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_167.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_167.png"}, {"num": 171, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_171.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_171.png"}, {"num": 199, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_199.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_199.png"}, {"num": 48, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_048.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_048.png"}]}, {"name": "秋の思い出 2ページ目", "energy": null, "difficulty": "★5", "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・XP＋200,000", "enemies": [{"num": 33, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_033.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_033.png"}, {"num": 2, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_002.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_002.png"}, {"num": 17, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_017.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_017.png"}, {"num": 14, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_014.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_014.png"}, {"num": 48, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_048.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_048.png"}, {"num": 4, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_004.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_004.png"}, {"num": 8, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_008.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_008.png"}, {"num": 15, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_015.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_015.png"}, {"num": 281, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_281.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_281.png"}]}, {"name": "秋の思い出 3ページ目", "energy": null, "difficulty": "★5", "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・XP＋300,000", "enemies": [{"num": 103, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_103.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_103.png"}, {"num": 46, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_046.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_046.png"}, {"num": 104, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_104.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_104.png"}, {"num": 51, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_051.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_051.png"}]}, {"name": "冬の思い出", "energy": "300", "difficulty": "★7", "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・XP＋150,000", "enemies": [{"num": 40, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_040.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_040.png"}, {"num": 46, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_046.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_046.png"}, {"num": 114, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_114.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_114.png"}, {"num": 36, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_036.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_036.png"}, {"num": 113, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_113.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_113.png"}, {"num": 51, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_051.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_051.png"}, {"num": 213, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_213.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_213.png"}]}, {"name": "冬の思い出 2ページ目", "energy": null, "difficulty": "★7", "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・XP＋300,000", "enemies": [{"num": 678, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_678.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_678.png"}, {"num": 633, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_633.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_633.png"}, {"num": 770, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_770.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_770.png"}, {"num": 719, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_719.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_719.png"}, {"num": 311, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_311.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_311.png"}]}, {"name": "冬の思い出 3ページ目", "energy": null, "difficulty": "★7", "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・XP＋500,000", "enemies": [{"num": 23, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_023.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_023.png"}, {"num": 114, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_114.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_114.png"}, {"num": 14, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_014.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_014.png"}, {"num": 115, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_115.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_115.png"}, {"num": 48, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_048.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_048.png"}, {"num": 125, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_125.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_125.png"}]}]}}, {"key": "S", "num": 438, "code": "S438", "mapId": 1438, "mapName": "2026年最多出演敵ベスト５！", "mapNameUnpack": "2026年最多出演敵ベスト５！", "url": "https://ponosgames.com/information/appli/battlecats/stage/S438.html", "status": "確認", "source": "data.json JP16.1 stages + 拆包 Map_Name 一致", "detail": {"mapName": "2026年最多出演敵ベスト５！", "total": "全6ステージ", "stages": [{"name": "かろうじて5位", "energy": "30", "difficulty": "★1", "drop": "XP＋5を必ず獲得できます。（何回でも）", "enemies": [{"num": 1, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_001.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_001.png"}]}, {"name": "不動の4位", "energy": "30", "difficulty": "★1", "drop": "XP＋4を必ず獲得できます。（何回でも）", "enemies": [{"num": 14, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_014.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_014.png"}]}, {"name": "僅差で3位", "energy": "30", "difficulty": "★2", "drop": "XP＋3を必ず獲得できます。（何回でも）", "enemies": [{"num": 15, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_015.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_015.png"}]}, {"name": "くやしい2位", "energy": "30", "difficulty": "★2", "drop": "XP＋2を必ず獲得できます。（何回でも）", "enemies": [{"num": 46, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_046.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_046.png"}]}, {"name": "圧倒的な1位", "energy": "30", "difficulty": "★1", "drop": "XP＋1を必ず獲得できます。（何回でも）", "enemies": [{"num": 2, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_002.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_002.png"}]}, {"name": "出番なし", "energy": "30", "difficulty": "★1", "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・レアチケット×1", "enemies": [{"num": 721, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_721.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_721.png"}]}]}}, {"key": "S", "num": 439, "code": "S439", "mapId": 1439, "mapName": "にゃんこチョコボックス", "mapNameUnpack": "にゃんこチョコボックス", "url": "https://ponosgames.com/information/appli/battlecats/stage/S439.html", "status": "確認", "source": "data.json JP16.1 stages + 拆包 Map_Name 一致", "detail": {"mapName": "にゃんこチョコボックス", "total": "全1ステージ", "stages": [{"name": "開ける・うれしい・おいしい", "energy": "30", "difficulty": "★1", "drop": "ネコカン×30を必ず獲得できます。（１回だけ）", "enemies": [{"num": 802, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_802.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_802.png"}]}]}}, {"key": "S", "num": 440, "code": "S440", "mapId": 1440, "mapName": "にゃんこ大投票会場", "mapNameUnpack": "にゃんこ大投票会場", "url": "https://ponosgames.com/information/appli/battlecats/stage/S440.html", "status": "推定", "source": "拆包 Map_Name 1440-1442 補入；PONOS 官網頁 200 已驗證，但 data.json JP16.1 log 未收錄，16.1 新增為推定", "httpStatus": 200, "detail": {"mapName": "にゃんこ大投票会場", "total": "全1ステージ", "stages": [{"name": "「愛」に一票", "energy": "20", "difficulty": "★1", "drop": "以下のアイテムから１つを必ず獲得できます。（何回でも） ・XP＋7,500 ・XP＋15,000", "enemies": [{"num": 803, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_803.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_803.png"}]}]}}, {"key": "S", "num": 441, "code": "S441", "mapId": 1441, "mapName": "にゃんこ大投票会場", "mapNameUnpack": "にゃんこ大投票会場", "url": "https://ponosgames.com/information/appli/battlecats/stage/S441.html", "status": "推定", "source": "拆包 Map_Name 1440-1442 補入；PONOS 官網頁 200 已驗證，但 data.json JP16.1 log 未收錄，16.1 新增為推定", "httpStatus": 200, "detail": {"mapName": "にゃんこ大投票会場", "total": "全1ステージ", "stages": [{"name": "「お金」に一票", "energy": "20", "difficulty": "★1", "drop": "以下のアイテムから１つを必ず獲得できます。（何回でも） ・XP＋7,500 ・XP＋15,000", "enemies": [{"num": 803, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_803.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_803.png"}]}]}}, {"key": "S", "num": 442, "code": "S442", "mapId": 1442, "mapName": "にゃんこ大投票会場", "mapNameUnpack": "にゃんこ大投票会場", "url": "https://ponosgames.com/information/appli/battlecats/stage/S442.html", "status": "推定", "source": "拆包 Map_Name 1440-1442 補入；PONOS 官網頁 200 已驗證，但 data.json JP16.1 log 未收錄，16.1 新增為推定", "httpStatus": 200, "detail": {"mapName": "にゃんこ大投票会場", "total": "全1ステージ", "stages": [{"name": "「にゃんこ」に一票", "energy": "20", "difficulty": "★1", "drop": "以下のアイテムから１つを必ず獲得できます。（何回でも） ・XP＋7,500 ・XP＋15,000", "enemies": [{"num": 803, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_803.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_803.png"}]}]}}, {"key": "S", "num": 443, "code": "S443", "mapId": 1443, "mapName": "お祭りにゃんこ ～春節編～", "mapNameUnpack": "お祭りにゃんこ ～春節編～", "url": "https://ponosgames.com/information/appli/battlecats/stage/S443.html", "status": "確認", "source": "data.json JP16.1 stages + 拆包 Map_Name 一致", "detail": {"mapName": "お祭りにゃんこ ～春節編～", "total": "全5ステージ", "stages": [{"name": "太陰暦のお正月らしい", "energy": "60", "difficulty": "★1", "drop": "伝説の縁起物×1を必ず獲得できます。（何回でも）", "enemies": [{"num": 106, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_106.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_106.png"}, {"num": 107, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_107.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_107.png"}, {"num": 598, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_598.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_598.png"}]}, {"name": "大玉花火でド派手にお祝い", "energy": "80", "difficulty": "★3", "drop": "以下のアイテムから１つを必ず獲得できます。（何回でも） ・伝説の縁起物×1 ・伝説の縁起物×2", "enemies": [{"num": 106, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_106.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_106.png"}, {"num": 107, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_107.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_107.png"}, {"num": 598, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_598.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_598.png"}, {"num": 4, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_004.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_004.png"}, {"num": 48, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_048.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_048.png"}]}, {"name": "赤い袋でお年玉ねだり", "energy": "100", "difficulty": "★4", "drop": "以下のアイテムから１つを必ず獲得できます。（何回でも） ・伝説の縁起物×1 ・伝説の縁起物×2", "enemies": [{"num": 106, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_106.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_106.png"}, {"num": 107, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_107.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_107.png"}, {"num": 14, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_014.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_014.png"}, {"num": 598, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_598.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_598.png"}, {"num": 11, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_011.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_011.png"}, {"num": 23, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_023.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_023.png"}]}, {"name": "挨拶回りは長寿祈願", "energy": "125", "difficulty": "★6", "drop": "以下のアイテムから１つを必ず獲得できます。（何回でも） ・伝説の縁起物×2 ・伝説の縁起物×3", "enemies": [{"num": 106, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_106.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_106.png"}, {"num": 107, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_107.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_107.png"}, {"num": 4, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_004.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_004.png"}, {"num": 598, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_598.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_598.png"}, {"num": 48, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_048.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_048.png"}, {"num": 11, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_011.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_011.png"}, {"num": 49, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_049.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_049.png"}]}, {"name": "帰省で全国大移動", "energy": "150", "difficulty": "★8", "drop": "以下のアイテムから１つを必ず獲得できます。（何回でも） ・伝説の縁起物×2 ・伝説の縁起物×3", "enemies": [{"num": 106, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_106.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_106.png"}, {"num": 107, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_107.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_107.png"}, {"num": 598, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_598.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_598.png"}]}]}}]}, {"key": "A", "label": "強襲關卡", "count": 1, "items": [{"key": "A", "num": 82, "code": "A082", "mapId": 24082, "mapName": "ことよろにゃ強襲！(ΦωΦ)", "mapNameUnpack": "ことよろにゃ強襲！(ΦωΦ)", "url": "https://ponosgames.com/information/appli/battlecats/stage/A082.html", "status": "確認", "source": "data.json JP16.1 stages + 拆包 Map_Name 一致", "detail": {"mapName": "ことよろにゃ強襲！(ΦωΦ)", "total": "全10ステージ", "stages": [{"name": "未年 Lv.1", "energy": "30", "difficulty": "★1", "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・にゃんこチケット×1", "enemies": [{"num": 801, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_801.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_801.png"}, {"num": 126, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_126.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_126.png"}]}, {"name": "未年 Lv.2", "energy": "40", "difficulty": "★2", "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・トレジャーレーダー×1", "enemies": [{"num": 801, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_801.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_801.png"}, {"num": 126, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_126.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_126.png"}]}, {"name": "未年 Lv.3", "energy": "50", "difficulty": "★3", "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・おかめはちもく×1", "enemies": [{"num": 801, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_801.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_801.png"}, {"num": 126, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_126.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_126.png"}]}, {"name": "未年 Lv.4", "energy": "60", "difficulty": "★4", "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・XP＋250,000", "enemies": [{"num": 801, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_801.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_801.png"}, {"num": 126, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_126.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_126.png"}]}, {"name": "未年 Lv.5", "energy": "70", "difficulty": "★5", "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・にゃんこチケット×1", "enemies": [{"num": 801, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_801.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_801.png"}, {"num": 126, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_126.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_126.png"}]}, {"name": "未年 Lv.6", "energy": "80", "difficulty": "★6", "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・XP＋500,000", "enemies": [{"num": 801, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_801.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_801.png"}, {"num": 126, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_126.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_126.png"}]}, {"name": "未年 Lv.7", "energy": "90", "difficulty": "★7", "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・ネコボン×1", "enemies": [{"num": 801, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_801.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_801.png"}, {"num": 126, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_126.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_126.png"}]}, {"name": "未年 Lv.8", "energy": "100", "difficulty": "★8", "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・スニャイパー×1", "enemies": [{"num": 801, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_801.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_801.png"}, {"num": 126, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_126.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_126.png"}]}, {"name": "未年 Lv.9", "energy": "110", "difficulty": "★9", "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・XP＋1,000,000", "enemies": [{"num": 801, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_801.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_801.png"}, {"num": 126, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_126.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_126.png"}]}, {"name": "未年 Lv.MAX", "energy": "120", "difficulty": "★9", "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・レアチケット×1", "enemies": [{"num": 801, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_801.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_801.png"}, {"num": 126, "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_126.png", "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_126.png"}]}]}}]}, {"key": "R", "label": "道場（ランキングの間）", "count": 0, "items": [], "note": "拆包 Map_Name 11000-11049（R0-R49，末號ランキングの間）、MapStageDataR 50 檔；data.json 無 R watcher、JP16.1 log 無道場新增，故列 0"}, {"key": "C", "label": "合作關卡", "count": 0, "items": [], "note": "data.json JP current C276、JP16.1 log 無合作新增；拆包 Map_Name 末號 2276 挑戦！飛天御剣流修業"}, {"key": "CA", "label": "合作強襲", "count": 0, "items": [], "note": "data.json JP current CA27、JP16.1 log 無合作強襲新增；拆包 Map_Name 末號 27027 強襲！巨大パックマン"}, {"key": "CR", "label": "合作道場", "count": 0, "items": [], "note": "data.json stages key 與拆包 MapStageData 均無合作道場獨立分類代碼，未找到 16.1 新增；count=0 為未確認，不代表不存在"}]}, "enemies": [{"num": 800, "name": "リスポーン", "iconUrl": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_800.png", "httpStatus": 200, "contentLength": 1616, "status": "確認", "source": "拆包 Enemyname.tsv 第801行（0-based index 800）+ PONOS icon HEAD 驗證；data.json JP16.1 enemies 收錄", "note": null}, {"num": 801, "name": "未わんこ", "iconUrl": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_801.png", "httpStatus": 200, "contentLength": 1943, "status": "確認", "source": "拆包 Enemyname.tsv 第802行（0-based index 801）+ PONOS icon HEAD 驗證；data.json JP16.1 enemies 收錄", "note": null}, {"num": 802, "name": "チョコボックスネコ", "iconUrl": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_802.png", "httpStatus": 200, "contentLength": 2139, "status": "確認", "source": "拆包 Enemyname.tsv 第803行（0-based index 802）+ PONOS icon HEAD 驗證；data.json JP16.1 enemies 收錄", "note": null}, {"num": 803, "name": "ダミー", "iconUrl": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_803.png", "httpStatus": 200, "contentLength": 1669, "status": "推定", "source": "拆包 Enemyname.tsv 第804行（0-based index 803）+ PONOS icon HEAD 驗證；data.json JP16.1 enemies 收錄", "note": "Enemyname 原文為「ダミー」，非正式名稱；實際出現在 S440-S442 にゃんこ大投票会場，正式名稱未確認"}], "combo": {"name": "昆虫酒場", "status": "推定", "source": "Nyancombo_ja.csv 最後一行（第394行）+ NyancomboData.csv 最後一列；16.1 新增為推定（無 16.0 資料包 diff）", "rawRow": "3071,6,-1,817,0,615,0,616,0,-1,-1,-1,-1,1,1,-1", "comboId": 3071, "effectTypeIndex": 1, "effect": "キャラクターの体力アップ", "effectLevelIndex": 1, "effectLevel": "【中】", "effectValue": "+20%", "effectSource": "Nyancombo1_ja.csv[1]=キャラクターの体力アップ、Nyancombo2_ja.csv[1]=【中】、NyancomboParam.tsv 第2列第2值=20", "members": [{"rawId": 817, "catNum": 818, "form": 0, "name": "樹の精霊コモリ", "icon": null, "iconIntendedPath": "img/combo/uni818_c00.png", "iconStatus": "缺圖", "iconNote": "UnitLocal 無 uni818_c00.png / udi818_c.png；ImageLocal/ImageDataLocal/DownloadLocal 亦無一階圖（ImageDataLocal 僅 818_f 動畫資料、無圖檔）；PONOS 官網 chara_icon uni818_c00/f00 與 intro_chara818 皆 403，維持缺圖，未造圖、未用 JDB/粉絲站圖"}, {"rawId": 615, "catNum": 616, "form": 0, "name": "カブトネコ", "icon": "img/combo/uni616_c00.png", "iconIntendedPath": "img/combo/uni616_c00.png", "iconStatus": "確認", "iconNote": "PONOS 官網 chara_icon https://ponosgames.com/information/appli/battlecats/gacha/img/chara_icon/uni616_c00.png（HTTP 200，image/png，110x85）下載至 img/combo/uni616_c00.png"}, {"rawId": 616, "catNum": 617, "form": 0, "name": "クワガタネコ", "icon": "img/combo/uni617_c00.png", "iconIntendedPath": "img/combo/uni617_c00.png", "iconStatus": "確認", "iconNote": "PONOS 官網 chara_icon https://ponosgames.com/information/appli/battlecats/gacha/img/chara_icon/uni617_c00.png（HTTP 200，image/png，110x85）下載至 img/combo/uni617_c00.png"}], "memberNote": "成員 rawId 為 0-based，catNum=rawId+1（對照聯組0 にゃんこ軍団 raw 0-4 = 貓#1-5）；形態 form=0 皆一階"}, "gacha": [{"name": "超ネコ祭", "bannerUrl": "img/gacha/gatya_bnr1094.png", "status": "確認"}, {"name": "超極ネコ祭", "bannerUrl": "img/gacha/gatya_bnr1095.png", "status": "確認"}, {"name": "2027新年ガチャ", "bannerUrl": "img/gacha/gatya_bnr1098.png", "status": "確認"}, {"name": "バレンタインギャルズ", "bannerUrl": "img/gacha/gatya_bnr1099.png", "status": "確認"}, {"name": "春節イベントガチャ", "bannerUrl": "img/gacha/gatya_e_bnr56.png", "status": "推定"}], "gachaImages": [{"num": 890, "name": "恋慕の狐娘ヒメユリ", "label": "新角禮包圖 #890", "url": "https://ponosgames.com/information/appli/battlecats/purchase/img/ticket/img_intro_chara890.png", "pageUrl": "https://ponosgames.com/information/appli/battlecats/purchase/android/intro_chara890.html", "httpStatus": 200, "contentLength": 130119, "status": "確認", "source": "data.json JP16.1 gachaImages + PONOS HEAD 驗證"}], "rankRewards": {"status": "推定", "note": "rankGift.csv 尾段最高等排；無16.0資料包diff，16.1新增為推定", "items": [{"rank": 28000, "text": "レアチケット１枚を手に入れたにゃ！"}, {"rank": 28100, "text": "「激レアキャラ」(一部を除く)のレベル上限解放アイテムキャッツアイ【激レア】を5個手に入れたにゃ！"}, {"rank": 28200, "text": "「超激レアキャラ」のレベル上限解放アイテムキャッツアイ【超激レア】を5個手に入れたにゃ！"}, {"rank": 28300, "text": "各種レアリティのレベル上限解放アイテムキャッツアイ【伝説】を5個手に入れたにゃ！"}, {"rank": 28400, "text": "「EXキャラ」(一部を除く)のレベル上限解放アイテムキャッツアイ【EX】を5個手に入れたにゃ！"}, {"rank": 28500, "text": "「レアキャラ」のレベル上限解放アイテムキャッツアイ【レア】を5個手に入れたにゃ！"}, {"rank": 28600, "text": "「激レアキャラ」(一部を除く)のレベル上限解放アイテムキャッツアイ【激レア】を5個手に入れたにゃ！"}, {"rank": 28700, "text": "「超激レアキャラ」のレベル上限解放アイテムキャッツアイ【超激レア】を5個手に入れたにゃ！"}, {"rank": 28800, "text": "各種レアリティのレベル上限解放アイテムキャッツアイ【伝説】を5個手に入れたにゃ！"}, {"rank": 28900, "text": "「EXキャラ」(一部を除く)のレベル上限解放アイテムキャッツアイ【EX】を5個手に入れたにゃ！"}, {"rank": 29000, "text": "レアチケット１枚を手に入れたにゃ！"}, {"rank": 29100, "text": "「レアキャラ」のレベル上限解放アイテムキャッツアイ【レア】を5個手に入れたにゃ！"}]}, "missions": {"status": "推定", "note": "Mission_Data.csv 最高ID尾段；無16.0資料包diff，16.1新增為推定", "items": [{"id": 9798, "name": "14周年脱獄ミッション【第2弾】：「鉄壁の中庭」を%d回クリアしよう", "reward": "道具20×1"}, {"id": 9799, "name": "14周年脱獄ミッション【第3弾】：「逃がさずの森」を%d回クリアして「監獄タンクネコ」を仲間にしよう（進行度%d/%d）", "reward": "道具884×1"}, {"id": 9800, "name": "14周年脱獄ミッション【第3弾】：「逃がさずの森」を%d回クリアしよう", "reward": "道具20×1"}, {"id": 9801, "name": "14周年脱獄ミッション【第4弾】：「脱獄王への道」を%d回クリアしよう", "reward": "道具20×1"}, {"id": 9802, "name": "友達招待用ミッション：ステージを%d回クリアしようゲーム内の全ステージが対象（進行度%d/%d）", "reward": "道具29×1"}, {"id": 9803, "name": "【14周年記念ミッション】イベント期間中に日本編1章をクリアすれば達成", "reward": "道具29×1"}, {"id": 9804, "name": "14周年脱獄ミッション【番外編】：「無実の監獄」ステージレベル2の「光が差す方へ」をクリアしよう", "reward": "道具58×1"}, {"id": 9805, "name": "14周年脱獄ミッション【番外編】：「鉄壁の中庭」ステージレベル2の「壁を越えた先へ」をクリアしよう", "reward": "道具58×1"}, {"id": 9806, "name": "14周年脱獄ミッション【番外編】：「逃がさずの森」ステージレベル2の「爪先にかかった希望」をクリアしよう", "reward": "道具58×1"}, {"id": 9807, "name": "14周年脱獄ミッション【番外編】：「脱獄王への道」ステージレベル2の「爪先にかかった希望」をクリアしよう", "reward": "道具58×1"}, {"id": 9808, "name": "14周年脱獄ミッション【番外編】：「無実の監獄」ステージレベル3の「光が差す方へ」をクリアしよう", "reward": "道具54×3"}, {"id": 9809, "name": "14周年脱獄ミッション【番外編】：「鉄壁の中庭」ステージレベル3の「壁を越えた先へ」をクリアしよう", "reward": "道具54×3"}, {"id": 9810, "name": "14周年脱獄ミッション【番外編】：「逃がさずの森」ステージレベル3の「爪先にかかった希望」をクリアしよう", "reward": "道具54×3"}, {"id": 9811, "name": "14周年脱獄ミッション【番外編】：「脱獄王への道」ステージレベル3の「爪先にかかった希望」をクリアしよう", "reward": "道具54×3"}, {"id": 9848, "name": "【バレンタイン】「にゃんこ大投票会場」ステージを%d回クリアしよう（進行度%d/%d）", "reward": "道具22×10"}, {"id": 9849, "name": "【バレンタイン】「にゃんこ大投票会場」ステージを%d回クリアしよう（進行度%d/%d）", "reward": "道具22×10"}, {"id": 9850, "name": "【バレンタイン】「にゃんこ大投票会場」ステージを%d回クリアしよう（進行度%d/%d）", "reward": "道具22×10"}, {"id": 9851, "name": "【バレンタイン】「にゃんこ大投票会場」ステージを%d回クリアしよう（進行度%d/%d）", "reward": "道具22×10"}, {"id": 9852, "name": "【バレンタイン】「にゃんこ大投票会場」ステージを%d回クリアしよう（進行度%d/%d）", "reward": "道具22×10"}, {"id": 9853, "name": "【バレンタイン】「にゃんこ大投票会場」ステージを%d回クリアしよう（進行度%d/%d）", "reward": "道具22×10"}, {"id": 9854, "name": "【バレンタイン】「にゃんこ大投票会場」ステージを%d回クリアしよう（進行度%d/%d）", "reward": "道具22×10"}, {"id": 9855, "name": "【バレンタイン】「にゃんこ大投票会場」ステージを%d回クリアしよう（進行度%d/%d）", "reward": "道具22×10"}, {"id": 17001, "name": "マンスリーミッションを3個クリアしよう今月のマンスリーミッション%d個クリアすると達成（進行度%d/%d）", "reward": "道具6×100000"}, {"id": 17002, "name": "マンスリーミッションを6個クリアしよう今月のマンスリーミッション%d個クリアすると達成（進行度%d/%d）", "reward": "道具6×300000"}, {"id": 17003, "name": "マンスリーミッションを9個クリアしよう今月のマンスリーミッション%d個クリアすると達成（進行度%d/%d）", "reward": "道具6×500000"}, {"id": 17004, "name": "マンスリーミッションを12個クリアしよう今月のマンスリーミッション%d個クリアすると達成（進行度%d/%d）", "reward": "道具6×800000"}, {"id": 17005, "name": "マンスリーミッションを15個クリアしよう今月のマンスリーミッション%d個クリアすると達成（進行度%d/%d）", "reward": "道具6×1000000"}, {"id": 17006, "name": "マンスリーミッションを20個クリアしよう今月のマンスリーミッション%d個クリアすると達成（進行度%d/%d）", "reward": "道具6×1500000"}, {"id": 17007, "name": "マンスリーミッションを25個クリアしよう今月のマンスリーミッション%d個クリアすると達成（進行度%d/%d）", "reward": "道具6×2000000"}, {"id": 17008, "name": "マンスリーミッションを30個クリアしよう今月のマンスリーミッション%d個クリアすると達成（進行度%d/%d）", "reward": "道具6×10000000"}]}}
+{
+ "note": "貓戰站改版用 JP 16.1 額外數據：關卡依英文 key 分組、敵人 800-803、聯組昆虫酒場、轉蛋 R1089-R1093。標「推定」者未經 diff/直接對照確認，不要當確定資料。",
+ "updatedAt": "2026-12-21T22:48:02+08:00",
+ "region": "jp",
+ "version": "16.1",
+ "sources": [
+  "~/workspace/battlecats-apk/jp1611/unpacked/（Map_Name.csv、Enemyname.tsv、NyancomboData.csv、Nyancombo_ja.csv、Unit_Explanation*_ja.csv）",
+  "~/workspace/battlecats-tracker-site/data.json log.jp 16.1 stages/enemies",
+  "PONOS 官網 ponosgames.com HEAD/頁面解析驗證",
+  "PONOS 官網 chara_icon（ponosgames.com/information/appli/battlecats/gacha/img/chara_icon/uni683_c00.png、uni683_f00.png、uni616_c00.png、uni617_c00.png，皆 HTTP 200 驗證）"
+ ],
+ "stages": {
+  "total": 12,
+  "groups": [
+   {
+    "key": "ND",
+    "label": "零傳奇關卡",
+    "count": 2,
+    "items": [
+     {
+      "key": "ND",
+      "num": 38,
+      "code": "ND038",
+      "mapId": 34038,
+      "mapName": "わくわくハードワーク",
+      "mapNameUnpack": "わくわくハードワーク",
+      "url": "https://ponosgames.com/information/appli/battlecats/stage/ND038.html",
+      "status": "確認",
+      "source": "data.json JP16.1 stages + 拆包 Map_Name 一致",
+      "detail": {
+       "mapName": "わくわくハードワーク",
+       "total": "全6ステージ",
+       "stages": [
+        {
+         "name": "ワンオペ荒野",
+         "energy": "200",
+         "difficulty": "★12",
+         "drop": "ネコボン×1を奇跡的に獲得できます。（何回でも）",
+         "enemies": [
+          {
+           "num": 800,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_800.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_800.png"
+          },
+          {
+           "num": 284,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_284.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_284.png"
+          },
+          {
+           "num": 8,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_008.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_008.png"
+          },
+          {
+           "num": 679,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_679.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_679.png"
+          },
+          {
+           "num": 288,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_288.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_288.png"
+          },
+          {
+           "num": 289,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_289.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_289.png"
+          },
+          {
+           "num": 692,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_692.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_692.png"
+          },
+          {
+           "num": 206,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_206.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_206.png"
+          }
+         ]
+        },
+        {
+         "name": "暗がりオフィス",
+         "energy": "210",
+         "difficulty": "★12",
+         "drop": "おかめはちもく×1を奇跡的に獲得できます。（何回でも）",
+         "enemies": [
+          {
+           "num": 114,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_114.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_114.png"
+          },
+          {
+           "num": 608,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_608.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_608.png"
+          },
+          {
+           "num": 167,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_167.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_167.png"
+          },
+          {
+           "num": 552,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_552.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_552.png"
+          },
+          {
+           "num": 113,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_113.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_113.png"
+          },
+          {
+           "num": 554,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_554.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_554.png"
+          },
+          {
+           "num": 521,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_521.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_521.png"
+          },
+          {
+           "num": 115,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_115.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_115.png"
+          },
+          {
+           "num": 694,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_694.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_694.png"
+          },
+          {
+           "num": 587,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_587.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_587.png"
+          }
+         ]
+        },
+        {
+         "name": "幻影休暇村",
+         "energy": "190",
+         "difficulty": "★12",
+         "drop": "ネコボン×1を奇跡的に獲得できます。（何回でも）",
+         "enemies": [
+          {
+           "num": 118,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_118.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_118.png"
+          },
+          {
+           "num": 14,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_014.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_014.png"
+          },
+          {
+           "num": 42,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_042.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_042.png"
+          },
+          {
+           "num": 607,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_607.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_607.png"
+          },
+          {
+           "num": 40,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_040.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_040.png"
+          },
+          {
+           "num": 768,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_768.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_768.png"
+          }
+         ]
+        },
+        {
+         "name": "ザンギョー山",
+         "energy": "220",
+         "difficulty": "★12",
+         "drop": "ニャンピュータ×1を奇跡的に獲得できます。（何回でも）",
+         "enemies": [
+          {
+           "num": 800,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_800.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_800.png"
+          },
+          {
+           "num": 114,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_114.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_114.png"
+          },
+          {
+           "num": 184,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_184.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_184.png"
+          },
+          {
+           "num": 285,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_285.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_285.png"
+          },
+          {
+           "num": 286,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_286.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_286.png"
+          },
+          {
+           "num": 115,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_115.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_115.png"
+          },
+          {
+           "num": 284,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_284.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_284.png"
+          },
+          {
+           "num": 680,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_680.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_680.png"
+          },
+          {
+           "num": 698,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_698.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_698.png"
+          }
+         ]
+        },
+        {
+         "name": "デスク下野営地",
+         "energy": "200",
+         "difficulty": "★12",
+         "drop": "スニャイパー×1を奇跡的に獲得できます。（何回でも）",
+         "enemies": [
+          {
+           "num": 147,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_147.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_147.png"
+          },
+          {
+           "num": 407,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_407.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_407.png"
+          },
+          {
+           "num": 46,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_046.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_046.png"
+          },
+          {
+           "num": 713,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_713.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_713.png"
+          },
+          {
+           "num": 549,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_549.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_549.png"
+          },
+          {
+           "num": 52,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_052.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_052.png"
+          },
+          {
+           "num": 413,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_413.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_413.png"
+          },
+          {
+           "num": 609,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_609.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_609.png"
+          }
+         ]
+        },
+        {
+         "name": "禁忌の連勤術",
+         "energy": "240",
+         "difficulty": "★12",
+         "drop": "スピードアップ×1を奇跡的に獲得できます。（何回でも）",
+         "enemies": [
+          {
+           "num": 317,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_317.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_317.png"
+          },
+          {
+           "num": 15,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_015.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_015.png"
+          },
+          {
+           "num": 800,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_800.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_800.png"
+          },
+          {
+           "num": 412,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_412.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_412.png"
+          },
+          {
+           "num": 744,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_744.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_744.png"
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "key": "ND",
+      "num": 39,
+      "code": "ND039",
+      "mapId": 34039,
+      "mapName": "ブンガク山岳",
+      "mapNameUnpack": "ブンガク山岳",
+      "url": "https://ponosgames.com/information/appli/battlecats/stage/ND039.html",
+      "status": "確認",
+      "source": "data.json JP16.1 stages + 拆包 Map_Name 一致",
+      "detail": {
+       "mapName": "ブンガク山岳",
+       "total": "全6ステージ",
+       "stages": [
+        {
+         "name": "プロローグ案内所",
+         "energy": "190",
+         "difficulty": "★12",
+         "drop": "おかめはちもく×1を奇跡的に獲得できます。（何回でも）",
+         "enemies": [
+          {
+           "num": 360,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_360.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_360.png"
+          },
+          {
+           "num": 168,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_168.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_168.png"
+          },
+          {
+           "num": 553,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_553.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_553.png"
+          },
+          {
+           "num": 184,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_184.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_184.png"
+          },
+          {
+           "num": 555,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_555.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_555.png"
+          },
+          {
+           "num": 443,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_443.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_443.png"
+          },
+          {
+           "num": 636,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_636.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_636.png"
+          },
+          {
+           "num": 179,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_179.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_179.png"
+          },
+          {
+           "num": 377,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_377.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_377.png"
+          }
+         ]
+        },
+        {
+         "name": "びんびんフラッグ",
+         "energy": "180",
+         "difficulty": "★12",
+         "drop": "ネコボン×1を奇跡的に獲得できます。（何回でも）",
+         "enemies": [
+          {
+           "num": 2,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_002.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_002.png"
+          },
+          {
+           "num": 118,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_118.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_118.png"
+          },
+          {
+           "num": 800,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_800.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_800.png"
+          },
+          {
+           "num": 288,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_288.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_288.png"
+          },
+          {
+           "num": 768,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_768.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_768.png"
+          },
+          {
+           "num": 291,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_291.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_291.png"
+          },
+          {
+           "num": 4,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_004.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_004.png"
+          }
+         ]
+        },
+        {
+         "name": "ご都合主義の泉",
+         "energy": "210",
+         "difficulty": "★12",
+         "drop": "スピードアップ×1を奇跡的に獲得できます。（何回でも）",
+         "enemies": [
+          {
+           "num": 497,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_497.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_497.png"
+          },
+          {
+           "num": 46,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_046.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_046.png"
+          },
+          {
+           "num": 147,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_147.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_147.png"
+          },
+          {
+           "num": 713,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_713.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_713.png"
+          },
+          {
+           "num": 50,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_050.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_050.png"
+          },
+          {
+           "num": 59,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_059.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_059.png"
+          }
+         ]
+        },
+        {
+         "name": "クライマックス広場",
+         "energy": "200",
+         "difficulty": "★12",
+         "drop": "スニャイパー×1を奇跡的に獲得できます。（何回でも）",
+         "enemies": [
+          {
+           "num": 584,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_584.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_584.png"
+          },
+          {
+           "num": 123,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_123.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_123.png"
+          },
+          {
+           "num": 556,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_556.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_556.png"
+          },
+          {
+           "num": 786,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_786.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_786.png"
+          },
+          {
+           "num": 697,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_697.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_697.png"
+          },
+          {
+           "num": 22,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_022.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_022.png"
+          },
+          {
+           "num": 272,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_272.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_272.png"
+          }
+         ]
+        },
+        {
+         "name": "どんでん返しの坂",
+         "energy": "230",
+         "difficulty": "★12",
+         "drop": "ニャンピュータ×1を奇跡的に獲得できます。（何回でも）",
+         "enemies": [
+          {
+           "num": 284,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_284.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_284.png"
+          },
+          {
+           "num": 168,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_168.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_168.png"
+          },
+          {
+           "num": 285,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_285.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_285.png"
+          },
+          {
+           "num": 182,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_182.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_182.png"
+          },
+          {
+           "num": 698,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_698.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_698.png"
+          },
+          {
+           "num": 184,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_184.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_184.png"
+          },
+          {
+           "num": 479,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_479.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_479.png"
+          }
+         ]
+        },
+        {
+         "name": "エンディングゲート",
+         "energy": "250",
+         "difficulty": "★12",
+         "drop": "スピードアップ×1を奇跡的に獲得できます。（何回でも）",
+         "enemies": [
+          {
+           "num": 114,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_114.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_114.png"
+          },
+          {
+           "num": 146,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_146.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_146.png"
+          },
+          {
+           "num": 450,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_450.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_450.png"
+          },
+          {
+           "num": 679,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_679.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_679.png"
+          },
+          {
+           "num": 609,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_609.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_609.png"
+          },
+          {
+           "num": 42,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_042.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_042.png"
+          },
+          {
+           "num": 115,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_115.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_115.png"
+          },
+          {
+           "num": 735,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_735.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_735.png"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "key": "SR",
+    "label": "異次元競技場",
+    "count": 2,
+    "items": [
+     {
+      "key": "SR",
+      "num": 30,
+      "code": "SR030",
+      "mapId": 36030,
+      "mapName": "異次元コロシアム",
+      "mapNameUnpack": "異次元コロシアム",
+      "url": "https://ponosgames.com/information/appli/battlecats/stage/SR030.html",
+      "status": "確認",
+      "source": "data.json JP16.1 stages + 拆包 Map_Name 一致",
+      "detail": {
+       "mapName": "異次元コロシアム",
+       "total": "全5ステージ",
+       "stages": [
+        {
+         "name": "Round 1",
+         "energy": "200",
+         "difficulty": "★10",
+         "drop": "なし",
+         "enemies": [
+          {
+           "num": 554,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_554.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_554.png"
+          },
+          {
+           "num": 184,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_184.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_184.png"
+          },
+          {
+           "num": 552,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_552.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_552.png"
+          },
+          {
+           "num": 555,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_555.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_555.png"
+          },
+          {
+           "num": 361,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_361.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_361.png"
+          },
+          {
+           "num": 560,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_560.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_560.png"
+          },
+          {
+           "num": 558,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_558.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_558.png"
+          }
+         ]
+        },
+        {
+         "name": "Round 2",
+         "energy": "200",
+         "difficulty": "★10",
+         "drop": "なし",
+         "enemies": [
+          {
+           "num": 407,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_407.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_407.png"
+          },
+          {
+           "num": 113,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_113.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_113.png"
+          },
+          {
+           "num": 115,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_115.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_115.png"
+          },
+          {
+           "num": 406,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_406.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_406.png"
+          },
+          {
+           "num": 114,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_114.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_114.png"
+          },
+          {
+           "num": 2,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_002.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_002.png"
+          },
+          {
+           "num": 160,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_160.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_160.png"
+          }
+         ]
+        },
+        {
+         "name": "Round 3",
+         "energy": "200",
+         "difficulty": "★10",
+         "drop": "なし",
+         "enemies": [
+          {
+           "num": 2,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_002.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_002.png"
+          },
+          {
+           "num": 147,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_147.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_147.png"
+          },
+          {
+           "num": 1,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_001.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_001.png"
+          },
+          {
+           "num": 42,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_042.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_042.png"
+          },
+          {
+           "num": 41,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_041.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_041.png"
+          },
+          {
+           "num": 257,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_257.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_257.png"
+          },
+          {
+           "num": 54,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_054.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_054.png"
+          },
+          {
+           "num": 59,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_059.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_059.png"
+          }
+         ]
+        },
+        {
+         "name": "Round 4",
+         "energy": "200",
+         "difficulty": "★11",
+         "drop": "なし",
+         "enemies": [
+          {
+           "num": 118,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_118.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_118.png"
+          },
+          {
+           "num": 745,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_745.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_745.png"
+          },
+          {
+           "num": 46,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_046.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_046.png"
+          },
+          {
+           "num": 722,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_722.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_722.png"
+          },
+          {
+           "num": 479,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_479.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_479.png"
+          },
+          {
+           "num": 477,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_477.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_477.png"
+          },
+          {
+           "num": 256,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_256.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_256.png"
+          }
+         ]
+        },
+        {
+         "name": "Round 5",
+         "energy": "200",
+         "difficulty": "★11",
+         "drop": "なし",
+         "enemies": [
+          {
+           "num": 284,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_284.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_284.png"
+          },
+          {
+           "num": 123,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_123.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_123.png"
+          },
+          {
+           "num": 286,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_286.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_286.png"
+          },
+          {
+           "num": 605,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_605.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_605.png"
+          },
+          {
+           "num": 291,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_291.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_291.png"
+          },
+          {
+           "num": 792,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_792.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_792.png"
+          },
+          {
+           "num": 614,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_614.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_614.png"
+          },
+          {
+           "num": 603,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_603.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_603.png"
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "key": "SR",
+      "num": 31,
+      "code": "SR031",
+      "mapId": 36031,
+      "mapName": "異次元コロシアム",
+      "mapNameUnpack": "異次元コロシアム",
+      "url": "https://ponosgames.com/information/appli/battlecats/stage/SR031.html",
+      "status": "確認",
+      "source": "data.json JP16.1 stages + 拆包 Map_Name 一致",
+      "detail": {
+       "mapName": "異次元コロシアム",
+       "total": "全5ステージ",
+       "stages": [
+        {
+         "name": "Round 1",
+         "energy": "200",
+         "difficulty": "★10",
+         "drop": "なし",
+         "enemies": [
+          {
+           "num": 167,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_167.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_167.png"
+          },
+          {
+           "num": 184,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_184.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_184.png"
+          },
+          {
+           "num": 170,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_170.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_170.png"
+          },
+          {
+           "num": 180,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_180.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_180.png"
+          },
+          {
+           "num": 261,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_261.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_261.png"
+          },
+          {
+           "num": 513,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_513.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_513.png"
+          },
+          {
+           "num": 658,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_658.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_658.png"
+          }
+         ]
+        },
+        {
+         "name": "Round 2",
+         "energy": "200",
+         "difficulty": "★10",
+         "drop": "なし",
+         "enemies": [
+          {
+           "num": 46,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_046.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_046.png"
+          },
+          {
+           "num": 124,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_124.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_124.png"
+          },
+          {
+           "num": 527,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_527.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_527.png"
+          },
+          {
+           "num": 611,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_611.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_611.png"
+          },
+          {
+           "num": 600,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_600.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_600.png"
+          },
+          {
+           "num": 549,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_549.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_549.png"
+          },
+          {
+           "num": 291,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_291.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_291.png"
+          }
+         ]
+        },
+        {
+         "name": "Round 3",
+         "energy": "200",
+         "difficulty": "★10",
+         "drop": "なし",
+         "enemies": [
+          {
+           "num": 11,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_011.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_011.png"
+          },
+          {
+           "num": 14,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_014.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_014.png"
+          },
+          {
+           "num": 37,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_037.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_037.png"
+          },
+          {
+           "num": 267,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_267.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_267.png"
+          },
+          {
+           "num": 607,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_607.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_607.png"
+          },
+          {
+           "num": 272,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_272.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_272.png"
+          },
+          {
+           "num": 49,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_049.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_049.png"
+          }
+         ]
+        },
+        {
+         "name": "Round 4",
+         "energy": "200",
+         "difficulty": "★11",
+         "drop": "なし",
+         "enemies": [
+          {
+           "num": 114,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_114.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_114.png"
+          },
+          {
+           "num": 42,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_042.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_042.png"
+          },
+          {
+           "num": 555,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_555.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_555.png"
+          },
+          {
+           "num": 613,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_613.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_613.png"
+          },
+          {
+           "num": 119,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_119.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_119.png"
+          },
+          {
+           "num": 115,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_115.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_115.png"
+          },
+          {
+           "num": 379,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_379.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_379.png"
+          }
+         ]
+        },
+        {
+         "name": "Round 5",
+         "energy": "200",
+         "difficulty": "★11",
+         "drop": "なし",
+         "enemies": [
+          {
+           "num": 407,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_407.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_407.png"
+          },
+          {
+           "num": 22,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_022.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_022.png"
+          },
+          {
+           "num": 420,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_420.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_420.png"
+          },
+          {
+           "num": 69,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_069.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_069.png"
+          },
+          {
+           "num": 792,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_792.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_792.png"
+          },
+          {
+           "num": 438,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_438.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_438.png"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "key": "S",
+    "label": "活動關卡",
+    "count": 7,
+    "items": [
+     {
+      "key": "S",
+      "num": 437,
+      "code": "S437",
+      "mapId": 1437,
+      "mapName": "2026年思い出アルバム",
+      "mapNameUnpack": "2026年思い出アルバム",
+      "url": "https://ponosgames.com/information/appli/battlecats/stage/S437.html",
+      "status": "確認",
+      "source": "data.json JP16.1 stages + 拆包 Map_Name 一致",
+      "detail": {
+       "mapName": "2026年思い出アルバム",
+       "total": "全4ステージ",
+       "stages": [
+        {
+         "name": "春の思い出",
+         "energy": "50",
+         "difficulty": "★1",
+         "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・XP＋30,000",
+         "enemies": [
+          {
+           "num": 0,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_000.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_000.png"
+          },
+          {
+           "num": 1,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_001.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_001.png"
+          },
+          {
+           "num": 2,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_002.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_002.png"
+          }
+         ]
+        },
+        {
+         "name": "春の思い出 2ページ目",
+         "energy": null,
+         "difficulty": "★1",
+         "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・XP＋40,000",
+         "enemies": [
+          {
+           "num": 602,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_602.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_602.png"
+          },
+          {
+           "num": 580,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_580.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_580.png"
+          },
+          {
+           "num": 1,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_001.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_001.png"
+          }
+         ]
+        },
+        {
+         "name": "春の思い出 3ページ目",
+         "energy": null,
+         "difficulty": "★1",
+         "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・XP＋50,000",
+         "enemies": [
+          {
+           "num": 2,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_002.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_002.png"
+          },
+          {
+           "num": 3,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_003.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_003.png"
+          },
+          {
+           "num": 1,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_001.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_001.png"
+          },
+          {
+           "num": 0,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_000.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_000.png"
+          },
+          {
+           "num": 332,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_332.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_332.png"
+          }
+         ]
+        },
+        {
+         "name": "夏の思い出",
+         "energy": "100",
+         "difficulty": "★3",
+         "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・XP＋50,000",
+         "enemies": [
+          {
+           "num": 2,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_002.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_002.png"
+          },
+          {
+           "num": 15,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_015.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_015.png"
+          },
+          {
+           "num": 14,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_014.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_014.png"
+          },
+          {
+           "num": 11,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_011.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_011.png"
+          },
+          {
+           "num": 648,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_648.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_648.png"
+          }
+         ]
+        },
+        {
+         "name": "夏の思い出 2ページ目",
+         "energy": null,
+         "difficulty": "★3",
+         "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・XP＋100,000",
+         "enemies": [
+          {
+           "num": 1,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_001.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_001.png"
+          },
+          {
+           "num": 15,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_015.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_015.png"
+          },
+          {
+           "num": 8,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_008.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_008.png"
+          },
+          {
+           "num": 10,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_010.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_010.png"
+          },
+          {
+           "num": 11,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_011.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_011.png"
+          },
+          {
+           "num": 12,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_012.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_012.png"
+          }
+         ]
+        },
+        {
+         "name": "夏の思い出 3ページ目",
+         "energy": null,
+         "difficulty": "★3",
+         "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・XP＋150,000",
+         "enemies": [
+          {
+           "num": 2,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_002.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_002.png"
+          },
+          {
+           "num": 3,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_003.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_003.png"
+          },
+          {
+           "num": 5,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_005.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_005.png"
+          },
+          {
+           "num": 6,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_006.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_006.png"
+          },
+          {
+           "num": 8,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_008.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_008.png"
+          },
+          {
+           "num": 9,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_009.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_009.png"
+          },
+          {
+           "num": 10,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_010.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_010.png"
+          },
+          {
+           "num": 11,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_011.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_011.png"
+          },
+          {
+           "num": 12,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_012.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_012.png"
+          }
+         ]
+        },
+        {
+         "name": "秋の思い出",
+         "energy": "200",
+         "difficulty": "★5",
+         "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・XP＋100,000",
+         "enemies": [
+          {
+           "num": 2,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_002.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_002.png"
+          },
+          {
+           "num": 197,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_197.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_197.png"
+          },
+          {
+           "num": 42,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_042.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_042.png"
+          },
+          {
+           "num": 198,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_198.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_198.png"
+          },
+          {
+           "num": 4,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_004.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_004.png"
+          },
+          {
+           "num": 167,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_167.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_167.png"
+          },
+          {
+           "num": 171,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_171.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_171.png"
+          },
+          {
+           "num": 199,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_199.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_199.png"
+          },
+          {
+           "num": 48,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_048.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_048.png"
+          }
+         ]
+        },
+        {
+         "name": "秋の思い出 2ページ目",
+         "energy": null,
+         "difficulty": "★5",
+         "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・XP＋200,000",
+         "enemies": [
+          {
+           "num": 33,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_033.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_033.png"
+          },
+          {
+           "num": 2,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_002.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_002.png"
+          },
+          {
+           "num": 17,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_017.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_017.png"
+          },
+          {
+           "num": 14,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_014.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_014.png"
+          },
+          {
+           "num": 48,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_048.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_048.png"
+          },
+          {
+           "num": 4,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_004.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_004.png"
+          },
+          {
+           "num": 8,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_008.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_008.png"
+          },
+          {
+           "num": 15,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_015.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_015.png"
+          },
+          {
+           "num": 281,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_281.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_281.png"
+          }
+         ]
+        },
+        {
+         "name": "秋の思い出 3ページ目",
+         "energy": null,
+         "difficulty": "★5",
+         "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・XP＋300,000",
+         "enemies": [
+          {
+           "num": 103,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_103.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_103.png"
+          },
+          {
+           "num": 46,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_046.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_046.png"
+          },
+          {
+           "num": 104,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_104.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_104.png"
+          },
+          {
+           "num": 51,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_051.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_051.png"
+          }
+         ]
+        },
+        {
+         "name": "冬の思い出",
+         "energy": "300",
+         "difficulty": "★7",
+         "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・XP＋150,000",
+         "enemies": [
+          {
+           "num": 40,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_040.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_040.png"
+          },
+          {
+           "num": 46,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_046.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_046.png"
+          },
+          {
+           "num": 114,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_114.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_114.png"
+          },
+          {
+           "num": 36,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_036.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_036.png"
+          },
+          {
+           "num": 113,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_113.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_113.png"
+          },
+          {
+           "num": 51,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_051.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_051.png"
+          },
+          {
+           "num": 213,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_213.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_213.png"
+          }
+         ]
+        },
+        {
+         "name": "冬の思い出 2ページ目",
+         "energy": null,
+         "difficulty": "★7",
+         "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・XP＋300,000",
+         "enemies": [
+          {
+           "num": 678,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_678.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_678.png"
+          },
+          {
+           "num": 633,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_633.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_633.png"
+          },
+          {
+           "num": 770,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_770.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_770.png"
+          },
+          {
+           "num": 719,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_719.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_719.png"
+          },
+          {
+           "num": 311,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_311.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_311.png"
+          }
+         ]
+        },
+        {
+         "name": "冬の思い出 3ページ目",
+         "energy": null,
+         "difficulty": "★7",
+         "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・XP＋500,000",
+         "enemies": [
+          {
+           "num": 23,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_023.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_023.png"
+          },
+          {
+           "num": 114,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_114.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_114.png"
+          },
+          {
+           "num": 14,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_014.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_014.png"
+          },
+          {
+           "num": 115,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_115.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_115.png"
+          },
+          {
+           "num": 48,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_048.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_048.png"
+          },
+          {
+           "num": 125,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_125.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_125.png"
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "key": "S",
+      "num": 438,
+      "code": "S438",
+      "mapId": 1438,
+      "mapName": "2026年最多出演敵ベスト５！",
+      "mapNameUnpack": "2026年最多出演敵ベスト５！",
+      "url": "https://ponosgames.com/information/appli/battlecats/stage/S438.html",
+      "status": "確認",
+      "source": "data.json JP16.1 stages + 拆包 Map_Name 一致",
+      "detail": {
+       "mapName": "2026年最多出演敵ベスト５！",
+       "total": "全6ステージ",
+       "stages": [
+        {
+         "name": "かろうじて5位",
+         "energy": "30",
+         "difficulty": "★1",
+         "drop": "XP＋5を必ず獲得できます。（何回でも）",
+         "enemies": [
+          {
+           "num": 1,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_001.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_001.png"
+          }
+         ]
+        },
+        {
+         "name": "不動の4位",
+         "energy": "30",
+         "difficulty": "★1",
+         "drop": "XP＋4を必ず獲得できます。（何回でも）",
+         "enemies": [
+          {
+           "num": 14,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_014.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_014.png"
+          }
+         ]
+        },
+        {
+         "name": "僅差で3位",
+         "energy": "30",
+         "difficulty": "★2",
+         "drop": "XP＋3を必ず獲得できます。（何回でも）",
+         "enemies": [
+          {
+           "num": 15,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_015.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_015.png"
+          }
+         ]
+        },
+        {
+         "name": "くやしい2位",
+         "energy": "30",
+         "difficulty": "★2",
+         "drop": "XP＋2を必ず獲得できます。（何回でも）",
+         "enemies": [
+          {
+           "num": 46,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_046.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_046.png"
+          }
+         ]
+        },
+        {
+         "name": "圧倒的な1位",
+         "energy": "30",
+         "difficulty": "★1",
+         "drop": "XP＋1を必ず獲得できます。（何回でも）",
+         "enemies": [
+          {
+           "num": 2,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_002.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_002.png"
+          }
+         ]
+        },
+        {
+         "name": "出番なし",
+         "energy": "30",
+         "difficulty": "★1",
+         "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・レアチケット×1",
+         "enemies": [
+          {
+           "num": 721,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_721.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_721.png"
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "key": "S",
+      "num": 439,
+      "code": "S439",
+      "mapId": 1439,
+      "mapName": "にゃんこチョコボックス",
+      "mapNameUnpack": "にゃんこチョコボックス",
+      "url": "https://ponosgames.com/information/appli/battlecats/stage/S439.html",
+      "status": "確認",
+      "source": "data.json JP16.1 stages + 拆包 Map_Name 一致",
+      "detail": {
+       "mapName": "にゃんこチョコボックス",
+       "total": "全1ステージ",
+       "stages": [
+        {
+         "name": "開ける・うれしい・おいしい",
+         "energy": "30",
+         "difficulty": "★1",
+         "drop": "ネコカン×30を必ず獲得できます。（１回だけ）",
+         "enemies": [
+          {
+           "num": 802,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_802.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_802.png"
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "key": "S",
+      "num": 440,
+      "code": "S440",
+      "mapId": 1440,
+      "mapName": "にゃんこ大投票会場",
+      "mapNameUnpack": "にゃんこ大投票会場",
+      "url": "https://ponosgames.com/information/appli/battlecats/stage/S440.html",
+      "status": "推定",
+      "source": "拆包 Map_Name 1440-1442 補入；PONOS 官網頁 200 已驗證，但 data.json JP16.1 log 未收錄，16.1 新增為推定",
+      "httpStatus": 200,
+      "detail": {
+       "mapName": "にゃんこ大投票会場",
+       "total": "全1ステージ",
+       "stages": [
+        {
+         "name": "「愛」に一票",
+         "energy": "20",
+         "difficulty": "★1",
+         "drop": "以下のアイテムから１つを必ず獲得できます。（何回でも） ・XP＋7,500 ・XP＋15,000",
+         "enemies": [
+          {
+           "num": 803,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_803.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_803.png"
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "key": "S",
+      "num": 441,
+      "code": "S441",
+      "mapId": 1441,
+      "mapName": "にゃんこ大投票会場",
+      "mapNameUnpack": "にゃんこ大投票会場",
+      "url": "https://ponosgames.com/information/appli/battlecats/stage/S441.html",
+      "status": "推定",
+      "source": "拆包 Map_Name 1440-1442 補入；PONOS 官網頁 200 已驗證，但 data.json JP16.1 log 未收錄，16.1 新增為推定",
+      "httpStatus": 200,
+      "detail": {
+       "mapName": "にゃんこ大投票会場",
+       "total": "全1ステージ",
+       "stages": [
+        {
+         "name": "「お金」に一票",
+         "energy": "20",
+         "difficulty": "★1",
+         "drop": "以下のアイテムから１つを必ず獲得できます。（何回でも） ・XP＋7,500 ・XP＋15,000",
+         "enemies": [
+          {
+           "num": 803,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_803.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_803.png"
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "key": "S",
+      "num": 442,
+      "code": "S442",
+      "mapId": 1442,
+      "mapName": "にゃんこ大投票会場",
+      "mapNameUnpack": "にゃんこ大投票会場",
+      "url": "https://ponosgames.com/information/appli/battlecats/stage/S442.html",
+      "status": "推定",
+      "source": "拆包 Map_Name 1440-1442 補入；PONOS 官網頁 200 已驗證，但 data.json JP16.1 log 未收錄，16.1 新增為推定",
+      "httpStatus": 200,
+      "detail": {
+       "mapName": "にゃんこ大投票会場",
+       "total": "全1ステージ",
+       "stages": [
+        {
+         "name": "「にゃんこ」に一票",
+         "energy": "20",
+         "difficulty": "★1",
+         "drop": "以下のアイテムから１つを必ず獲得できます。（何回でも） ・XP＋7,500 ・XP＋15,000",
+         "enemies": [
+          {
+           "num": 803,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_803.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_803.png"
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "key": "S",
+      "num": 443,
+      "code": "S443",
+      "mapId": 1443,
+      "mapName": "お祭りにゃんこ ～春節編～",
+      "mapNameUnpack": "お祭りにゃんこ ～春節編～",
+      "url": "https://ponosgames.com/information/appli/battlecats/stage/S443.html",
+      "status": "確認",
+      "source": "data.json JP16.1 stages + 拆包 Map_Name 一致",
+      "detail": {
+       "mapName": "お祭りにゃんこ ～春節編～",
+       "total": "全5ステージ",
+       "stages": [
+        {
+         "name": "太陰暦のお正月らしい",
+         "energy": "60",
+         "difficulty": "★1",
+         "drop": "伝説の縁起物×1を必ず獲得できます。（何回でも）",
+         "enemies": [
+          {
+           "num": 106,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_106.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_106.png"
+          },
+          {
+           "num": 107,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_107.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_107.png"
+          },
+          {
+           "num": 598,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_598.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_598.png"
+          }
+         ]
+        },
+        {
+         "name": "大玉花火でド派手にお祝い",
+         "energy": "80",
+         "difficulty": "★3",
+         "drop": "以下のアイテムから１つを必ず獲得できます。（何回でも） ・伝説の縁起物×1 ・伝説の縁起物×2",
+         "enemies": [
+          {
+           "num": 106,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_106.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_106.png"
+          },
+          {
+           "num": 107,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_107.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_107.png"
+          },
+          {
+           "num": 598,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_598.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_598.png"
+          },
+          {
+           "num": 4,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_004.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_004.png"
+          },
+          {
+           "num": 48,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_048.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_048.png"
+          }
+         ]
+        },
+        {
+         "name": "赤い袋でお年玉ねだり",
+         "energy": "100",
+         "difficulty": "★4",
+         "drop": "以下のアイテムから１つを必ず獲得できます。（何回でも） ・伝説の縁起物×1 ・伝説の縁起物×2",
+         "enemies": [
+          {
+           "num": 106,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_106.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_106.png"
+          },
+          {
+           "num": 107,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_107.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_107.png"
+          },
+          {
+           "num": 14,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_014.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_014.png"
+          },
+          {
+           "num": 598,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_598.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_598.png"
+          },
+          {
+           "num": 11,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_011.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_011.png"
+          },
+          {
+           "num": 23,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_023.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_023.png"
+          }
+         ]
+        },
+        {
+         "name": "挨拶回りは長寿祈願",
+         "energy": "125",
+         "difficulty": "★6",
+         "drop": "以下のアイテムから１つを必ず獲得できます。（何回でも） ・伝説の縁起物×2 ・伝説の縁起物×3",
+         "enemies": [
+          {
+           "num": 106,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_106.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_106.png"
+          },
+          {
+           "num": 107,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_107.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_107.png"
+          },
+          {
+           "num": 4,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_004.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_004.png"
+          },
+          {
+           "num": 598,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_598.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_598.png"
+          },
+          {
+           "num": 48,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_048.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_048.png"
+          },
+          {
+           "num": 11,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_011.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_011.png"
+          },
+          {
+           "num": 49,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_049.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_049.png"
+          }
+         ]
+        },
+        {
+         "name": "帰省で全国大移動",
+         "energy": "150",
+         "difficulty": "★8",
+         "drop": "以下のアイテムから１つを必ず獲得できます。（何回でも） ・伝説の縁起物×2 ・伝説の縁起物×3",
+         "enemies": [
+          {
+           "num": 106,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_106.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_106.png"
+          },
+          {
+           "num": 107,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_107.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_107.png"
+          },
+          {
+           "num": 598,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_598.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_598.png"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "key": "A",
+    "label": "強襲關卡",
+    "count": 1,
+    "items": [
+     {
+      "key": "A",
+      "num": 82,
+      "code": "A082",
+      "mapId": 24082,
+      "mapName": "ことよろにゃ強襲！(ΦωΦ)",
+      "mapNameUnpack": "ことよろにゃ強襲！(ΦωΦ)",
+      "url": "https://ponosgames.com/information/appli/battlecats/stage/A082.html",
+      "status": "確認",
+      "source": "data.json JP16.1 stages + 拆包 Map_Name 一致",
+      "detail": {
+       "mapName": "ことよろにゃ強襲！(ΦωΦ)",
+       "total": "全10ステージ",
+       "stages": [
+        {
+         "name": "未年 Lv.1",
+         "energy": "30",
+         "difficulty": "★1",
+         "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・にゃんこチケット×1",
+         "enemies": [
+          {
+           "num": 801,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_801.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_801.png"
+          },
+          {
+           "num": 126,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_126.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_126.png"
+          }
+         ]
+        },
+        {
+         "name": "未年 Lv.2",
+         "energy": "40",
+         "difficulty": "★2",
+         "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・トレジャーレーダー×1",
+         "enemies": [
+          {
+           "num": 801,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_801.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_801.png"
+          },
+          {
+           "num": 126,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_126.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_126.png"
+          }
+         ]
+        },
+        {
+         "name": "未年 Lv.3",
+         "energy": "50",
+         "difficulty": "★3",
+         "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・おかめはちもく×1",
+         "enemies": [
+          {
+           "num": 801,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_801.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_801.png"
+          },
+          {
+           "num": 126,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_126.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_126.png"
+          }
+         ]
+        },
+        {
+         "name": "未年 Lv.4",
+         "energy": "60",
+         "difficulty": "★4",
+         "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・XP＋250,000",
+         "enemies": [
+          {
+           "num": 801,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_801.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_801.png"
+          },
+          {
+           "num": 126,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_126.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_126.png"
+          }
+         ]
+        },
+        {
+         "name": "未年 Lv.5",
+         "energy": "70",
+         "difficulty": "★5",
+         "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・にゃんこチケット×1",
+         "enemies": [
+          {
+           "num": 801,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_801.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_801.png"
+          },
+          {
+           "num": 126,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_126.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_126.png"
+          }
+         ]
+        },
+        {
+         "name": "未年 Lv.6",
+         "energy": "80",
+         "difficulty": "★6",
+         "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・XP＋500,000",
+         "enemies": [
+          {
+           "num": 801,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_801.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_801.png"
+          },
+          {
+           "num": 126,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_126.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_126.png"
+          }
+         ]
+        },
+        {
+         "name": "未年 Lv.7",
+         "energy": "90",
+         "difficulty": "★7",
+         "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・ネコボン×1",
+         "enemies": [
+          {
+           "num": 801,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_801.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_801.png"
+          },
+          {
+           "num": 126,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_126.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_126.png"
+          }
+         ]
+        },
+        {
+         "name": "未年 Lv.8",
+         "energy": "100",
+         "difficulty": "★8",
+         "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・スニャイパー×1",
+         "enemies": [
+          {
+           "num": 801,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_801.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_801.png"
+          },
+          {
+           "num": 126,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_126.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_126.png"
+          }
+         ]
+        },
+        {
+         "name": "未年 Lv.9",
+         "energy": "110",
+         "difficulty": "★9",
+         "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・XP＋1,000,000",
+         "enemies": [
+          {
+           "num": 801,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_801.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_801.png"
+          },
+          {
+           "num": 126,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_126.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_126.png"
+          }
+         ]
+        },
+        {
+         "name": "未年 Lv.MAX",
+         "energy": "120",
+         "difficulty": "★9",
+         "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・レアチケット×1",
+         "enemies": [
+          {
+           "num": 801,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_801.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_801.png"
+          },
+          {
+           "num": 126,
+           "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_126.png",
+           "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_126.png"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "key": "R",
+    "label": "道場（ランキングの間）",
+    "count": 0,
+    "items": [],
+    "note": "拆包 Map_Name 11000-11049（R0-R49，末號ランキングの間）、MapStageDataR 50 檔；data.json 無 R watcher、JP16.1 log 無道場新增，故列 0"
+   },
+   {
+    "key": "C",
+    "label": "合作關卡",
+    "count": 0,
+    "items": [],
+    "note": "data.json JP current C276、JP16.1 log 無合作新增；拆包 Map_Name 末號 2276 挑戦！飛天御剣流修業"
+   },
+   {
+    "key": "CA",
+    "label": "合作強襲",
+    "count": 0,
+    "items": [],
+    "note": "data.json JP current CA27、JP16.1 log 無合作強襲新增；拆包 Map_Name 末號 27027 強襲！巨大パックマン"
+   },
+   {
+    "key": "CR",
+    "label": "合作道場",
+    "count": 0,
+    "items": [],
+    "note": "data.json stages key 與拆包 MapStageData 均無合作道場獨立分類代碼，未找到 16.1 新增；count=0 為未確認，不代表不存在"
+   }
+  ]
+ },
+ "enemies": [
+  {
+   "num": 800,
+   "name": "リスポーン",
+   "iconUrl": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_800.png",
+   "httpStatus": 200,
+   "contentLength": 1616,
+   "status": "確認",
+   "source": "拆包 Enemyname.tsv 第801行（0-based index 800）+ PONOS icon HEAD 驗證；data.json JP16.1 enemies 收錄",
+   "note": null
+  },
+  {
+   "num": 801,
+   "name": "未わんこ",
+   "iconUrl": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_801.png",
+   "httpStatus": 200,
+   "contentLength": 1943,
+   "status": "確認",
+   "source": "拆包 Enemyname.tsv 第802行（0-based index 801）+ PONOS icon HEAD 驗證；data.json JP16.1 enemies 收錄",
+   "note": null
+  },
+  {
+   "num": 802,
+   "name": "チョコボックスネコ",
+   "iconUrl": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_802.png",
+   "httpStatus": 200,
+   "contentLength": 2139,
+   "status": "確認",
+   "source": "拆包 Enemyname.tsv 第803行（0-based index 802）+ PONOS icon HEAD 驗證；data.json JP16.1 enemies 收錄",
+   "note": null
+  },
+  {
+   "num": 803,
+   "name": "ダミー",
+   "iconUrl": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_803.png",
+   "httpStatus": 200,
+   "contentLength": 1669,
+   "status": "推定",
+   "source": "拆包 Enemyname.tsv 第804行（0-based index 803）+ PONOS icon HEAD 驗證；data.json JP16.1 enemies 收錄",
+   "note": "Enemyname 原文為「ダミー」，非正式名稱；實際出現在 S440-S442 にゃんこ大投票会場，正式名稱未確認"
+  }
+ ],
+ "combo": {
+  "name": "昆虫酒場",
+  "status": "推定",
+  "source": "Nyancombo_ja.csv 最後一行（第394行）+ NyancomboData.csv 最後一列；16.1 新增為推定（無 16.0 資料包 diff）",
+  "rawRow": "3071,6,-1,817,0,615,0,616,0,-1,-1,-1,-1,1,1,-1",
+  "comboId": 3071,
+  "effectTypeIndex": 1,
+  "effect": "キャラクターの体力アップ",
+  "effectLevelIndex": 1,
+  "effectLevel": "【中】",
+  "effectValue": "+20%",
+  "effectSource": "Nyancombo1_ja.csv[1]=キャラクターの体力アップ、Nyancombo2_ja.csv[1]=【中】、NyancomboParam.tsv 第2列第2值=20",
+  "members": [
+   {
+    "rawId": 817,
+    "catNum": 818,
+    "form": 0,
+    "name": "樹の精霊コモリ",
+    "icon": null,
+    "iconIntendedPath": "img/combo/uni818_c00.png",
+    "iconStatus": "缺圖",
+    "iconNote": "UnitLocal 無 uni818_c00.png / udi818_c.png；ImageLocal/ImageDataLocal/DownloadLocal 亦無一階圖（ImageDataLocal 僅 818_f 動畫資料、無圖檔）；PONOS 官網 chara_icon uni818_c00/f00 與 intro_chara818 皆 403，維持缺圖，未造圖、未用 JDB/粉絲站圖"
+   },
+   {
+    "rawId": 615,
+    "catNum": 616,
+    "form": 0,
+    "name": "カブトネコ",
+    "icon": "img/combo/uni616_c00.png",
+    "iconIntendedPath": "img/combo/uni616_c00.png",
+    "iconStatus": "確認",
+    "iconNote": "PONOS 官網 chara_icon https://ponosgames.com/information/appli/battlecats/gacha/img/chara_icon/uni616_c00.png（HTTP 200，image/png，110x85）下載至 img/combo/uni616_c00.png"
+   },
+   {
+    "rawId": 616,
+    "catNum": 617,
+    "form": 0,
+    "name": "クワガタネコ",
+    "icon": "img/combo/uni617_c00.png",
+    "iconIntendedPath": "img/combo/uni617_c00.png",
+    "iconStatus": "確認",
+    "iconNote": "PONOS 官網 chara_icon https://ponosgames.com/information/appli/battlecats/gacha/img/chara_icon/uni617_c00.png（HTTP 200，image/png，110x85）下載至 img/combo/uni617_c00.png"
+   }
+  ],
+  "memberNote": "成員 rawId 為 0-based，catNum=rawId+1（對照聯組0 にゃんこ軍団 raw 0-4 = 貓#1-5）；形態 form=0 皆一階"
+ },
+ "gacha": [
+  {
+   "name": "超ネコ祭",
+   "bannerUrl": "img/gacha/gatya_bnr1094.png",
+   "status": "確認"
+  },
+  {
+   "name": "超極ネコ祭",
+   "bannerUrl": "img/gacha/gatya_bnr1095.png",
+   "status": "確認"
+  },
+  {
+   "name": "2027新年ガチャ",
+   "bannerUrl": "img/gacha/gatya_bnr1098.png",
+   "status": "確認"
+  },
+  {
+   "name": "バレンタインギャルズ",
+   "bannerUrl": "img/gacha/gatya_bnr1099.png",
+   "status": "確認"
+  },
+  {
+   "name": "春節イベントガチャ",
+   "bannerUrl": "img/gacha/gatya_e_bnr56.png",
+   "status": "推定"
+  }
+ ],
+ "gachaImages": [
+  {
+   "num": 890,
+   "name": "恋慕の狐娘ヒメユリ",
+   "label": "新角禮包圖 #890",
+   "url": "https://ponosgames.com/information/appli/battlecats/purchase/img/ticket/img_intro_chara890.png",
+   "pageUrl": "https://ponosgames.com/information/appli/battlecats/purchase/android/intro_chara890.html",
+   "httpStatus": 200,
+   "contentLength": 130119,
+   "status": "確認",
+   "source": "data.json JP16.1 gachaImages + PONOS HEAD 驗證"
+  }
+ ],
+ "rankRewards": {
+  "status": "推定",
+  "note": "16.1等排上限29100，新增28900/29000/29100三筆（每100一筆）",
+  "items": [
+   {
+    "rank": 28900,
+    "text": "「EXキャラ」(一部を除く)のレベル上限解放アイテムキャッツアイ【EX】を5個手に入れたにゃ！"
+   },
+   {
+    "rank": 29000,
+    "text": "レアチケット１枚を手に入れたにゃ！"
+   },
+   {
+    "rank": 29100,
+    "text": "「レアキャラ」のレベル上限解放アイテムキャッツアイ【レア】を5個手に入れたにゃ！"
+   }
+  ]
+ },
+ "missions": {
+  "status": "推定",
+  "note": "Mission_Data.csv尾段推定（無16.0資料包diff，筆數未證實）；月任務17001起為獨立ID段已移除",
+  "items": [
+   {
+    "id": 9798,
+    "name": "14周年脱獄ミッション【第2弾】：「鉄壁の中庭」を%d回クリアしよう",
+    "reward": "道具20×1"
+   },
+   {
+    "id": 9799,
+    "name": "14周年脱獄ミッション【第3弾】：「逃がさずの森」を%d回クリアして「監獄タンクネコ」を仲間にしよう（進行度%d/%d）",
+    "reward": "道具884×1"
+   },
+   {
+    "id": 9800,
+    "name": "14周年脱獄ミッション【第3弾】：「逃がさずの森」を%d回クリアしよう",
+    "reward": "道具20×1"
+   },
+   {
+    "id": 9801,
+    "name": "14周年脱獄ミッション【第4弾】：「脱獄王への道」を%d回クリアしよう",
+    "reward": "道具20×1"
+   },
+   {
+    "id": 9802,
+    "name": "友達招待用ミッション：ステージを%d回クリアしようゲーム内の全ステージが対象（進行度%d/%d）",
+    "reward": "道具29×1"
+   },
+   {
+    "id": 9803,
+    "name": "【14周年記念ミッション】イベント期間中に日本編1章をクリアすれば達成",
+    "reward": "道具29×1"
+   },
+   {
+    "id": 9804,
+    "name": "14周年脱獄ミッション【番外編】：「無実の監獄」ステージレベル2の「光が差す方へ」をクリアしよう",
+    "reward": "道具58×1"
+   },
+   {
+    "id": 9805,
+    "name": "14周年脱獄ミッション【番外編】：「鉄壁の中庭」ステージレベル2の「壁を越えた先へ」をクリアしよう",
+    "reward": "道具58×1"
+   },
+   {
+    "id": 9806,
+    "name": "14周年脱獄ミッション【番外編】：「逃がさずの森」ステージレベル2の「爪先にかかった希望」をクリアしよう",
+    "reward": "道具58×1"
+   },
+   {
+    "id": 9807,
+    "name": "14周年脱獄ミッション【番外編】：「脱獄王への道」ステージレベル2の「爪先にかかった希望」をクリアしよう",
+    "reward": "道具58×1"
+   },
+   {
+    "id": 9808,
+    "name": "14周年脱獄ミッション【番外編】：「無実の監獄」ステージレベル3の「光が差す方へ」をクリアしよう",
+    "reward": "道具54×3"
+   },
+   {
+    "id": 9809,
+    "name": "14周年脱獄ミッション【番外編】：「鉄壁の中庭」ステージレベル3の「壁を越えた先へ」をクリアしよう",
+    "reward": "道具54×3"
+   },
+   {
+    "id": 9810,
+    "name": "14周年脱獄ミッション【番外編】：「逃がさずの森」ステージレベル3の「爪先にかかった希望」をクリアしよう",
+    "reward": "道具54×3"
+   },
+   {
+    "id": 9811,
+    "name": "14周年脱獄ミッション【番外編】：「脱獄王への道」ステージレベル3の「爪先にかかった希望」をクリアしよう",
+    "reward": "道具54×3"
+   },
+   {
+    "id": 9848,
+    "name": "【バレンタイン】「にゃんこ大投票会場」ステージを%d回クリアしよう（進行度%d/%d）",
+    "reward": "道具22×10"
+   },
+   {
+    "id": 9849,
+    "name": "【バレンタイン】「にゃんこ大投票会場」ステージを%d回クリアしよう（進行度%d/%d）",
+    "reward": "道具22×10"
+   },
+   {
+    "id": 9850,
+    "name": "【バレンタイン】「にゃんこ大投票会場」ステージを%d回クリアしよう（進行度%d/%d）",
+    "reward": "道具22×10"
+   },
+   {
+    "id": 9851,
+    "name": "【バレンタイン】「にゃんこ大投票会場」ステージを%d回クリアしよう（進行度%d/%d）",
+    "reward": "道具22×10"
+   },
+   {
+    "id": 9852,
+    "name": "【バレンタイン】「にゃんこ大投票会場」ステージを%d回クリアしよう（進行度%d/%d）",
+    "reward": "道具22×10"
+   },
+   {
+    "id": 9853,
+    "name": "【バレンタイン】「にゃんこ大投票会場」ステージを%d回クリアしよう（進行度%d/%d）",
+    "reward": "道具22×10"
+   },
+   {
+    "id": 9854,
+    "name": "【バレンタイン】「にゃんこ大投票会場」ステージを%d回クリアしよう（進行度%d/%d）",
+    "reward": "道具22×10"
+   },
+   {
+    "id": 9855,
+    "name": "【バレンタイン】「にゃんこ大投票会場」ステージを%d回クリアしよう（進行度%d/%d）",
+    "reward": "道具22×10"
+   }
+  ]
+ }
+}
