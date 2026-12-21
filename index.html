@@ -121,6 +121,24 @@ input,select,textarea{background:var(--xh-card)!important;color:var(--xh-text)!i
 .level-toggle button{padding:2px 10px;border-radius:999px}
 .level-toggle button.on{background:var(--xh-accent,#2f81f7)!important;color:#fff!important;border-color:transparent!important}
 .unit-toggle{display:inline-flex;gap:4px}.unit-toggle button{padding:2px 10px}
+
+.cat-table{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:12px;font-size:14px}
+.cat-table th,.cat-table td{border:1px solid var(--xh-border);padding:7px 8px;vertical-align:middle;word-break:break-word}
+.cat-table .ct-label{background:#232b36;color:var(--xh-text);font-weight:400;text-align:left;white-space:nowrap}
+.cat-table .ct-head{background:#1c232e}
+.cat-table .ct-name{font-weight:700;font-size:16px}
+.cat-table .ct-rarity{text-align:right;white-space:nowrap;font-weight:800}
+.cat-table .ct-traits{background:#232b36;text-align:center;padding:4px 2px}
+.cat-table .ct-traits .fx-icon{width:20px;height:20px;margin:1px}
+.cat-table .ct-img{background:#0d1117;text-align:center;padding:4px}
+.cat-table .ct-img img{width:100%;max-width:110px;height:auto;aspect-ratio:110/85;object-fit:contain}
+.cat-table .ct-num{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:13px}
+.cat-table .ability-line{white-space:normal;overflow:visible}.cat-table .ability-line .ab-text{white-space:normal;overflow:visible;text-overflow:clip}
+.cat-lvbar{display:flex;align-items:center;gap:10px;margin-top:4px}
+.cat-lvbar .lv-box{background:#232b36;border-radius:6px;padding:4px 10px;display:inline-flex;gap:8px;align-items:center}
+.rarity-超激稀有{color:#ff9f43}.rarity-傳說稀有{color:#ffd32a}.rarity-激稀有{color:#c56cf0}.rarity-稀有{color:#4a9eff}.rarity-特殊{color:#2ed573}.rarity-基本{color:var(--xh-muted)}
+.immune-line{display:flex;align-items:center;gap:4px;flex-wrap:wrap;padding:2px 0}
+.immune-chip{border:1px solid var(--xh-border);border-radius:6px;padding:0 6px;font-size:12px;background:#0d1117}
 </style>
 </head>
 <body>
@@ -301,30 +319,48 @@ function talentsHtml(talents){
     }).join("")}</div></div>`;
   }).join("");
 }
-function catFormHtml(f,lv=CAT_LEVEL){
+
+const fmtNum=v=>v==null?"—":Number(v).toLocaleString("en-US");
+function immunitiesHtml(list){
+  if(!list||!list.length)return "";
+  return `<div class="immune-line"><span>無効（</span>${list.map(x=>`<span class="immune-chip">${esc(x)}</span>`).join("")}<span>）</span></div>`;
+}
+function catTableHtml(o){
+  // o: {dexNo,form,name,rarity,area,traits,icon,hp,atk,dps,range,speed,kb,cost,respawn,tba,fore,interval,back,abilities,description}
+  const ab=(o.abilities||[]).map(a=>abilityLine(a,o.hp,o.atk)).join("");
+  const traits=(o.traits||[]).map(t=>traitIcon(t)).join("");
+  return `<table class="cat-table"><colgroup><col style="width:15%"><col style="width:19%"><col style="width:15%"><col style="width:19%"><col style="width:15%"><col style="width:17%"></colgroup>
+  <tr><td class="ct-head">${esc(o.dexNo)}-${esc(o.form)}</td><td class="ct-head ct-name" colspan="3">${esc(o.name)}</td>
+  <td class="ct-head ct-rarity" colspan="2"><span class="rarity-${esc(o.rarity||"")}">${esc(o.rarity||"")}</span> ${o.area?abilityIcon("遠方／全方位範圍")+"範圍":"單體"}</td></tr>
+  <tr><td class="ct-traits" rowspan="3">${traits||"—"}</td>
+  <td class="ct-img" rowspan="3">${o.icon?`<img src="${esc(o.icon)}" alt="" onerror="this.outerHTML='<span class=cat-noimg>缺圖</span>'">`:`<span class="cat-noimg">缺圖</span>`}</td>
+  <th class="ct-label">體力</th><td class="ct-num">${fmtNum(o.hp)}</td><th class="ct-label">kb</th><td class="ct-num">${esc(o.kb??"—")}</td></tr>
+  <tr><th class="ct-label">攻擊</th><td class="ct-num">${fmtNum(o.atk)}</td><th class="ct-label">速度</th><td class="ct-num">${esc(o.speed??"—")}</td></tr>
+  <tr><th class="ct-label">DPS</th><td class="ct-num">${fmtNum(o.dps)}</td><th class="ct-label">射程</th><td class="ct-num">${esc(o.range??"—")}</td></tr>
+  <tr><th class="ct-label">成本</th><td class="ct-num">${fmtNum(o.cost)}</td><th class="ct-label">攻頻度</th><td class="ct-num">${fs(o.tba)}</td><th class="ct-label">攻發生</th><td class="ct-num">${fs(o.fore)}</td></tr>
+  <tr><th class="ct-label">再生產</th><td class="ct-num">${o.respawn==null?"—":(TIME_UNIT==="f"?Math.round(o.respawn*30)+"f":Number(o.respawn).toFixed(2)+"s")}</td><th class="ct-label">wait</th><td class="ct-num">${fs(o.interval)}</td><th class="ct-label">BSwing</th><td class="ct-num">${fs(o.back)}</td></tr>
+  <tr><th class="ct-label">特性</th><td colspan="5">${ab}${immunitiesHtml(o.immunities)}${!ab&&!(o.immunities||[]).length?"—":""}</td></tr>
+  </table>${descHtml(o.description)}`;
+}
+function catFormHtml(f,lv=CAT_LEVEL,cat=null){
   const st=f.stats||{};
-  const atk50=st.attackBase!=null?Math.round(st.attackBase*LV_MULT[lv]):null;
-  const rows=[["體力",st.hpBase!=null?Math.round(st.hpBase*LV_MULT[lv]):null],["攻擊",atk50],["DPS",atk50!=null&&st.attackFreqFrames?Math.round(atk50/(st.attackFreqFrames/30)):"—"],["射程",st.range],["跑速",st.speed],["kb",st.knockbacks??"—"],["成本",st.costDisplayEstimate],["再生產",st.respawnSecEstimate!=null?st.respawnSecEstimate+"秒":"—"],["前搖",fs(st.foreswingFrames)],["後搖",fs(st.backswingFrames)],["攻擊間隔",fs(st.intervalFrames)],["攻擊週期",fs(st.attackFreqFrames)]];
-  const ab=(f.abilities||[]).map(a=>abilityLine(a,st.hpBase!=null?st.hpBase*LV_MULT[lv]:null,st.attackBase!=null?st.attackBase*LV_MULT[lv]:null)).join("");
-  return `<div style="margin-top:10px"><strong>${f.form}階 ${esc(f.name)}</strong>
-  ${f.images&&f.images.deploy?`<div><img class="deploy" loading="lazy" src="${esc(f.images.deploy.path)}" alt="${esc(f.name)}"></div>`:""}
-  <div class="stats">${rows.map(r=>`<div class="stat"><span>${r[0]}</span><b>${esc(r[1]??"—")}</b></div>`).join("")}</div>
-  ${traitsHtml(f.traits)}
-  ${ab?`<div class="small" style="margin-top:6px"><div>能力：</div>${ab}</div>`:""}
-  ${descHtml(f.description)}</div>`;
+  const hp=st.hpBase!=null?Math.round(st.hpBase*LV_MULT[lv]):null;
+  const atk=st.attackBase!=null?Math.round(st.attackBase*LV_MULT[lv]):null;
+  return catTableHtml({dexNo:cat?cat.no-1:"—",form:f.form,name:f.name,rarity:cat&&cat.rarity&&cat.rarity.label,
+    area:f.areaAttack??st.areaAttack,traits:f.traits,icon:f.images&&f.images.icon&&f.images.icon.path,
+    hp,atk,dps:atk!=null&&st.attackFreqFrames?Math.round(atk/(st.attackFreqFrames/30)):null,
+    range:st.range,speed:st.speed,kb:st.knockbacks,cost:st.costDisplayEstimate,respawn:st.respawnSecEstimate,
+    tba:st.attackFreqFrames,fore:st.foreswingFrames,interval:st.intervalFrames,back:st.backswingFrames,
+    abilities:f.abilities,immunities:f.immunities,description:f.description});
 }
 function catHtml(c,status){
   const forms=(c.forms||[]).filter(f=>!f.isPlaceholder);
-  const iconForm=forms.find(f=>f.images&&f.images.icon);
   const talents=[...(c.talents||[]).map(t=>["本能",t]),...(c.ultraTalents||[]).map(t=>["超本能",t])];
   const fixed60=forms.some(f=>String(f.form)==="4")||(c.ultraTalents||[]).length>0;
   const showForms=fixed60?forms.slice(-1):forms;
   const lv=fixed60?60:CAT_LEVEL;
-  return `<div class="cat"><div class="cat-head">
-    ${iconForm?`<img class="cat-icon" loading="lazy" src="${esc(iconForm.images.icon.path)}" alt="">`:`<span class="cat-noimg">缺圖</span>`}
-    <span><strong>#${esc(c.no)} ${forms.map(f=>esc(f.name)).join(" → ")}</strong>
-    <div class="small muted">${esc(c.rarity&&c.rarity.label||"")} ${badge(status)}</div></span></div>
-    ${showForms.map(f=>catFormHtml(f,lv)).join("")}
+  return `<div class="cat"><div class="cat-lvbar"><span class="lv-box">Lv <b>${lv}</b></span>${c.maxLv!=null?`<span>MAXLv ${esc(c.maxLv)}+${esc(c.maxPlus??0)}</span>`:""} ${badge(status)}</div>
+    ${showForms.map(f=>catFormHtml(f,lv,c)).join("")}
     ${talentsHtml(talents)}
   </div>`;
 }
@@ -357,24 +393,22 @@ async function openCat(no,push=true){await loadPoolIcons();
   const forms=d?d.forms:[];
   const talents=f?[...(f.talents||[]).map(t=>["本能",t]),...(f.ultraTalents||[]).map(t=>["超本能",t])]:[];
   const fforms=f?(f.forms||[]).filter(x=>!x.isPlaceholder):[];
-  const headIcon=(d&&poolIcon(d.iconFile))||(f&&f.tileIcon&&f.tileIcon.path);
   const fixed60=forms.some(fm=>String(fm.form)==="4")||fforms.some(fm=>String(fm.form)==="4")||(f&&(f.ultraTalents||[]).length>0);
   const lv=fixed60?60:CAT_LEVEL;
   const showIdx=fixed60?[forms.length-1]:forms.map((_,i)=>i);
-  const toggle=fixed60?`<span class="level-toggle"><button class="btn btn-quiet btn-sm on">60等</button></span>`
-    :`<span class="level-toggle">${[50,60].map(l=>`<button class="btn btn-quiet btn-sm${lv===l?" on":""}" onclick="CAT_LEVEL=${l};openCat(${no},false)">${l}等</button>`).join("")}</span>`;
-  showModal(`<div class="cat-head">${headIcon?`<img class="cat-icon" src="${esc(headIcon)}" alt="" onerror="this.outerHTML='<span class=cat-noimg>缺圖</span>'">`:`<span class="cat-noimg">缺圖</span>`}
-    <span><strong>#${no-1} ${esc(d?d.name:"")}</strong>${toggle}<div class="small muted">${esc(d?d.rarity:"")}・數值${lv}等滿寶物${fixed60?"・最高階":""}</div></span></div>
+  const maxLv=(d&&d.maxLv!=null)?d.maxLv:(f&&f.maxLv);
+  const maxPlus=(d&&d.maxPlus!=null)?d.maxPlus:(f&&f.maxPlus);
+  const toggle=fixed60?`<span class="lv-box">Lv <b>60</b></span>`
+    :`<span class="lv-box">Lv <span class="level-toggle" style="margin:0">${[50,60].map(l=>`<button class="btn btn-quiet btn-sm${lv===l?" on":""}" onclick="CAT_LEVEL=${l};openCat(${no},false)">${l}</button>`).join("")}</span></span>`;
+  showModal(`<div class="cat-lvbar">${toggle}${maxLv!=null?`<span>MAXLv ${esc(maxLv)}+${esc(maxPlus??0)}</span>`:""}<span class="small muted">${lv}等滿寶物${fixed60?"・最高階":""}</span></div>
     ${showIdx.map(i=>{const fm=forms[i], ff=fforms[i]||{};
       const hp=lvScale(fm.hp50,lv), atk=lvScale(fm.atk50,lv);
-      const rows=[["體力",hp],["攻擊",atk],["DPS",atk!=null&&fm.tba?Math.round(atk/(fm.tba/30)):"—"],["射程",fm.range],["跑速",fm.speed],["kb",fm.kb??"—"],["成本",fm.cost],["再生產",fm.respawn!=null?(TIME_UNIT==="f"?Math.round(fm.respawn*30)+"f":fm.respawn+"s"):"—"],["前搖",fs(fm.foreswing)],["後搖",fs(fm.backswing)],["攻擊間隔",fs(fm.interval)],["攻擊週期",fs(fm.tba)]];
-      const ab=(ff.abilities||[]).map(a=>abilityLine(a,hp,atk)).join("");
-      return `<div style="margin-top:12px"><strong>${fm.form}階 ${esc(fm.name)}</strong>
-      ${ff.images&&ff.images.deploy?`<div><img class="deploy" src="${esc(ff.images.deploy.path)}" alt=""></div>`:(poolIcon(fm.iconFile)?`<div><img class="deploy" style="width:110px;height:85px" src="${esc(poolIcon(fm.iconFile))}" alt=""></div>`:"")}
-      <div class="stats">${rows.map(r=>`<div class="stat"><span>${r[0]}</span><b>${esc(r[1]??"—")}</b></div>`).join("")}</div>
-      ${traitsHtml(ff.traits)}
-      ${ab?`<div class="small" style="margin-top:6px"><div>能力：</div>${ab}</div>`:""}
-      ${descHtml(ff.description)}</div>`;}).join("")}
+      return catTableHtml({dexNo:no-1,form:fm.form,name:fm.name,rarity:d?d.rarity:(f&&f.rarity&&f.rarity.label),
+        area:fm.areaAttack??ff.areaAttack,traits:fm.traits||ff.traits,
+        icon:poolIcon(fm.iconFile)||(ff.images&&ff.images.icon&&ff.images.icon.path),
+        hp,atk,dps:atk!=null&&fm.tba?Math.round(atk/(fm.tba/30)):null,range:fm.range,speed:fm.speed,kb:fm.kb,
+        cost:fm.cost,respawn:fm.respawn,tba:fm.tba,fore:fm.foreswing,interval:fm.interval,back:fm.backswing,
+        abilities:fm.abilities||ff.abilities,immunities:fm.immunities||ff.immunities,description:ff.description});}).join("")}
     ${talentsHtml(talents)}`,push);
 }
 let ENEMY_MULT=null;
