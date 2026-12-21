@@ -220,7 +220,7 @@ function traitIcon(t){const n=TRAIT_ICON[t];return n?`<img class="fx-icon" src="
 function abilityIcon(label){const n=ABILITY_ICON[label];return n?`<img class="fx-icon" src="${FX_ICONS["icon"+n]}" alt="">`:"";}
 function fs(f){return f==null?"—":(TIME_UNIT==="f"?f+"f":(f/30).toFixed(2)+"s");}
 function setTimeUnit(u){TIME_UNIT=u;render();}
-const ABILITY_MULT={"超ダメージ":[4,null],"極ダメージ":[6,null],"めっぽう強い":[1.8,2.5],"打たれ強い":[null,5],"超打たれ強い":[null,7],"超生命体特効":[1.6,1/0.7],"超獣特効":[2.5,1/0.6]};
+const ABILITY_MULT={"超ダメージ":[4,null],"極ダメージ":[6,null],"めっぽう強い":[1.8,2.5],"打たれ強い":[null,5],"超打たれ強い":[null,7],"超生命体特効":[1.6,1/0.7],"超獣特効":[2.5,1/0.6],"超賢者特効":[1.2,2]};
 function abilityLine(a,hp,atk){
   let s=esc(a.label);
   if(a.chancePct!=null)s+=` ${a.chancePct}%`;
@@ -231,7 +231,8 @@ function abilityLine(a,hp,atk){
   if(a.thresholdPct!=null)s+=` 體力${a.thresholdPct}%以下`;
   if(a.chanceBonusPct!=null)s+=` 機率+${a.chanceBonusPct}%`;
   const m=ABILITY_MULT[a.label];
-  if(m){const parts=[];
+  if(m&&["超生命体特効","超賢者特効","超獣特効"].includes(a.label)&&hp!=null&&atk!=null){s+=` (hp${Math.round(hp*m[1])}/atk${Math.round(atk*m[0])})`;}
+  else if(m){const parts=[];
     if(m[0]!=null&&atk!=null)parts.push(`攻擊:${Math.round(atk*m[0])}（×${m[0]}）`);
     if(m[1]!=null&&hp!=null)parts.push(`hp:${Math.round(hp*m[1])}（×${Math.round(m[1]*100)/100}）`);
     if(parts.length)s+=` ${parts.join(" ")}`;}
