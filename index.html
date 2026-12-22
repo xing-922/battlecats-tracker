@@ -549,8 +549,9 @@ function render(keepFocus){
     : homeHtml();
   if(keepFocus){const i=$app.querySelector("input[type=search]");if(i){i.focus();try{i.setSelectionRange(sel,sel)}catch(e){}}}
 }
-function hashForRoute(r){if(r.page==="version")return "#"+r.reg+String(r.ver).replace(".","");if(r.page==="region")return "#"+r.reg;if(r.page==="batchlog")return "#batchlog";if(r.page==="watchers")return "#watchers";return "#home";}
-function routeFromHash(){const h=location.hash;const m=h.match(/^#(jp|tw)(\d+)(\d)$/);if(m)return{page:"version",reg:m[1],ver:m[2]+"."+m[3]};if(h==="#jp"||h==="#tw")return{page:"region",reg:h.slice(1)};if(h==="#batchlog")return{page:"batchlog"};if(h==="#watchers")return{page:"watchers"};return{page:"home"};}
+function verCode(ver){const[a,b]=String(ver).split(".");return a+(b||"0")+"000";}
+function hashForRoute(r){if(r.page==="version")return "#"+(r.reg==="tw"?"tw":"")+verCode(r.ver);if(r.page==="region")return "#"+r.reg;if(r.page==="batchlog")return "#batchlog";if(r.page==="watchers")return "#watchers";return "#home";}
+function routeFromHash(){const h=location.hash;let m=h.match(/^#(tw)?(\d\d)(\d)000$/);if(m)return{page:"version",reg:m[1]?"tw":"jp",ver:m[2]+"."+m[3]};m=h.match(/^#(jp|tw)(\d+)(\d)$/);if(m)return{page:"version",reg:m[1],ver:m[2]+"."+m[3]};if(h==="#jp"||h==="#tw")return{page:"region",reg:h.slice(1)};if(h==="#batchlog")return{page:"batchlog"};if(h==="#watchers")return{page:"watchers"};return{page:"home"};}
 function go(r){route=r;query="";const h=hashForRoute(r);if(location.hash!==h)history.pushState({route:r},"",h);if(r.page==="version"){VERSION_LOADING=true;CATS=null;EXTRA=null;POOL=null;load();}render();window.scrollTo(0,0);}
 async function load(manual){
   try{
@@ -582,6 +583,7 @@ async function load(manual){
   }
 }
 route=routeFromHash();
+{const nh=hashForRoute(route);if(location.hash&&location.hash!==nh)history.replaceState({route},"",nh);}
 load();
 setInterval(()=>{if(DATA)load();},5*60*1000);
 </script>
