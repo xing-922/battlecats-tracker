@@ -1,0 +1,3 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>貓戰更新統整</title></head><body><script>
+fetch("/battlecats-update/index.html?t="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(h=>{h=h.replace("<head>","<head><base href=\"/battlecats-update/\">");document.open();document.write(h);document.close();}).catch(()=>{location.replace("/battlecats-update/");});
+</script></body></html>
