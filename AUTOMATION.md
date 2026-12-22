@@ -18,3 +18,11 @@ workflow 檔案內容見 `.github/workflows/unpack.yml`（需星河在 GitHub �
 2. `~/workspace/battlecats-apk/tool/run.sh 新包.apkm 舊包.apkm` 產 diff。
 3. 依 diff 產 `version-jp-{ver}.json`（貓數值 50/60 等、圖補齊、敵人 stats+最高倍率+關卡倍率、等排只寫條件獎勵、任務填實際數字與獎勵名稱）。
 4. 推上 GitHub，給 `?v=` 連結，手機截圖逐區驗證。
+
+## 新版偵測＋通知（scripts/auto_update.py，Actions 端、不耗 Muse token）
+- update workflow 每 5 分鐘跑 fetch.py 後接著跑 auto_update.py：比對 App Store 版本與 automation-state.json。
+- 新版出現：嘗試一般 HTTP 抓 APK 站（APKMirror/APKPure 對程式請求回 403 bot 檢查，不能繞，實測 2026-12-22），
+  並用 GITHUB_TOKEN 開 Issue 通知 owner（同標題不重開），內含版本頁路徑與抓取結果。
+- 官網內容與版本頁入口全自動；拆包內容仍需抓到 1feat 包後跑 unpack-update 或叫拉斐爾雲端抓。
+- workflow 需加：permissions issues: write；步驟 `python3 scripts/auto_update.py`（env GITHUB_TOKEN）；
+  commit 步驟 git add data.json automation-state.json。workflow 檔 connector 推不了，需星河在 GitHub 網頁改一次。
