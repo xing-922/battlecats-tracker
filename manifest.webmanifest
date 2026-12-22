@@ -1,6 +1,6 @@
 {
-  "name": "貓咪大戰爭活動追蹤",
-  "short_name": "貓戰追蹤",
+  "name": "貓咪大戰爭更新統整",
+  "short_name": "貓戰更新",
   "start_url": "/battlecats-update/",
   "scope": "/battlecats-update/",
   "display": "standalone",
@@ -20,5 +20,6 @@
       "purpose": "any"
     }
   ],
-  "id": "/battlecats-update/"
+  "id": "/battlecats-update/",
+  "description": "日版／台版依版本統整新貓、本能、聯組、敵人、轉蛋、關卡、等排與任務。"
 }

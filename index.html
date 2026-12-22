@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<title>貓戰活動追蹤｜貓咪大戰爭</title>
-<meta name="description" content="貓咪大戰爭台版／日版追蹤：依版本分區的拆包更新、新關卡、新敵人、新能力。">
+<title>貓戰更新統整｜貓咪大戰爭</title>
+<meta name="description" content="貓咪大戰爭日版／台版更新統整：依版本整理新貓、三階四階、本能超本能、數值變更、聯組、敵人、轉蛋、關卡、等排與任務。">
 <link rel="stylesheet" href="https://ui.master.co/base.css">
 <link rel="stylesheet" href="https://ui.master.co/standalone.css">
 <style>
@@ -144,7 +144,7 @@ input,select,textarea{background:var(--xh-card)!important;color:var(--xh-text)!i
 </style>
 </head>
 <body>
-<div class="wrap" style="padding-bottom:0"><div class="topbar"><b>貓戰活動追蹤</b><a class="dev-home" href="https://xing-922.github.io/">開發者主頁</a></div></div>
+<div class="wrap" style="padding-bottom:0"><div class="topbar"><b>貓戰更新統整</b><a class="dev-home" href="https://xing-922.github.io/">開發者主頁</a></div></div>
 <main class="wrap stack" id="app" style="padding-top:14px">
   <p class="muted">載入中…</p>
 </main>
@@ -186,10 +186,10 @@ function homeHtml(){
       <div class="card-body stack">
         <h2>${REGIONS[reg].label}</h2>
         <span class="muted">目前 v${esc(cur)}・可看 ${vers.map(v=>"v"+esc(v.version)).join("、")||"—"}</span>
-        <span class="muted">監測 ${ok}/${ws.length} 正常・新發現 ${findsOf(reg).length} 則</span>
+        <span class="muted">新貓・本能・聯組・敵人・轉蛋・關卡・等排・任務</span>
       </div></button>`;
   }).join("");
-  return header()+cards+`<div class="row">
+  return header()+`<p class="muted" style="margin:0">依版本統整整個更新：新貓、三階四階、本能超本能、數值變更、聯組、敵人、轉蛋、關卡、等排與任務。</p>`+cards+`<div class="row">
     <button class="btn btn-quiet" onclick="go({page:'batchlog'})">更新紀錄</button>
     <button class="btn btn-quiet" onclick="go({page:'watchers'})">監測項目</button></div>`+footerHtml();
 }
