@@ -155,7 +155,7 @@ let TIME_UNIT="f";
 let CAT_LEVEL=50;
 const LV_MULT={50:27,60:32.5};
 function lvScale(v,lv){return v==null?null:Math.round(v*LV_MULT[lv]/27);}
-let DATA=null, UNPACK=null, CATS=null, EXTRA=null, POOL=null, POOL_ICONS=null, poolIconsPromise=null, modalStack=[], route={page:"home"}, query="";
+let DATA=null, UNPACK=null, CATS=null, EXTRA=null, POOL=null, POOL_ICONS=null, poolIconsPromise=null, modalStack=[], route={page:"home"}, query="", VERSION_LOADING=false;
 const REGIONS={jp:{label:"JA 日版",short:"JA"},tw:{label:"TW 台版",short:"TW"}};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function fmtTime(iso){if(!iso)return"—";const d=new Date(iso);if(isNaN(d))return esc(iso);
@@ -506,7 +506,7 @@ function versionHtml(reg,ver){
     <div class="chips">${vers.map(x=>`<button class="btn btn-sm ${x===v?"btn-primary":""}" onclick="go({page:'version',reg:'${reg}',ver:'${esc(x.version)}'})">v${esc(x.version)}</button>`).join("")}</div>
     <input class="input input-lg search" type="search" placeholder="搜尋…" value="${esc(query)}"
       oninput="query=this.value;render(true)">
-    ${(CATS&&EXTRA)?catsSection()+extraSections(v):unpackHtml(reg,v.version)+section("新關卡",stagesHtml(v.stages||[]))+section("新敵人",enemiesHtml(v.enemies||[]))+section("新能力",abilitiesHtml(v.abilities||[]))+section("禮包圖",gachaHtml(v.gachaImages||[]))}
+    ${VERSION_LOADING?'<p class="muted">載入中…</p>':(CATS&&EXTRA)?catsSection()+extraSections(v):unpackHtml(reg,v.version)+section("新關卡",stagesHtml(v.stages||[]))+section("新敵人",enemiesHtml(v.enemies||[]))+section("新能力",abilitiesHtml(v.abilities||[]))+section("禮包圖",gachaHtml(v.gachaImages||[]))}
 `+footerHtml();
 }
 function batchlogHtml(){
@@ -549,7 +549,7 @@ function render(keepFocus){
     : homeHtml();
   if(keepFocus){const i=$app.querySelector("input[type=search]");if(i){i.focus();try{i.setSelectionRange(sel,sel)}catch(e){}}}
 }
-function go(r){route=r;query="";if(r.page==="version"){load();}render();window.scrollTo(0,0);}
+function go(r){route=r;query="";if(r.page==="version"){VERSION_LOADING=true;CATS=null;EXTRA=null;POOL=null;load();}render();window.scrollTo(0,0);}
 async function load(manual){
   try{
     const unpackPromise=fetch("unpack.json?t="+Date.now(),{cache:"no-store"})
@@ -569,8 +569,10 @@ async function load(manual){
     const VD=await verPromise;
     if(VD){CATS=VD.cats||CATS;EXTRA=VD.extra||EXTRA;POOL=VD.pool||POOL;POOL_ICONS=null;poolIconsPromise=null;}
     else if(route.page==="version"&&!(route.reg==="jp"&&String(route.ver)==="16.1")){CATS=null;EXTRA=null;POOL=null;}
+    VERSION_LOADING=false;
     render();
   }catch(err){
+    VERSION_LOADING=false;
     $app.innerHTML=`<div class="alert alert-danger"><div class="alert-body">
       <p class="alert-title">抓不到最新資料</p>
       <p class="alert-description">${esc(err.message||err)}</p></div>
