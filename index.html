@@ -474,10 +474,10 @@ function catsSection(){
   if(!CATS)return "";
   const cats=CATS.categories||{};
   const subs=[["新貓","new","確認"],["新三階","form3","確認"],["新四階","form4","確認"],["新超本能","ultra","確認"],["新本能","talent","確認"]];
-  let body=subs.map(([t,k,st])=>`<div class="unpack-sub"><h3>${t}（${(cats[k]||[]).length}）${badge(st)}</h3>${(cats[k]||[]).length?`<div class="avatar-grid">${cats[k].map(c=>catTile(c.no)).join("")}</div>`:'<p class="muted small">無</p>'}</div>`).join("");
-  body+=`<div class="unpack-sub"><h3>設定變更（${(cats.settingsChanges||[]).length}）${badge("確認")}</h3>${(cats.settingsChanges||[]).length?cats.settingsChanges.map(c=>`<div class="change-row">${catTile(c.no)}<div class="change-text">${esc(changeText(c))}</div></div>`).join(""):'<p class="muted small">無</p>'}</div>`;
-  body+=`<div class="unpack-sub"><h3>等級上限變更（${(cats.maxLevelChanges||[]).length}）${badge("確認")}</h3>${(cats.maxLevelChanges||[]).map(c=>{const m=(c.changeNote||"").match(/Lv50\+(\d+)→Lv50\+(\d+)/);const from=c.maxLevelFrom??(m?m[1]:20),to=c.maxLevelTo??(m?m[2]:(c.maxPlus??25));const nm=c.forms&&c.forms.length?c.forms.filter(f=>!f.isPlaceholder).slice(-1)[0].name:"";return `<div style="display:flex;align-items:center;gap:14px"><div style="width:84px;flex:none">${catTile(c.no)}</div><div style="font-size:18px">Lv${c.maxLv??50}+${from} → Lv${c.maxLv??50}+<span style="color:#ff6b6b;font-weight:700">${to}</span><div class="small muted">${esc(nm)}（圖鑑#${c.no-1}）</div></div></div>`;}).join("")}</div>`;
-  const sc=cats.statChanges||{};body+=`<div class="unpack-sub"><h3>數值變更（${(sc.items||[]).length}）</h3>${sc.note?`<p class="muted small">${esc(sc.note)}</p>`:""}</div>`;
+  let body=subs.filter(([t,k])=>(cats[k]||[]).length).map(([t,k,st])=>`<div class="unpack-sub"><h3>${t}（${(cats[k]||[]).length}）${badge(st)}</h3>${(cats[k]||[]).length?`<div class="avatar-grid">${cats[k].map(c=>catTile(c.no)).join("")}</div>`:""}</div>`).join("");
+  if((cats.settingsChanges||[]).length)body+=`<div class="unpack-sub"><h3>設定變更（${cats.settingsChanges.length}）${badge("確認")}</h3>${cats.settingsChanges.map(c=>`<div class="change-row">${catTile(c.no)}<div class="change-text">${esc(changeText(c))}</div></div>`).join("")}</div>`;
+  if((cats.maxLevelChanges||[]).length)body+=`<div class="unpack-sub"><h3>等級上限變更（${(cats.maxLevelChanges||[]).length}）${badge("確認")}</h3>${(cats.maxLevelChanges||[]).map(c=>{const m=(c.changeNote||"").match(/Lv50\+(\d+)→Lv50\+(\d+)/);const from=c.maxLevelFrom??(m?m[1]:20),to=c.maxLevelTo??(m?m[2]:(c.maxPlus??25));const nm=c.forms&&c.forms.length?c.forms.filter(f=>!f.isPlaceholder).slice(-1)[0].name:"";return `<div style="display:flex;align-items:center;gap:14px"><div style="width:84px;flex:none">${catTile(c.no)}</div><div style="font-size:18px">Lv${c.maxLv??50}+${from} → Lv${c.maxLv??50}+<span style="color:#ff6b6b;font-weight:700">${to}</span><div class="small muted">${esc(nm)}（圖鑑#${c.no-1}）</div></div></div>`;}).join("")}</div>`;
+  const sc=cats.statChanges||{};if((sc.items||[]).length)body+=`<div class="unpack-sub"><h3>數值變更（${sc.items.length}）</h3>${sc.note?`<p class="muted small">${esc(sc.note)}</p>`:""}${sc.items.map(it=>`<div class="unpack-item"><span>${esc(typeof it==="string"?it:(it.text||it.label||it.name||JSON.stringify(it)))}</span></div>`).join("")}</div>`;
   return section("貓",body);
 }
 function extraSections(v){
@@ -489,14 +489,16 @@ function extraSections(v){
   const enemies=(EXTRA.enemies||[]).map(e=>`<button class="enemy" onclick="ENEMY_MULT=null;openEnemy(${e.num},null)"><img loading="lazy" src="${esc(e.iconUrl)}" alt="${esc(e.name)}"><span class="enemy-name">#${esc(e.num)} ${esc(e.name)}</span></button>`).join("");
   const gacha=POOL?`<div class="gacha-grid">${POOL.pools.map((p,i)=>`<button class="gacha-tile" onclick="openPool(${i})"><img loading="lazy" src="${esc(p.banner)}" alt="${esc(p.name)}"><div style="padding-top:6px"><strong>${esc(p.name)}</strong> ${badge(p.status.startsWith("確認")?"確認":"推定")}<div class="small muted">可抽 ${p.total} 隻，點開看</div></div></button>`).join("")}</div>`:"";
   const groups=(EXTRA.stages&&EXTRA.stages.groups||[]).filter(g=>g.count).map(g=>`<div class="unpack-sub"><h3>${esc(g.key)} ${esc(g.label)}（${esc(g.count)}）</h3>${g.count?stagesHtml(g.items.map(it=>({key:it.key,num:it.num,name:it.mapName,url:it.url,detail:it.detail}))):'<p class="muted small">無新增</p>'}</div>`).join("");
-  return section(`新聯組（${combos.length}）`,comboHtml)
-    +section(`新敵人（${(EXTRA.enemies||[]).length}）`,`<div class="enemy-grid" style="--cols:5">${enemies}</div>`)
-    +section(`新轉蛋（${POOL?POOL.pools.length:0}）`,gacha||'<p class="muted">尚無紀錄</p>')
-    +section(`新關卡（${EXTRA.stages?EXTRA.stages.total:0}）`,groups)
-    +section("新能力",abilitiesHtml(v.abilities||[]))
-    +section("新等排獎勵",EXTRA.rankRewards?EXTRA.rankRewards.items.map(r=>`<div class="unpack-item"><span class="badge badge-outline">${esc(r.rank)}</span><span>${esc(r.reward||r.text)}</span></div>`).join(""):'<p class="muted">尚無紀錄</p>')
-    +section(`新任務（${EXTRA.missions?EXTRA.missions.items.length:0}）`,EXTRA.missions?(EXTRA.missions.groups||[]).map(g=>`<div class="unpack-sub"><h3>${esc(g.label)}（${esc(g.count)}）</h3>`+g.items.map(m=>`<div class="mission-row"><span class="mission-name">${esc(m.name)}</span><span class="mission-reward">${esc(m.reward)}</span></div>`).join("")+"</div>").join(""):'<p class="muted">尚無紀錄</p>')
-    +section("禮包圖",gachaHtml(v.gachaImages||[]));
+  let out="";
+  if(combos.length)out+=section(`新聯組（${combos.length}）`,comboHtml);
+  if((EXTRA.enemies||[]).length)out+=section(`新敵人（${EXTRA.enemies.length}）`,`<div class="enemy-grid" style="--cols:5">${enemies}</div>`);
+  if(POOL&&POOL.pools.length)out+=section(`新轉蛋（${POOL.pools.length}）`,gacha);
+  if(EXTRA.stages&&EXTRA.stages.total)out+=section(`新關卡（${EXTRA.stages.total}）`,groups);
+  if((v.abilities||[]).length)out+=section("新能力",abilitiesHtml(v.abilities));
+  if(EXTRA.rankRewards&&(EXTRA.rankRewards.items||[]).length)out+=section("新等排獎勵",EXTRA.rankRewards.items.map(r=>`<div class="unpack-item"><span class="badge badge-outline">${esc(r.rank)}</span><span>${esc(r.reward||r.text)}</span></div>`).join(""));
+  if(EXTRA.missions&&(EXTRA.missions.items||[]).length)out+=section(`新任務（${EXTRA.missions.items.length}）`,(EXTRA.missions.groups||[]).filter(g=>(g.items||[]).length).map(g=>`<div class="unpack-sub"><h3>${esc(g.label)}（${esc(g.count)}）</h3>`+g.items.map(m=>`<div class="mission-row"><span class="mission-name">${esc(m.name)}</span><span class="mission-reward">${esc(m.reward)}</span></div>`).join("")+"</div>").join(""));
+  if((v.gachaImages||[]).length)out+=section("禮包圖",gachaHtml(v.gachaImages));
+  return out;
 }
 function versionHtml(reg,ver){
   const vers=versionsOf(reg), v=vers.find(x=>String(x.version)===String(ver))||{version:ver,stages:[],enemies:[],abilities:[],gachaImages:[]};
@@ -504,9 +506,7 @@ function versionHtml(reg,ver){
   return header()+`<div class="row"><button class="btn btn-quiet btn-sm" onclick="go({page:'region',reg:'${reg}'})">← ${REGIONS[reg].short}</button>
     <span class="heading heading-lg">${REGIONS[reg].short} v${esc(v.version)}</span></div>
     <div class="chips">${vers.map(x=>`<button class="btn btn-sm ${x===v?"btn-primary":""}" onclick="go({page:'version',reg:'${reg}',ver:'${esc(x.version)}'})">v${esc(x.version)}</button>`).join("")}</div>
-    <input class="input input-lg search" type="search" placeholder="搜尋…" value="${esc(query)}"
-      oninput="query=this.value;render(true)">
-    ${VERSION_LOADING?'<p class="muted">載入中…</p>':(CATS&&EXTRA)?catsSection()+extraSections(v):unpackHtml(reg,v.version)+section("新關卡",stagesHtml(v.stages||[]))+section("新敵人",enemiesHtml(v.enemies||[]))+section("新能力",abilitiesHtml(v.abilities||[]))+section("禮包圖",gachaHtml(v.gachaImages||[]))}
+    ${VERSION_LOADING?'<p class="muted">載入中…</p>':(CATS&&EXTRA)?catsSection()+extraSections(v):unpackHtml(reg,v.version)+((v.stages||[]).length?section("新關卡",stagesHtml(v.stages)):"")+((v.enemies||[]).length?section("新敵人",enemiesHtml(v.enemies)):"")+((v.abilities||[]).length?section("新能力",abilitiesHtml(v.abilities)):"")+((v.gachaImages||[]).length?section("禮包圖",gachaHtml(v.gachaImages)):"")}
 `+footerHtml();
 }
 function batchlogHtml(){
